@@ -79,6 +79,7 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .svc:hover:before{opacity:1}
 .svc>*{position:relative}
 .planet{width:64px;height:64px;margin-bottom:36px}
+.planet *{transform-box:view-box}.planet .rise,.planet .cmt{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.svc:hover .planet .rise{transform:translateY(-3px)}.svc:hover .planet .cmt{transform:translate(3px,-3px)}.planet .o1,.planet .o2{transform-origin:32px 32px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.svc:hover .planet .o1{transform:rotate(120deg)}.svc:hover .planet .o2{transform:rotate(-60deg)}.planet .spk,.planet .spk2,.planet .pick{transform-box:fill-box;transform-origin:center}.svc:hover .planet .spk{animation:pSp 1.2s ease-in-out infinite}.svc:hover .planet .spk2{animation:pSp 1.2s .3s ease-in-out infinite}.svc:hover .planet .pick{animation:pPk 6s linear infinite}@keyframes pSp{50%{transform:scale(.72) rotate(20deg)}}@keyframes pPk{to{transform:rotate(360deg)}}
 .svc h3{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
 .svc p{margin:0;color:var(--mute);line-height:1.6;font-size:15.5px}
 
@@ -102,7 +103,7 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .step.on .fl{opacity:1;animation:iF .12s infinite alternate}@keyframes iF{to{transform:scaleY(.6)}}
 .step.on .rk{animation:iR 2s ease-in-out infinite}@keyframes iR{50%{transform:translateY(-6px)}}
 .ic .sat{offset-path:path("M13 30a27 11 0 1 0 54 0a27 11 0 1 0 -54 0");offset-rotate:0deg;offset-distance:22%}
-.step.on .sat{animation:iO 10s linear infinite}@keyframes iO{from{offset-distance:22%}to{offset-distance:122%}}
+.step.on .sat{animation:iO 10s -2.2s linear infinite}@keyframes iO{from{offset-distance:0%}to{offset-distance:100%}}
 .step.on .bl{animation:iB 1.4s steps(1) infinite}@keyframes iB{50%{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.step .ic *{animation:none!important}}
 .step h3{margin:0 0 12px;font-size:30px;letter-spacing:-.03em}
@@ -150,32 +151,32 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .bt span{margin-left:14px;width:240px;height:20px;border-radius:6px;background:rgba(255,255,255,.05);font:11px/20px var(--lf);color:var(--mu);padding:0 10px}
 /* сайт салона */
 .site-bw{position:absolute;left:28px;top:28px;width:calc(100% - 228px);height:calc(100% - 56px)}
-.bp{position:relative;height:calc(100% - 34px);overflow:hidden;background:#15110E}
-.pg{transition:transform 1.3s cubic-bezier(.6,0,.2,1);color:#F3EADF;padding:0 26px 26px}
-.s-nav{display:flex;align-items:center;gap:18px;height:52px;font-size:12px;color:#A99A8A}
-.s-nav b{font:700 15px Georgia,serif;letter-spacing:.24em;color:#F3EADF;margin-right:auto}
-.s-nav em,.s-btn,.s-form em,.mb-in em{font-style:normal;background:#E8C29A;color:#1d140c;border-radius:999px;padding:7px 14px;font-weight:600;font-size:12px;transition:transform .2s}
+.bp{position:relative;height:calc(100% - 34px);overflow:hidden;background:#120F1E}
+.pg{transition:transform 1.3s cubic-bezier(.6,0,.2,1);color:#F1EEF8;padding:0 26px 26px}
+.s-nav{display:flex;align-items:center;gap:18px;height:52px;font-size:12px;color:#A39BB8}
+.s-nav b{font:700 15px Georgia,serif;letter-spacing:.24em;color:#F1EEF8;margin-right:auto}
+.s-nav em,.s-btn,.s-form em,.mb-in em{font-style:normal;background:#FF8FA6;color:#2A0A14;border-radius:999px;padding:7px 14px;font-weight:600;font-size:12px;transition:transform .2s}
 .s-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center;padding:24px 0 30px}
 .s-hero h4{font:500 29px/1.12 Georgia,serif;margin:0 0 10px}
-.s-hero p{margin:0 0 20px;color:#A99A8A;font-size:13px}
+.s-hero p{margin:0 0 20px;color:#A39BB8;font-size:13px}
 .s-btn{display:inline-block;padding:10px 18px;font-size:13px}
-.s-img,.mi{height:180px;border-radius:90px 90px 14px 14px;background:radial-gradient(circle at 62% 36%,#F2D3B0 0 15%,transparent 16%),radial-gradient(ellipse at 62% 90%,#C79A72 0 30%,transparent 31%),linear-gradient(160deg,#7A5A40,#2A1E16)}
+.s-img,.mi{height:180px;border-radius:90px 90px 14px 14px;background:radial-gradient(circle at 62% 36%,#FFC2CF 0 15%,transparent 16%),radial-gradient(ellipse at 62% 90%,#B7A8FF 0 30%,transparent 31%),linear-gradient(160deg,#5B4AA8,#1A1530)}
 .s-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
-.s-cards div{border:1px solid rgba(232,194,154,.2);border-radius:12px;padding:14px}
-.s-cards b{display:block;font:500 16px Georgia,serif;margin-bottom:4px}.s-cards span{font-size:12px;color:#A99A8A}
-.s-form{display:flex;align-items:center;gap:12px;border-radius:14px;background:rgba(232,194,154,.08);padding:16px}
+.s-cards div{border:1px solid rgba(255,143,166,.2);border-radius:12px;padding:14px}
+.s-cards b{display:block;font:500 16px Georgia,serif;margin-bottom:4px}.s-cards span{font-size:12px;color:#A39BB8}
+.s-form{display:flex;align-items:center;gap:12px;border-radius:14px;background:rgba(255,143,166,.08);padding:16px}
 .s-form b{font-size:13px;font-weight:600;margin-right:auto}
-.s-form .inp{width:170px;border-color:rgba(232,194,154,.25);color:#F3EADF}
-.s-form .inp.sel{border-color:#E8C29A}
+.s-form .inp{width:170px;border-color:rgba(255,143,166,.25);color:#F1EEF8}
+.s-form .inp.sel{border-color:#FF8FA6}
 .s-form em{padding:10px 16px}
 .s-form em.sel,.bk-go.sel{transform:scale(.95)}
 .mob{position:absolute;right:28px;bottom:28px;width:160px;height:320px;border-radius:28px;border:1px solid rgba(255,255,255,.18);background:#0B0B10;padding:6px;box-shadow:-20px 30px 60px -10px #000}
-.mb-in{height:100%;border-radius:23px;background:#15110E;padding:16px 12px;color:#F3EADF;overflow:hidden}
+.mb-in{height:100%;border-radius:23px;background:#120F1E;padding:16px 12px;color:#F1EEF8;overflow:hidden}
 .mb-in b{font:700 11px Georgia,serif;letter-spacing:.24em}
 .mb-in h5{font:500 16px/1.15 Georgia,serif;margin:14px 0 12px}
 .mi{display:block;height:90px;border-radius:45px 45px 8px 8px}
 .mb-in em{display:block;margin:12px 0;text-align:center;font-size:10px;padding:7px}
-.mc{height:36px;border-radius:8px;border:1px solid rgba(232,194,154,.2);margin-top:7px}
+.mc{height:36px;border-radius:8px;border:1px solid rgba(255,143,166,.2);margin-top:7px}
 /* запись */
 .bk{position:relative;width:min(540px,100%);margin:0 auto;border-radius:calc(var(--r)*1.4);border:1px solid var(--ln);background:var(--sf);padding:22px 24px 24px;overflow:hidden}
 .bk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px}.bk-h b{font-size:18px}.bk-h span{font:12px var(--lf);color:var(--ac)}
@@ -360,7 +361,7 @@ html.light .bw{box-shadow:0 30px 60px -22px rgba(30,24,80,.5)}
 html.light .mob{box-shadow:-20px 30px 60px -16px rgba(30,24,80,.5)}
 html.light .bt span{color:#8A8FA3}
 html.light .s-form .inp{background:rgba(0,0,0,.25)}
-html.light .s-form .inp.sel:after{background:#F3EADF}
+html.light .s-form .inp.sel:after{background:#F1EEF8}
 html.light .cw-m .m.b{background:rgba(18,19,28,.06)}
 
 /* чат в контактах */
@@ -437,12 +438,12 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
   <div class="kicker rv">УСЛУГИ</div>
   <h2 class="rv">Что делаем</h2>
   <div class="svcs">
-    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="#fff"/><ellipse cx="32" cy="32" rx="29" ry="8" fill="none" stroke="#FF4D6D" stroke-width="2.5" transform="rotate(-20 32 32)"/></svg><h3>Сайт или лендинг</h3><p>Дизайн по вашим примерам, адаптив под телефон, формы заявок. Домен и хостинг оформлены на вас.</p></div>
-    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="32" r="6" fill="#fff"/><circle cx="32" cy="8" r="4.5" fill="#FF4D6D"/><circle cx="56" cy="32" r="3" fill="#9C8CFF"/></svg><h3>Онлайн-запись</h3><p>Клиент записывается сам на сайте или в мессенджере и получает напоминание. Календарь мастеров.</p></div>
-    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="#FF4D6D"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FF4D6D" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="2 5"/><circle cx="26" cy="27" r="4" fill="#fff" fill-opacity=".5"/></svg><h3>ИИ-ассистент</h3><p>Отвечает клиентам по вашему прайсу и правилам, сложные вопросы передаёт сотруднику.</p></div>
+    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="44" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 19h54" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="14" r="1.6" fill="currentColor"/><circle cx="16.5" cy="14" r="1.6" fill="currentColor"/><circle cx="22" cy="14" r="1.6" fill="currentColor"/><g class="rise"><g transform="rotate(-18 32 37)"><path d="M16 37a16 4.5 0 0 1 32 0" stroke="#9C8CFF" stroke-width="2"/></g><circle cx="32" cy="37" r="9" fill="#FF4D6D"/><circle cx="29" cy="34" r="2.4" fill="white" fill-opacity=".45"/><g transform="rotate(-18 32 37)"><path d="M48 37a16 4.5 0 0 1 -32 0" stroke="#9C8CFF" stroke-width="2"/></g></g></svg><h3>Сайт или лендинг</h3><p>Дизайн по вашим примерам, адаптив под телефон, формы заявок. Домен и хостинг оформлены на вас.</p></div>
+    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><rect x="7" y="11" width="50" height="45" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 23h50M20 6v9M44 6v9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g fill="currentColor" opacity=".3"><circle cx="17" cy="33" r="3"/><circle cx="27" cy="33" r="3"/><circle cx="37" cy="33" r="3"/><circle cx="17" cy="45" r="3"/><circle cx="27" cy="45" r="3"/><circle cx="47" cy="45" r="3"/></g><circle class="pick" cx="42" cy="38" r="8" fill="none" stroke="#9C8CFF" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="42" cy="38" r="4.6" fill="#FF4D6D"/></svg><h3>Онлайн-запись</h3><p>Клиент записывается сам на сайте или в мессенджере и получает напоминание. Календарь мастеров.</p></div>
+    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><path d="M31 9a20 20 0 1 1-12.6 35.5L9 51l3.2-11.4A20 20 0 0 1 31 9z" fill="#FF4D6D"/><path class="spk" d="M31 19q1.6 8.4 10 10q-8.4 1.6-10 10q-1.6-8.4-10-10q8.4-1.6 10-10z" fill="white"/><path class="spk2" d="M54 4q.9 4.1 5 5q-4.1.9-5 5q-.9-4.1-5-5q4.1-.9 5-5z" fill="#9C8CFF"/></svg><h3>ИИ-ассистент</h3><p>Отвечает клиентам по вашему прайсу и правилам, сложные вопросы передаёт сотруднику.</p></div>
     <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="9" fill="#fff"/><circle cx="10" cy="14" r="4" fill="#9C8CFF"/><circle cx="54" cy="16" r="4" fill="#9C8CFF"/><circle cx="12" cy="52" r="4" fill="#9C8CFF"/><circle cx="54" cy="50" r="4" fill="#FF4D6D"/><path d="M13 16 26 27M51 18 38 27M15 50l12-10M51 48 38 37" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 3"/></svg><h3>Заявки в одно место</h3><p>Сайт, мессенджеры, Авито — все обращения приходят в CRM, таблицу или чат менеджеру.</p></div>
-    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#FF4D6D"/></svg><h3>Приём оплаты</h3><p>Подключаем эквайринг к сайту или боту и настраиваем чеки по закону.</p></div>
-    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="20" cy="20" r="9" fill="#fff"/><circle cx="44" cy="20" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="44" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="44" cy="44" r="9" fill="#FF4D6D"/></svg><h3>Система под процесс</h3><p>Личный кабинет, CRM, отчёты и роли сотрудников. Делаем по частям.</p></div>
+    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><g class="cmt"><path d="M49.5 8.5L57.5 16.5L35 32z" fill="#9C8CFF" fill-opacity=".35"/><circle cx="54" cy="12" r="4.6" fill="#9C8CFF"/></g><rect x="5" y="19" width="46" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 28h46" stroke="currentColor" stroke-width="5" opacity=".3"/><rect x="11" y="36" width="10" height="8" rx="2" fill="#FF4D6D"/><path d="M28 42h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></svg><h3>Приём оплаты</h3><p>Подключаем эквайринг к сайту или боту и настраиваем чеки по закону.</p></div>
+    <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="32" cy="32" r="6.5" fill="#FF4D6D"/><g class="o1"><circle cx="46" cy="32" r="3.6" fill="#9C8CFF"/></g><g class="o2"><circle cx="13.6" cy="13.6" r="4.2" fill="currentColor"/><circle cx="50.4" cy="50.4" r="3" fill="#FF4D6D"/></g></svg><h3>Система под процесс</h3><p>Личный кабинет, CRM, отчёты и роли сотрудников. Делаем по частям.</p></div>
   </div>
 </div></section>
 
@@ -460,7 +461,7 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
       <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><g><path class="vf" d="M31 24l9 5-9 5-9-5z"/><path d="M22 29v10l9 5 9-5V29M31 34v10"/></g><g><path class="vf" d="M49 24l9 5-9 5-9-5z"/><path d="M40 29v10l9 5 9-5V29M49 34v10"/></g><g class="mv k1"><path class="vf" d="M40 6l9 5-9 5-9-5z"/><path d="M31 11v10l9 5 9-5V11M40 16v10"/></g></svg><h3>Разбор</h3><p>Созваниваемся и смотрим, откуда приходят клиенты, где теряются заявки и что делается руками.</p></div>
       <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><rect class="vf" x="21" y="10" width="34" height="27" rx="3" style="fill-opacity:.08"/><path d="M21 16h34"/><circle cx="25" cy="13" r=".6" stroke-width="1.4"/><circle cx="28.5" cy="13" r=".6" stroke-width="1.4"/><rect class="dr" x="25" y="20" width="11" height="12" rx="1" stroke-width="1.6"/><path class="dr" d="M40 21h11M40 25.5h11M40 30h7" stroke-width="1.6"/><g class="mv pen"><path class="vf" d="M49 48l11-11 3 3-11 11-4 1z"/><path d="M58 39l3 3"/></g></svg><h3>Прототип</h3><p>Показываем, как будет выглядеть и работать, до основной оплаты.</p></div>
       <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><g class="mv rk"><path class="fl" d="M36 41q4 9 4 11q0-2 4-11z" fill="currentColor" fill-opacity=".7" stroke="none"/><path d="M40 6q8 8 8 20v15H32V26q0-12 8-20z" fill="currentColor" fill-opacity=".12"/><circle class="vf" cx="40" cy="23" r="3.2"/><path d="M32 31l-6 6v4h6M48 31l6 6v4h-6"/></g></svg><h3>Запуск</h3><p>Делаем, подключаем к вашим сервисам и проверяем на живых заявках.</p></div>
-      <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 9)"><g transform="rotate(-14 40 30)"><path d="M13 30a27 11 0 0 1 54 0" stroke-width="1.4" stroke-dasharray="2 4" class="pad"/></g><circle class="vf" cx="40" cy="30" r="10"/><path d="M32.5 26.5q7.5 3 15 0M31 32q9 3 18 0" stroke-width="1.3" opacity=".55"/><g transform="rotate(-14 40 30)"><path d="M67 30a27 11 0 0 1 -54 0" stroke-width="1.4" stroke-dasharray="2 4" class="pad"/><g class="sat"><g transform="scale(.82)"><rect x="-3" y="-3" width="6" height="6" rx="1" style="fill:var(--bg)"/><path d="M-3 0h-2.5M3 0h2.5" stroke-width="1.4"/><rect class="vf" x="-11.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><rect class="vf" x="5.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><path d="M0-3v-4" stroke-width="1.4"/><circle class="bl" cx="0" cy="-8.4" r="1.7" fill="currentColor" stroke="none"/></g></g></g></g></svg><h3>Поддержка</h3><p>Правки, обновления, следим, чтобы всё работало.</p></div>
+      <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="satFront"><rect x="0" y="30" width="80" height="40"/></clipPath></defs><g transform="translate(0 9)"><g transform="rotate(-14 40 30)"><path d="M13 30a27 11 0 0 1 54 0" stroke-width="1.4" stroke-dasharray="2 4" class="pad"/><g class="sat"><g transform="scale(.82)"><rect x="-3" y="-3" width="6" height="6" rx="1" style="fill:var(--bg)"/><path d="M-3 0h-2.5M3 0h2.5" stroke-width="1.4"/><rect class="vf" x="-11.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><rect class="vf" x="5.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><path d="M0-3v-4" stroke-width="1.4"/><circle class="bl" cx="0" cy="-8.4" r="1.7" fill="currentColor" stroke="none"/></g></g></g><circle cx="40" cy="30" r="10.6" style="fill:var(--bg)" stroke="none"/><circle class="vf" cx="40" cy="30" r="10"/><path d="M32.5 26.5q7.5 3 15 0M31 32q9 3 18 0" stroke-width="1.3" opacity=".55"/><g transform="rotate(-14 40 30)"><path d="M67 30a27 11 0 0 1 -54 0" stroke-width="1.4" stroke-dasharray="2 4" class="pad"/><g clip-path="url(#satFront)"><g class="sat"><g transform="scale(.82)"><rect x="-3" y="-3" width="6" height="6" rx="1" style="fill:var(--bg)"/><path d="M-3 0h-2.5M3 0h2.5" stroke-width="1.4"/><rect class="vf" x="-11.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><rect class="vf" x="5.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><path d="M0-3v-4" stroke-width="1.4"/><circle class="bl" cx="0" cy="-8.4" r="1.7" fill="currentColor" stroke="none"/></g></g></g></g></g></svg><h3>Поддержка</h3><p>Правки, обновления, следим, чтобы всё работало.</p></div>
     </div>
   </div>
 </div></section>
@@ -481,14 +482,14 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
       <div class="cur"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8.2-6.2 1.6L9.6 19z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
 
       <div class="sc" data-s="site">
-        <div class="bw site-bw a"><div class="bt"><i></i><i></i><i></i><span>len-studio.ru</span></div>
+        <div class="bw site-bw a"><div class="bt"><i></i><i></i><i></i><span>aurora-salon.ru</span></div>
           <div class="bp"><div class="pg">
-            <div class="s-nav"><b>ЛЁН</b><span>Услуги</span><span>Мастера</span><span>Цены</span><em>Записаться</em></div>
+            <div class="s-nav"><b>АВРОРА</b><span>Услуги</span><span>Мастера</span><span>Цены</span><em>Записаться</em></div>
             <div class="s-hero"><div><h4 class="a">Стрижки и окрашивание в центре города</h4><p class="a">Запись онлайн за минуту, без звонков</p><em class="s-btn a">Записаться онлайн</em></div><div class="s-img a"></div></div>
             <div class="s-cards"><div class="a"><b>Стрижка</b><span>от 1 800 ₽</span></div><div class="a"><b>Окрашивание</b><span>от 4 500 ₽</span></div><div class="a"><b>Укладка</b><span>от 1 500 ₽</span></div></div>
             <div class="s-form"><b>Оставьте телефон, перезвоним</b><div class="inp" data-t="+7 912 345-67-89"></div><em>Отправить</em></div>
           </div></div></div>
-        <div class="mob a"><div class="mb-in"><b>ЛЁН</b><h5>Стрижки и окрашивание</h5><i class="mi"></i><em>Записаться онлайн</em><div class="mc"></div><div class="mc"></div></div></div>
+        <div class="mob a"><div class="mb-in"><b>АВРОРА</b><h5>Стрижки и окрашивание</h5><i class="mi"></i><em>Записаться онлайн</em><div class="mc"></div><div class="mc"></div></div></div>
         <div class="toast h">Заявка ушла в CRM и менеджеру в Telegram</div>
       </div>
 
