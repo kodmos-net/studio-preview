@@ -3,7 +3,7 @@
 <title>Тянучка: мармелад из натурального сока</title>
 <meta name="description" content="Мармелад «Тянучка» из натурального сока. Соберите свою подарочную коробку на 6, 9 или 12 вкусов.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E3245F'/%3E%3Cstop offset='1' stop-color='%23FF8A1F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%232A0E22'/%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='17' cy='32' r='11'/%3E%3Ccircle cx='47' cy='32' r='11'/%3E%3Cpath d='M17 21c9 0 12 7 15 7s6-7 15-7v22c-9 0-12-7-15-7s-6 7-15 7z'/%3E%3C/g%3E%3Cellipse cx='13.5' cy='27' rx='4' ry='2.4' fill='%23fff' opacity='.7' transform='rotate(-30 13.5 27)'/%3E%3Cellipse cx='43.5' cy='27' rx='4' ry='2.4' fill='%23fff' opacity='.7' transform='rotate(-30 43.5 27)'/%3E%3C/svg%3E">
-<style>
+<style>html.dark .kdm>span{color:var(--ink)}
 :root{--bg:#FFF7F0;--bg2:#FDECE1;--card:#fff;--ink:#2A0E22;--mu:#7A6270;--ln:rgba(42,14,34,.12);--ac:#E3245F;--ac2:#FF8A1F;--lime:#B9D43A;--r:24px;
 --card:#fff;--dk:#2A0E22;--kon:#2A0E22;--fix:#2A0E22;--act:#E3245F;--soft:#FFF0F4;--limesoft:#EEF6D5;--field:#fff;--nav:rgba(255,247,240,.9);--pill:rgba(255,255,255,.88);--vglow:rgba(255,255,255,.55);
 --tray:#FFF4E8;--cellA:#FFFBF5;--cellB:#F6E3CF;--dash:rgba(122,70,40,.22);--nmbg:rgba(255,255,255,.85);--nmtx:rgba(42,14,34,.55);--swt:#E6D9DF;
@@ -1037,8 +1037,8 @@ function mlines(){const c=calc();$('#mlines').innerHTML=`<div><span>Коробк
 function goStep(n){O.step=n;$$('.mstep').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
  $$('#msteps span').forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('done',i<n)});$('#msteps').style.visibility=n===3?'hidden':'';$('.mw').classList.toggle('fin',n===3);$('.mm').scrollTop=0}
 function openMod(){if(filled()<S.n)return;buildDays();const mb=$('#mbox');mb.className='minibox box d-'+S.d;mb.dataset.n=S.n;drawTray($('#mtray'),false);mlines();goStep(0);
- $('#mod').classList.add('open');document.body.style.overflow='hidden'}
-function closeMod(){$('#mod').classList.remove('open');document.body.style.overflow=''}
+ $('#mod').classList.add('open');document.documentElement.style.overflow=document.body.style.overflow='hidden'}
+function closeMod(){$('#mod').classList.remove('open');document.documentElement.style.overflow=document.body.style.overflow=''}
 $('#checkout').onclick=openMod;$('#mx').onclick=closeMod;$('#mod').onclick=e=>{if(e.target.id==='mod')closeMod()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMod()});
 $$('[data-back]').forEach(b=>b.onclick=()=>goStep(O.step-1));
