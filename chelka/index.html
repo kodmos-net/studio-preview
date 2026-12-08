@@ -120,7 +120,7 @@ h2{font:800 clamp(34px,4.4vw,56px)/1.04 var(--sans);letter-spacing:-.04em;margin
 .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;border-radius:16px;border:1.5px solid var(--ln);cursor:pointer;transition:all .2s;background:var(--card);text-align:left;font:inherit;color:inherit}
 .opt:hover{border-color:var(--ac2)}.opt.sel{border-color:var(--ac);background:var(--selbg);box-shadow:inset 0 0 0 1px var(--ac)}
 .opt b{font-size:15px;display:block}.opt small{color:var(--mu);font-size:13px}.opt .pp{font-size:15px}
-.cat{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:18px 0 10px}.cat:first-of-type{margin-top:0}
+.cat{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font-family:inherit;pointer-events:none;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:18px 0 10px}.cat small{display:none}@media(max-width:640px){.cat{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:8px;margin:0;padding:15px 2px;border-bottom:1px solid var(--ln)}.cat small{display:inline;font-size:11px;letter-spacing:0;color:var(--mu);font-weight:600}.cat:after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}.grp.open .cat:after{transform:rotate(-135deg) translateX(-3px)}.grp:not(.open) .opts{display:none}.grp.open .opts{padding:12px 0 6px}}.cat:first-of-type{margin-top:0}
 .mopt{display:flex;align-items:center;gap:14px}.mopt img,.mopt .any{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--bg2)}
 .mopt .any{display:grid;place-items:center;color:var(--acT)}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px;scrollbar-width:thin}
@@ -421,9 +421,11 @@ $('#ms').querySelectorAll('button').forEach(b=>b.onclick=()=>{B.pm=+b.dataset.m;
 const B={s:null,m:null,pm:null,d:null,t:null},WD=['вс','пн','вт','ср','чт','пт','сб'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const steps=[...document.querySelectorAll('#steps button')];
 function note(t){const h=$('#p0 h3');h.textContent=t;setTimeout(()=>h.textContent='Что делаем?',5000)}
-$('#bsvc').innerHTML=SV.map((g,gi)=>`<div class="cat">${g.c}</div><div class="opts">${g.i.map((s,i)=>`<button class="opt" data-g="${gi}" data-i="${i}"><span><b>${s[0]}</b><small>${dur(s[2])}</small></span><span class="pp">${rub(s[1])}</span></button>`).join('')}</div>`).join('');
+$('#bsvc').innerHTML=SV.map((g,gi)=>`<div class="grp${gi?'':' open'}" data-g="${gi}"><button type="button" class="cat">${g.c}<small>${g.i.length}</small></button><div class="opts">${g.i.map((s,i)=>`<button class="opt" data-g="${gi}" data-i="${i}"><span><b>${s[0]}</b><small>${dur(s[2])}</small></span><span class="pp">${rub(s[1])}</span></button>`).join('')}</div></div>`).join('');
+const grpOpen=g=>$('#bsvc').querySelectorAll('.grp').forEach(x=>x.classList.toggle('open',+x.dataset.g===g));
+$('#bsvc').querySelectorAll('.cat').forEach(c=>c.onclick=()=>{const x=c.parentElement;if(x.classList.contains('open'))x.classList.remove('open');else{grpOpen(+x.dataset.g);if(innerWidth<=640)setTimeout(()=>x.scrollIntoView({behavior:'smooth',block:'nearest'}),50)}});
 $('#bsvc').querySelectorAll('.opt').forEach(o=>o.onclick=()=>pickS(+o.dataset.g,+o.dataset.i));
-function pickS(g,i){B.s={g,i,...{n:SV[g].i[i][0],p:SV[g].i[i][1],d:SV[g].i[i][2],k:SV[g].k}};
+function pickS(g,i){grpOpen(g);B.s={g,i,...{n:SV[g].i[i][0],p:SV[g].i[i][1],d:SV[g].i[i][2],k:SV[g].k}};
  $('#bsvc').querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',+o.dataset.g===g&&+o.dataset.i===i));
  if(B.pm!=null&&MS[B.pm].k.includes(B.s.k)){B.m=B.pm;B.pm=null;sum();setTimeout(()=>go(2),250);return}
  B.pm=null;if(B.m!=null&&!MS[B.m].k.includes(B.s.k))B.m=null;sum();setTimeout(()=>go(1),250)}
