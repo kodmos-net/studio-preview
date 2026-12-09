@@ -14,6 +14,7 @@ a{color:inherit;text-decoration:none}
 .neb.n1{width:620px;height:620px;background:#5B3CFF;top:-200px;right:-160px}
 .neb.n2{width:520px;height:520px;background:#FF4D6D;bottom:-260px;left:-200px;opacity:.18;animation-duration:36s}
 @keyframes drift{to{transform:translate(-80px,60px) scale(1.15)}}
+@media(max-width:640px){.neb,html.light .neb{filter:none;animation:none;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 68%);mask-image:radial-gradient(circle,#000 0,transparent 68%)}}
 main,nav,footer{position:relative;z-index:1}
 .wrap{max-width:1280px;margin:0 auto;padding:0 40px}nav .wrap,footer .wrap{max-width:none;padding:0 48px}
 
