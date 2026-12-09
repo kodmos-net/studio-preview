@@ -423,12 +423,12 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
  <p class="kick rv"><i></i>Работы</p>
  <h2 class="rv d1">Наши <em>работы</em></h2>
  <div class="wk">
-  <figure class="rv"><img src="img/w2.jpg" alt="Рукав с надписью" loading="lazy" decoding="async"><figcaption><b>Рукав за 4 сеанса</b><span>Тимур</span></figcaption></figure>
-  <figure class="rv d1"><img src="img/w1.jpg" alt="Маленькое сердце на пальце" loading="lazy" decoding="async"><figcaption><b>Сердце на пальце</b><span>Вера</span></figcaption></figure>
-  <figure class="rv d2"><img src="img/w3.jpg" alt="Надпись на руке" loading="lazy" decoding="async"><figcaption><b>Леттеринг</b><span>Вера</span></figcaption></figure>
-  <figure class="rv"><img src="img/w6.jpg" alt="Тату на руке" loading="lazy" decoding="async"><figcaption><b>Графика</b><span>Артём</span></figcaption></figure>
-  <figure class="rv d1"><img src="img/w4.jpg" alt="Мастер за работой" loading="lazy" decoding="async"><figcaption><b>В процессе</b><span>Артём</span></figcaption></figure>
-  <figure class="rv d2"><img src="img/w5.jpg" alt="Надпись на плече" loading="lazy" decoding="async"><figcaption><b>Надпись на плече</b><span>Вера</span></figcaption></figure>
+  <figure class="rv"><img src="img/w2.jpg" alt="Рукав с надписью" decoding="async"><figcaption><b>Рукав за 4 сеанса</b><span>Тимур</span></figcaption></figure>
+  <figure class="rv d1"><img src="img/w1.jpg" alt="Маленькое сердце на пальце" decoding="async"><figcaption><b>Сердце на пальце</b><span>Вера</span></figcaption></figure>
+  <figure class="rv d2"><img src="img/w3.jpg" alt="Надпись на руке" decoding="async"><figcaption><b>Леттеринг</b><span>Вера</span></figcaption></figure>
+  <figure class="rv"><img src="img/w6.jpg" alt="Тату на руке" decoding="async"><figcaption><b>Графика</b><span>Артём</span></figcaption></figure>
+  <figure class="rv d1"><img src="img/w4.jpg" alt="Мастер за работой" decoding="async"><figcaption><b>В процессе</b><span>Артём</span></figcaption></figure>
+  <figure class="rv d2"><img src="img/w5.jpg" alt="Надпись на плече" decoding="async"><figcaption><b>Надпись на плече</b><span>Вера</span></figcaption></figure>
  </div>
 </div></section>
 
@@ -675,10 +675,10 @@ let curPh=-1,curD=0,ownDesign=null,busyN=0;
 const setBusy=(on,t)=>{busyN+=on?1:-1;stage.classList.toggle('ld',busyN>0);if(t)$('#busyT').textContent=t};
 const imgCache={};
 const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src}));
-$('#phs').innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-label="Фото ${i+1}"><img src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async"></button>`).join('')+`<button class="up" id="bUp"><svg><use href="#i-up"/></svg>Своё</button>`;
+$('#phs').innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-label="Фото ${i+1}"><img src="img/${p.img}s.jpg" alt="" decoding="async"></button>`).join('')+`<button class="up" id="bUp"><svg><use href="#i-up"/></svg>Своё</button>`;
 const FEAT=[0,10,11,1,2,12];
 function renderFls(){const L=FEAT.slice();if(curD>=0&&!L.includes(curD))L[5]=curD;
- $('#fls').innerHTML=`<button class="up${curD<0&&ownDesign?' sel':''}" id="bUpD"><svg><use href="#i-up"/></svg>Загрузить свой эскиз</button>`+L.map(i=>`<button data-i="${i}" aria-label="${F[i].n}" class="${i===curD?'sel':''}"><img src="flash/${F[i].f}.png" alt="" decoding="async"></button>`).join('')}
+ $('#fls').innerHTML=`<button class="up${curD<0&&ownDesign?' sel':''}" id="bUpD"><svg><use href="#i-up"/></svg>Загрузить свой эскиз</button>`+L.map(i=>`<button data-i="${i}" aria-label="${F[i].n}" class="${i===curD?'sel':''}"><img src="flash/t/${F[i].f}.webp" alt="" decoding="async"></button>`).join('')}
 renderFls();
 async function pickPhoto(i,keep){if(i===curPh)return;curPh=i;$$('#phs button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
  setBusy(true,'Готовим фото…');try{const p=PH[i];const [im,mk]=await Promise.all([loadImg(`img/${p.img}.jpg`),loadImg(`img/${p.img}m.png`)]);await eng.setPhoto(im,null,mk);Object.assign(eng.T,p.T);syncUI();eng.render();placeKnob()}finally{setBusy(false)}}
@@ -778,7 +778,13 @@ function mkCurl(l,ns){ns=ns||(sm?8:12);if(sm)ns=Math.min(ns,8);const W=l.offsetW
 function setCurl(cu,A,sg){const bend=58*Math.sin(Math.PI*A/180),n=cu.st.length;let prev=0;
  cu.st.forEach((o,i)=>{let t=A+sg*bend*Math.pow(i/(n-1),1.6);t=Math.max(0,Math.min(180,t));o.d.style.transform=`rotateY(${prev-t}deg)`;prev=t;
   const dark=(1-Math.abs(Math.cos(t*Math.PI/180)))*.42;const dv=Math.round(dark*50)/50;o.fs.style.opacity=dv;o.bs.style.opacity=dv})}
-function anim(l,a0,a1,sg,cu,fast){cu=cu||mkCurl(l,fast?5:12);l.classList.add('an');l._busy=1;const t0=performance.now(),D=(fast?140:260)+Math.abs(a1-a0)/180*(fast?480:760);setCurl(cu,a0,sg);
+function rigid(l,a0,a1){l.classList.add('an');l._busy=1;l.style.zIndex=LV.length+10+(++zc);const t0=performance.now(),D=430;
+ const fr=t=>{const k=Math.min(1,(t-t0)/D);const e=1-Math.pow(1-k,3);l.style.transform=`rotateY(${-(a0+(a1-a0)*e)}deg)`;
+  if(k<1){requestAnimationFrame(fr);return}
+  l.classList.toggle('fp',a1>=180);l.style.transform='';l._busy=0;
+  requestAnimationFrame(()=>{l.classList.remove('an');if(!LV.some(x=>x._busy)){zc=0;bkZ()}pump()})};
+ requestAnimationFrame(fr)}
+function anim(l,a0,a1,sg,cu,fast){if(fast&&!cu){rigid(l,a0,a1);return}cu=cu||mkCurl(l,12);l.classList.add('an');l._busy=1;const t0=performance.now(),D=(fast?140:260)+Math.abs(a1-a0)/180*(fast?480:760);setCurl(cu,a0,sg);
  const fr=t=>{const k=Math.min(1,(t-t0)/D);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setCurl(cu,a0+(a1-a0)*e,sg);
   if(k<1){requestAnimationFrame(fr);return}
   cu.done=1;l.classList.toggle('fp',a1>=180);l.classList.remove('hid');l._busy=0;
@@ -786,8 +792,8 @@ function anim(l,a0,a1,sg,cu,fast){cu=cu||mkCurl(l,fast?5:12);l.classList.add('an
  requestAnimationFrame(fr)}
 function turn(j,fw,fast){const l=LV[j];anim(l,fw?0:180,fw?180:0,fw?1:-1,null,fast)}
 let goal=0,lastSt=0,pT=0;
-function pump(){clearTimeout(pT);if(goal===cur)return;const fast=Math.abs(goal-cur)>1||LV.some(x=>x._busy),sp=fast?120:220,now=performance.now(),gap=sp-(now-lastSt);
- if(gap>0||LV.filter(x=>x._busy).length>=5){pT=setTimeout(pump,Math.max(30,gap));return}
+function pump(){clearTimeout(pT);if(goal===cur)return;const fast=Math.abs(goal-cur)>1||LV.some(x=>x._busy),sp=fast?90:220,now=performance.now(),gap=sp-(now-lastSt);
+ if(gap>0||LV.filter(x=>x._busy).length>=7){pT=setTimeout(pump,Math.max(30,gap));return}
  lastSt=now;if(goal>cur){const j=cur;cur++;bkZ();turn(j,true,fast)}else{cur--;bkZ();turn(cur,false,fast)}
  if(goal!==cur)pT=setTimeout(pump,sp)}
 function bkGo(d){if(bMode){const pw=bkb.firstElementChild.offsetWidth+12;bkb.scrollBy({left:d*pw,behavior:'smooth'});return}
@@ -803,13 +809,13 @@ const dEnd=e=>{if(!dg)return;const d=dg;dg=null;if(!d.on)return;noClick=true;set
 bkb.addEventListener('pointerup',dEnd);bkb.addEventListener('pointercancel',dEnd);
 bkb.addEventListener('scroll',()=>{if(bMode)bkNav()},{passive:true});
 bkb.addEventListener('click',e=>{if(noClick)return;const t=e.target.closest('[data-pg]');if(t){bkTo(+t.dataset.pg);return}const b=e.target.closest('.it');if(!b){if(e.target.closest('a,button'))return;const r=bkb.getBoundingClientRect();bkGo(e.clientX>r.left+r.width/2?1:-1);return}pickDesign(+b.dataset.i);if(curPh===-1)pickPhoto(0);document.getElementById('try').scrollIntoView({behavior:'smooth'})});
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!bBuilt){o.disconnect();bkBuild();bBuilt=true}},{rootMargin:'1600px 0px'}).observe(bk);addEventListener('load',()=>setTimeout(()=>{if(!bBuilt){bkBuild();bBuilt=true}},400));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!bBuilt){o.disconnect();bkBuild();bBuilt=true}},{rootMargin:'1600px 0px'}).observe(bk);setTimeout(()=>{if(!bBuilt){bkBuild();bBuilt=true}},300);
 addEventListener('resize',()=>{if(bBuilt&&one()!==sm)bkBuild()});
 $('#fD').innerHTML+=F.map(d=>`<option value="${d.f}">${d.n}</option>`).join('');
 $('#fM').innerHTML+=M.map(m=>`<option value="${m.id}">${m.n}</option>`).join('');
 
 /* masters */
-$('#mg').innerHTML=M.map((m,i)=>`<article class="ms rv d${i}"><div class="ph2"><img src="img/${m.img}.jpg" alt="${m.n} за работой" loading="lazy" decoding="async"></div><div class="tx"><h3>${m.n}</h3><div class="sty">${m.sty}, ${m.x}</div><p>${m.p}</p><div class="row"><span>Свободно ${m.free}</span><button data-m="${m.id}">Эскизы ${m.id==='vera'?'Веры':m.id==='artem'?'Артёма':'Тимура'}</button></div></div></article>`).join('');
+$('#mg').innerHTML=M.map((m,i)=>`<article class="ms rv d${i}"><div class="ph2"><img src="img/${m.img}.jpg" alt="${m.n} за работой" decoding="async"></div><div class="tx"><h3>${m.n}</h3><div class="sty">${m.sty}, ${m.x}</div><p>${m.p}</p><div class="row"><span>Свободно ${m.free}</span><button data-m="${m.id}">Эскизы ${m.id==='vera'?'Веры':m.id==='artem'?'Артёма':'Тимура'}</button></div></div></article>`).join('');
 $('#mg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;flt.querySelector(`[data-k="${b.dataset.m}"]`).click();document.getElementById('flash').scrollIntoView({behavior:'smooth'})});
 
 /* healing: same engine, a second small canvas */
