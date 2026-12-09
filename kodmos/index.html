@@ -502,6 +502,7 @@ html.light .wsw{background:rgba(18,19,28,.03)}
 .apf iframe{position:absolute;left:0;top:0;width:375px;height:805px;border:0;transform:scale(.88);transform-origin:0 0;background:#000}
 .apf .app{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .5s}
 .apf.ld .app{opacity:0;pointer-events:none}
+.apc[data-hold] .apf:not(.ld){cursor:pointer}
 html.light .apf .app.d,html:not(.light) .apf .app.l{display:none}
 .apk{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 .apt h3{font:800 clamp(30px,3.4vw,44px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 16px}
@@ -646,7 +647,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
         <div class="apb"><button class="apo">Попробовать</button><button class="apr">Сбросить демо</button><a href="https://t.me/demobalance_bot" target="_blank" rel="noopener">Открыть в Telegram</a></div>
       </div>
     </article>
-    <article class="apc" data-src="apps/pointbook/" data-name="PointBook">
+    <article class="apc" data-src="apps/pointbook/" data-name="PointBook" data-hold>
       <div class="aph"><div class="apf"><img class="app d" src="img/apps/pointbook-dark.webp" alt="" loading="lazy" decoding="async"><img class="app l" src="img/apps/pointbook-light.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения PointBook"></iframe></div></div>
       <div class="apt">
         <div class="apk">Telegram-бот и приложение</div>
@@ -1048,11 +1049,12 @@ const url=c=>c.dataset.src+'?theme='+thm()+'&r='+Date.now();
 new MutationObserver(()=>document.querySelectorAll('.apf iframe,.apx iframe').forEach(f=>{try{f.contentWindow.postMessage({type:'kodmos-theme',theme:thm()},location.origin)}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const go=(f,hash)=>{try{f.contentWindow.location.hash=hash}catch(e){}};
 function mark(list,i){list.forEach((b,k)=>{b.classList.toggle('on',k===i);})}
-function load(c){const f=c.querySelector('iframe');if(f.src)return;f.onload=()=>c.querySelector('.apf').classList.add('ld');f.src=url(c)}
+function load(c){const f=c.querySelector('iframe');if(f.src)return;f.onload=()=>{if(!c.hasAttribute('data-hold'))reveal(c)};f.src=url(c)}
+function reveal(c){c.querySelector('.apf').classList.add('ld')}
 cs.forEach(c=>{const st=[...c.querySelectorAll('.aps button')],f=c.querySelector('iframe');mark(st,-1);
-  st.forEach((b,i)=>b.onclick=()=>{load(c);b.dataset.d=1;mark(st,i);go(f,b.dataset.go)});
+  st.forEach((b,i)=>b.onclick=()=>{load(c);reveal(c);b.dataset.d=1;mark(st,i);go(f,b.dataset.go)});
   c.querySelector('.apr').onclick=()=>{st.forEach(b=>delete b.dataset.d);mark(st,-1);f.src=url(c)};
-  c.querySelector('.apo').onclick=()=>open(c);c.querySelector('.apf').addEventListener('click',()=>{if(mob.matches)open(c)})});
+  c.querySelector('.apo').onclick=()=>open(c);c.querySelector('.apf').addEventListener('click',()=>{if(mob.matches)open(c);else{load(c);reveal(c)}})});
 function show(p){bs.forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   wk.hidden=p!=='wk';ap.hidden=p!=='ap';h.textContent=bs.find(b=>b.dataset.p===p).dataset.h;
   if(p==='ap'&&!mob.matches)cs.forEach(load)}
