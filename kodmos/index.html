@@ -307,8 +307,8 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .contact h2{margin:0 auto 26px;font-size:clamp(40px,6vw,84px)}
 .contact p{color:var(--mute);font-size:19px;line-height:1.6;margin:0 auto 44px;max-width:560px}
 .contact .cta{justify-content:center;opacity:1;animation:none}
-.chans{display:flex;justify-content:center;gap:34px;margin-top:40px;color:var(--mute);font-size:15px}
-.chans a:hover{color:var(--ink)}
+.chans{display:flex;justify-content:center;gap:34px;margin-top:28px;color:var(--mute);font-size:15px}
+.chans a{padding:12px 2px}.chans a:hover{color:var(--ink)}
 .horizon{position:absolute;left:50%;bottom:-1790px;width:2000px;height:2000px;margin-left:-1000px;border-radius:50%;background:radial-gradient(circle at 50% 0%,#1A1440 0%,#07060F 30%);box-shadow:0 -2px 0 rgba(255,140,170,.9),0 -20px 80px rgba(255,77,109,.55),0 -80px 200px rgba(124,108,255,.35);z-index:1;will-change:transform}
 footer{padding:30px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line);background:#07060F}
 footer .wrap{display:flex;justify-content:space-between;align-items:center}
@@ -655,7 +655,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
         <p>Полка для раскрасок по номерам: все книги и страницы под рукой, видно, что начато и что готово, а к каждой странице сохранены свои маркеры.</p>
         <ol class="aps">
           <li><button data-go="#/"><b>Не знаете, что раскрасить</b><span>Нажмите кубик вверху: приложение само выберет страницу</span></button></li>
-          <li><button data-go="#/book/15/page/62"><b>Какими маркерами красила</b><span>Ответ, контур и коды цветов к странице, отметка «готово»</span></button></li>
+          <li><button data-go="#/book/25/page/114"><b>Какими маркерами красила</b><span>Ответ, контур и коды цветов к странице, отметка «готово»</span></button></li>
           <li><button data-go="#/codes/markers"><b>Найти маркер по цвету</b><span>Напишите «зелёный» и нажмите «По цвету»: вся база оттенков</span></button></li>
           <li><button data-go="#/codes/analog"><b>Нет нужного маркера</b><span>Выберите бренд и маркер: покажет похожие из других наборов</span></button></li>
         </ol>
@@ -985,8 +985,11 @@ const C={
  'как':'1. Созвон: где теряются заявки, что делается руками\n2. Показываем, как будет выглядеть и работать\n3. Делаем и проверяем на живых заявках\n4. Остаёмся на связи: правки и поддержка',
  'связь':'Напишите пару предложений о задаче:\nTelegram: @kodmos\nПочта: hello@kodmos.dev\nОтветим в течение дня.',
  'кто':'Нас двое: один делает, второй общается с клиентами. Так вы всегда говорите с живым человеком.',
+ 'маг':'Да, делаем: каталог, корзина, оплата и доставка. Если товаров немного, часто хватает лендинга с каталогом и оплатой. Расскажите, что продаёте, подскажем вариант.',
+ 'прим':'Пролистайте вверх до блока «Работы»: там живые сайты и два наших приложения, всё можно открыть и потрогать.',
+ 'прив':'Здравствуйте! Расскажите в паре слов, чем занимается ваш бизнес, подскажем, что можно автоматизировать.',
  'не':'Хороший вопрос, на такой лучше ответить лично. Напишите нам в Telegram: @kodmos'};
-const KW=[['цена',/цен|стои|сколько|бюджет|деньг|прайс/],['связь',/связ|контакт|телеграм|telegram|почт|написать|телефон/],['как',/как|этап|срок|долго|процесс/],['кто',/кто|команд|о вас/],['что',/что|услуг|делае|сайт|бот|запис|ассист|оплат|crm|срм/]];
+const KW=[['маг',/магазин|каталог|корзин|товар|доставк/],['прим',/пример|портфол|работы|кейс|посмотреть/],['прив',/^(привет|здравств|добр[ыо]|hello|hi\b)/],['цена',/цен|стои|сколько|бюджет|деньг|прайс/],['связь',/связ|контакт|телеграм|telegram|почт|написать|телефон/],['как',/как|этап|срок|долго|процесс/],['кто',/кто|команд|о вас/],['что',/что|услуг|делае|сайт|бот|запис|ассист|оплат|crm|срм/]];
 const LB={'что':'Что вы делаете?','цена':'Сколько стоит?','как':'Как проходит работа?','связь':'Как связаться?'};
 let chain=Promise.resolve();
 function bub(cls,txt){const d=document.createElement('div');d.className='km '+cls;d.textContent=txt;out.appendChild(d);out.scrollTop=out.scrollHeight;return d}
@@ -996,6 +999,7 @@ function ask(v,key){v=v.trim();if(!v)return;if(!key){const l=v.toLowerCase();key
   chain=chain.then(()=>{bub('u',v)});bot(C[key])}
 cmd.addEventListener('keydown',e=>{if(e.key==='Enter'){ask(cmd.value);cmd.value=''}});
 document.getElementById('send').onclick=()=>{ask(cmd.value);cmd.value='';cmd.focus()};
+document.querySelectorAll('#contact .cta a[href="#"],#contact .chans a[href="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();kc.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});setTimeout(()=>cmd.focus({preventScroll:true}),RM?0:500)});
 kc.querySelectorAll('.kc-q button').forEach(b=>b.onclick=()=>ask(LB[b.dataset.c],b.dataset.c));
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
   setTimeout(()=>{bot('Привет! Это Kodmos.',600);bot('Делаем сайты, онлайн-запись и ботов для бизнеса. Спросите что угодно или выберите вопрос ниже.')},RM?0:500)},{threshold:.4}).observe(kc);
