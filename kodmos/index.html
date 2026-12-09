@@ -498,22 +498,22 @@ html.light .wsw{background:rgba(18,19,28,.03)}
 .apc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}
 .apc+.apc{padding-top:56px;border-top:1px solid var(--line)}
 .aph{position:relative}
-.apf{position:relative;width:300px;height:624px;border-radius:44px;border:10px solid #1B1828;background:#000;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 100px -40px rgba(124,108,255,.7)}
-.apf iframe{position:absolute;left:0;top:0;width:375px;height:809px;border:0;transform:scale(.74667);transform-origin:0 0;background:#000}
+.apf{position:relative;width:350px;height:728px;border-radius:44px;border:10px solid #1B1828;background:#000;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 100px -40px rgba(124,108,255,.7)}
+.apf iframe{position:absolute;left:0;top:0;width:375px;height:805px;border:0;transform:scale(.88);transform-origin:0 0;background:#000}
 .apf .app{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .5s}
 .apf.ld .app{opacity:0;pointer-events:none}
 .apk{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 .apt h3{font:800 clamp(30px,3.4vw,44px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 16px}
-.apt>p{margin:0 0 28px;max-width:560px;color:var(--mute);font-size:17px;line-height:1.6}
-.aps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px;max-width:560px;counter-reset:s}
+.apt>p{margin:0 0 28px;max-width:600px;color:var(--mute);font-size:18px;line-height:1.6}
+.aps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px;max-width:600px;counter-reset:s}
 .aps button{counter-increment:s;position:relative;display:block;width:100%;text-align:left;padding:15px 18px 15px 62px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:inherit;font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
 .aps button:before{content:counter(s);position:absolute;left:18px;top:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--sans);color:var(--mute);border:1px solid var(--line)}
 .aps button.nx:before{color:#fff;border-color:transparent;background:var(--a);animation:apb 1.8s infinite}
 .aps button.on{border-color:color-mix(in srgb,var(--v) 60%,transparent);background:color-mix(in srgb,var(--v) 10%,transparent)}
 .aps button.on:before{color:#fff;border-color:transparent;background:var(--v);animation:none}
 .aps button:hover{border-color:rgba(156,140,255,.4)}
-.aps b{display:block;font-size:16px;margin-bottom:3px}
-.aps span{display:block;font-size:14px;line-height:1.45;color:var(--mute)}
+.aps b{display:block;font-size:17px;margin-bottom:3px}
+.aps span{display:block;font-size:15px;line-height:1.45;color:var(--mute)}
 @keyframes apb{0%{box-shadow:0 0 0 0 rgba(255,77,109,.55)}70%{box-shadow:0 0 0 12px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
 .apb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
 .apb button,.apb a{font:600 14px/1 var(--sans);color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;transition:color .3s}
@@ -534,6 +534,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 .apxs button.on{color:#fff;background:var(--v);border-color:transparent}
 .apxs button.nx{border-color:var(--a);animation:apb 1.8s infinite}
 .apx iframe{flex:1;width:100%;border:0;background:#000}
+@media(max-width:1240px){.apc{gap:44px}.apf{width:310px;height:644px}.apf iframe{height:803px;transform:scale(.77333)}}
 @media(max-width:1100px){.apc{gap:40px}.apf{width:270px;height:562px}.apf iframe{height:813px;transform:scale(.66667)}}
 @media(max-width:860px){.apc{grid-template-columns:1fr;justify-items:center;text-align:center}.apt>p,.aps{margin-left:auto;margin-right:auto}.aps{text-align:left}.apb{justify-content:center}}
 @media(max-width:700px){
@@ -1043,7 +1044,9 @@ upd();new MutationObserver(upd).observe(H,{attributes:true,attributeFilter:['cla
 <script>
 (function(){const sw=document.getElementById('wsw'),ap=document.getElementById('ap'),wk=document.getElementById('wk'),h=document.getElementById('wkh');if(!sw||!ap||!wk)return;
 const bs=[...sw.querySelectorAll('button')],mob=matchMedia('(max-width:700px)'),cs=[...ap.querySelectorAll('.apc')];
-const url=c=>c.dataset.src+'?r='+Date.now();
+const thm=()=>document.documentElement.classList.contains('light')?'light':'dark';
+const url=c=>c.dataset.src+'?theme='+thm()+'&r='+Date.now();
+new MutationObserver(()=>document.querySelectorAll('.apf iframe,.apx iframe').forEach(f=>{try{f.contentWindow.postMessage({type:'kodmos-theme',theme:thm()},location.origin)}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const go=(f,hash)=>{try{f.contentWindow.location.hash=hash}catch(e){}};
 function mark(list,i){list.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.remove('nx')});const n=list.find(b=>!b.dataset.d);if(n)n.classList.add('nx')}
 function load(c){const f=c.querySelector('iframe');if(f.src)return;f.onload=()=>c.querySelector('.apf').classList.add('ld');f.src=url(c)}
@@ -1058,12 +1061,12 @@ bs.forEach(b=>b.onclick=()=>show(b.dataset.p));
 let x=null;
 function open(c){if(!x){x=document.createElement('div');x.className='apx';x.hidden=true;
     x.innerHTML='<div class="apxh"><b></b><button class="apxr">Сбросить</button><button class="apxc" aria-label="Закрыть">&times;</button></div><div class="apxs"></div><iframe title="Демо приложения"></iframe>';
-    document.body.appendChild(x);x.querySelector('.apxc').onclick=()=>history.back();addEventListener('popstate',close)}
+    document.body.appendChild(x);x.querySelector('.apxc').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
   const f=x.querySelector('iframe'),bar=x.querySelector('.apxs');x.querySelector('b').textContent=c.dataset.name;
   bar.innerHTML='';const st=[...c.querySelectorAll('.aps button')].map(s=>{const b=document.createElement('button');b.textContent=s.querySelector('b').textContent;b.dataset.go=s.dataset.go;bar.appendChild(b);return b});
   mark(st,-1);st.forEach((b,i)=>b.onclick=()=>{b.dataset.d=1;mark(st,i);go(f,b.dataset.go);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
   x.querySelector('.apxr').onclick=()=>{st.forEach(b=>delete b.dataset.d);mark(st,-1);f.src=url(c)};
-  f.src=url(c);x.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({apx:1},'')}
+  f.src=url(c);x.hidden=false;document.documentElement.style.overflow='hidden'}
 function close(){if(!x||x.hidden)return;x.hidden=true;x.querySelector('iframe').src='about:blank';document.documentElement.style.overflow=''}
 })();
 </script>
