@@ -6,7 +6,7 @@
 <title>Штрих: тату-студия на Покровке, примерка тату на своём фото</title>
 <meta name="description" content="Тату-студия Штрих в Москве. Примерьте эскиз на своём фото прямо на сайте: размер, поворот, изгиб по руке и как тату будет выглядеть после заживления.">
 <meta name="theme-color" content="#0F0E0D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0E0D'/%3E%3Cpath d='M22.5 41.5C17 47 13 52 6 54' fill='none' stroke='%23E8503A' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M28 36 21.5 42.5' stroke='%23EFE8DC' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M36 28 29 35' stroke='%23B9AFA2' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M53 11 38 26' stroke='%23EFE8DC' stroke-width='12.5' stroke-linecap='round'/%3E%3Cpath d='M45.2 15.3l3.5 3.5' stroke='%230F0E0D' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0E0D'/%3E%3Crect x='2.91' y='10' width='1.45' height='44' fill='%23EFE8DC'/%3E%3Crect x='5.82' y='10' width='0.73' height='44' fill='%23EFE8DC'/%3E%3Crect x='8.00' y='10' width='2.18' height='40' fill='%23EFE8DC'/%3E%3Crect x='10.91' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='13.82' y='10' width='1.45' height='40' fill='%23EFE8DC'/%3E%3Crect x='16.00' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='18.18' y='10' width='2.91' height='40' fill='%23EFE8DC'/%3E%3Crect x='22.55' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='24.00' y='10' width='1.45' height='40' fill='%23EFE8DC'/%3E%3Crect x='27.64' y='10' width='0.73' height='44' fill='%23EFE8DC'/%3E%3Crect x='29.82' y='10' width='0.73' height='44' fill='%23EFE8DC'/%3E%3Crect x='32.00' y='10' width='2.18' height='40' fill='%23EFE8DC'/%3E%3Crect x='35.64' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='37.09' y='10' width='1.45' height='40' fill='%23EFE8DC'/%3E%3Crect x='40.00' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='42.91' y='10' width='2.91' height='40' fill='%23E8503A'/%3E%3Crect x='46.55' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='48.73' y='10' width='1.45' height='40' fill='%23EFE8DC'/%3E%3Crect x='50.91' y='10' width='0.73' height='40' fill='%23EFE8DC'/%3E%3Crect x='53.82' y='10' width='2.18' height='40' fill='%23EFE8DC'/%3E%3Crect x='57.45' y='10' width='0.73' height='44' fill='%23EFE8DC'/%3E%3Crect x='59.64' y='10' width='1.45' height='44' fill='%23EFE8DC'/%3E%3C/svg%3E">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);</script>
 <style>
 :root{--bg:#0F0E0D;--bg2:#161412;--card:#1B1916;--card2:#23201C;--tx:#EFE8DC;--mu:#A39B8E;--mu2:#6F685E;--ln:rgba(239,232,220,.12);--ln2:rgba(239,232,220,.22);--ac:#E8503A;--ac2:#FF7A5C;--ok:#8FD18B;
@@ -38,7 +38,7 @@ header{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,border
 header.sc{background:var(--bg);border-color:var(--ln)}
 .hd{display:flex;align-items:center;gap:28px;height:72px;padding:0 36px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 26px/1 var(--hd);text-transform:uppercase;letter-spacing:.02em}
-.logo svg{width:36px;height:36px}
+.logo svg{height:46px;width:auto;display:block}
 nav{display:flex;gap:26px;margin-left:auto}
 nav a{text-decoration:none;color:var(--mu);font-size:15px;transition:color .2s}
 nav a:hover{color:var(--tx)}
@@ -73,8 +73,8 @@ nav a:hover{color:var(--tx)}
 .tryh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
 .tryg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
 .stage{position:relative;border-radius:var(--r);overflow:hidden;background:#0b0a09;border:1px solid var(--ln);user-select:none;-webkit-user-select:none}
-.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;margin:0 auto}
-@media (orientation:landscape) and (max-height:560px){.stage{display:grid;grid-template-columns:auto 1fr;align-items:center}.stage canvas{max-height:calc(100svh - 70px)!important;margin:0}.stage .rot{border-top:0;border-left:1px solid var(--ln);align-self:stretch;align-content:center}.stage .hint{display:none}}
+.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(460px,78vh,900px);margin:0 auto}
+@media (hover:none) and (orientation:landscape) and (max-height:560px){.stage{display:grid;grid-template-columns:auto 1fr;align-items:center}.stage canvas{max-height:calc(100svh - 70px)!important;margin:0}.stage .rot{border-top:0;border-left:1px solid var(--ln);align-self:stretch;align-content:center}.stage .hint{display:none}}
 .stage .hint{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(15,14,13,.84);font-size:13px;color:var(--mu);white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .rot{display:grid;grid-template-columns:20px 64px 1fr 44px;align-items:center;gap:4px 12px;padding:8px 18px;background:var(--card);border-top:1px solid var(--ln);font-size:14px}.rot svg{width:20px;height:20px;color:var(--ac)}.rot .est{grid-column:1/-1;font-size:13px;color:var(--mu);padding:2px 0 4px}.rot .est b{color:var(--tx);font-weight:700}
 .rot output{color:var(--mu);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
@@ -94,7 +94,9 @@ nav a:hover{color:var(--tx)}
 .ph button.sel{border-color:var(--ac)}
 .ph .up{display:grid;place-items:center;align-content:center;gap:4px;font-size:12px;color:var(--mu);border:1.5px dashed var(--ln2)}
 .ph .up svg{width:22px;height:22px}
-.fl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fl .up{grid-column:1/-1;aspect-ratio:auto;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card2);border:1.5px dashed var(--ln2);color:var(--tx);font-weight:700;font-size:15px}.fl .up svg{width:20px;height:20px}
+.allb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:var(--ac2)}.allb svg{width:14px;height:14px}
 .fl button{aspect-ratio:1;border-radius:10px;background:#EFE8DC;border:2px solid transparent;position:relative;overflow:hidden;min-width:0}
 .fl button img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}
 .fl button.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
@@ -118,7 +120,28 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ok)}
 
 /* flash */
-.flt{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 28px}
+.sbk{margin-top:44px}
+.bkb{position:relative;display:grid;grid-template-columns:1fr 1fr;perspective:2400px;max-width:1080px;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.bpg{background:#EFE8DC;color:#1a1715;padding:30px 30px 44px;position:relative;display:flex;flex-direction:column}
+.bpg.l{border-radius:14px 3px 3px 14px;background:linear-gradient(90deg,#EFE8DC 86%,#d9d0c2)}
+.bpg.r{border-radius:3px 14px 14px 3px;background:linear-gradient(90deg,#d6cdbf,#EFE8DC 14%)}
+.bpg h5{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a7f72;margin-bottom:14px}
+.pgg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;align-content:start}
+.it{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px;border-radius:10px;transition:background .2s;color:#1a1715}
+.it:hover{background:rgba(0,0,0,.05)}
+.it .im{width:100%;aspect-ratio:1;position:relative;display:block}
+.it img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.it b{font-size:16px;margin-top:4px}.it small{font-size:12px;color:#8a7f72}
+.pn{position:absolute;bottom:16px;font-size:12px;color:#8a7f72}.bpg.l .pn{left:30px}.bpg.r .pn{right:30px}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.3,1);z-index:3}
+.leaf.fw{left:50%;transform-origin:0 50%}.leaf.bw{left:0;transform-origin:100% 50%}
+.leaf>.bpg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf>.bpg.bk2{transform:rotateY(180deg)}
+.bkn{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:26px;font-size:14px;color:var(--mu)}
+.bkx{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ln2);display:grid;place-items:center;transition:border-color .2s}
+.bkx:hover{border-color:var(--ac)}.bkx svg{width:18px;height:18px}#bkP svg{transform:scaleX(-1)}.bkx:disabled{opacity:.3}
+.sbk1 .bkb{grid-template-columns:1fr;max-width:460px}.sbk1 .pgg{grid-template-columns:1fr 1fr}.sbk1 .bpg{border-radius:14px!important;background:#EFE8DC!important}
+.bkb.sl{transition:transform .35s,opacity .35s}
 .fg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .fc{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .fc:hover{transform:translateY(-4px);border-color:var(--ln2)}
@@ -266,12 +289,12 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
  .tp{flex:0 0 72%;scroll-snap-align:center}
  .tp:nth-child(2){transform:none}
  .hcta .btn{width:100%}
- .logo{font-size:22px}
+ .logo svg{height:38px}
  .hd{height:62px;gap:12px;padding:0 18px}
  .ph{grid-template-columns:repeat(5,1fr);gap:6px}
- .fl{grid-template-columns:repeat(4,1fr)}
+ .fl{grid-template-columns:repeat(3,1fr)}
  .sl{grid-template-columns:96px 1fr 40px;font-size:13px}
- .stage canvas{max-height:64vh}
+ .stage canvas{max-height:clamp(380px,64vh,640px)}
  .fg{grid-template-columns:1fr 1fr;gap:10px}
  .fc .tx{padding:10px 12px 12px}
  .fc h3{font-size:18px}
@@ -308,7 +331,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 </svg>
 
 <header id="hdr"><div class="hd">
- <a class="logo" href="#top" aria-label="Штрих"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22.5 41.5C17 47 13 52 6 54" fill="none" stroke="#E8503A" stroke-width="4.4" stroke-linecap="round"/><path d="M28 36 21.5 42.5" stroke="#EFE8DC" stroke-width="2.6" stroke-linecap="round"/><path d="M36 28 29 35" stroke="#B9AFA2" stroke-width="9" stroke-linecap="round"/><path d="M53 11 38 26" stroke="#EFE8DC" stroke-width="12.5" stroke-linecap="round"/><path d="M45.2 15.3l3.5 3.5" stroke="#0F0E0D" stroke-width="1.8" stroke-linecap="round"/></svg>Штрих</a>
+ <a class="logo" href="#top" aria-label="Штрих"><svg viewBox="0 0 160 53" aria-hidden="true"><rect x="0" y="0" width="4" height="34" fill="#EFE8DC"/><rect x="8" y="0" width="2" height="34" fill="#EFE8DC"/><rect x="14" y="0" width="6" height="30" fill="#EFE8DC"/><rect x="22" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="30" y="0" width="4" height="30" fill="#EFE8DC"/><rect x="36" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="42" y="0" width="8" height="30" fill="#EFE8DC"/><rect x="54" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="58" y="0" width="4" height="30" fill="#EFE8DC"/><rect x="68" y="0" width="2" height="34" fill="#EFE8DC"/><rect x="74" y="0" width="2" height="34" fill="#EFE8DC"/><rect x="80" y="0" width="6" height="30" fill="#EFE8DC"/><rect x="90" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="94" y="0" width="4" height="30" fill="#EFE8DC"/><rect x="102" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="110" y="0" width="8" height="30" fill="#E8503A"/><rect x="120" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="126" y="0" width="4" height="30" fill="#EFE8DC"/><rect x="132" y="0" width="2" height="30" fill="#EFE8DC"/><rect x="140" y="0" width="6" height="30" fill="#EFE8DC"/><rect x="150" y="0" width="2" height="34" fill="#EFE8DC"/><rect x="156" y="0" width="4" height="34" fill="#EFE8DC"/><text x="0" y="51" textLength="160" lengthAdjust="spacing" fill="#EFE8DC" font-size="14" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ШТРИХ</text></svg></a>
  <nav><a href="#try">Примерка</a><a href="#flash">Эскизы</a><a href="#masters">Мастера</a><a href="#prices">Цены</a><a href="#heal">Заживление</a><a href="#book">Контакты</a></nav>
  <a class="btn p" href="#book">Записаться</a>
 </div></header>
@@ -349,6 +372,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
    <div class="box rv d2"><h4>Эскиз <small id="dName">Ласточка</small></h4>
     <div class="fl" id="fls"></div>
     <input type="file" id="fDs" accept="image/*" hidden>
+    <a class="allb" href="#flash">Вся книга эскизов<svg><use href="#i-arr"/></svg></a>
     <p class="dnote">Свой эскиз: рисунок на белом или прозрачном фоне. Тёмные линии станут тату, фон исчезнет. Фото с готовой тату не подойдёт.</p>
    </div>
    <div class="box rv d3">
@@ -368,11 +392,10 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 
 <section id="flash"><div class="w">
  <p class="kick rv"><i></i>Флэш</p>
- <h2 class="rv d1">Готовые эскизы, <em>каждый один раз</em></h2>
- <p class="lead rv d2">Эскизы из витрины бьём только одному человеку: после сеанса снимаем рисунок с сайта. Под каждым указан самый маленький размер, при котором линии не сольются. Цену считаем по итоговому размеру.</p>
- <div class="flt rv d2" id="flt"></div>
- <div class="fg" id="fg"></div>
- <p class="fnote rv"><svg><use href="#i-once"/></svg>Хотите свой рисунок? Мастер нарисует эскиз по вашей идее, его тоже можно загрузить в примерочную.</p>
+ <h2 class="rv d1">Книга <em>эскизов</em></h2>
+ <p class="lead rv d2">Обычно приходят со своей идеей, и мастер рисует под неё. Если идеи пока нет, полистайте книгу: нажмите на рисунок, и он встанет на фото в примерочной. Под каждым указан самый маленький размер, при котором линии не сольются.</p>
+ <div class="sbk rv d2" id="bk"><div class="bkb" id="bkb"></div>
+  <div class="bkn"><button class="bkx" id="bkP" aria-label="Назад"><svg><use href="#i-arr"/></svg></button><span id="bkN"></span><button class="bkx" id="bkX" aria-label="Дальше"><svg><use href="#i-arr"/></svg></button></div></div>
 </div></section>
 
 <section id="masters" style="padding-top:40px"><div class="w">
@@ -399,7 +422,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
  <h2 class="rv d1">Считаем <em>по размеру</em>, не по часам</h2>
  <div class="pg">
   <div class="pc rv"><div class="sz"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><h3>Мини</h3></div><p style="color:var(--mu)">до 5 см, около часа</p><div class="num">от 5 000 <small>₽</small></div><ul><li><svg><use href="#i-ok"/></svg>Надписи, символы, контур</li><li><svg><use href="#i-ok"/></svg>Можно в день обращения</li></ul></div>
-  <div class="pc hl rv d1"><div class="sz"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><h3>Средняя</h3></div><p style="color:var(--mu)">до 12 см, 2–3 часа</p><div class="num">от 12 000 <small>₽</small></div><ul><li><svg><use href="#i-ok"/></svg>Все эскизы из витрины</li><li><svg><use href="#i-ok"/></svg>Тени, точки, заливка</li></ul></div>
+  <div class="pc hl rv d1"><div class="sz"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><h3>Средняя</h3></div><p style="color:var(--mu)">до 12 см, 2–3 часа</p><div class="num">от 12 000 <small>₽</small></div><ul><li><svg><use href="#i-ok"/></svg>Любой эскиз из книги</li><li><svg><use href="#i-ok"/></svg>Тени, точки, заливка</li></ul></div>
   <div class="pc rv d2"><div class="sz"><svg width="38" height="38" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 2v20M17 2v20" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/></svg><h3>Большая</h3></div><p style="color:var(--mu)">от 15 см, сеансами по 5 часов</p><div class="num">22 000 <small>₽ / сеанс</small></div><ul><li><svg><use href="#i-ok"/></svg>Рукава, спина, бедро</li><li><svg><use href="#i-ok"/></svg>Цена фиксируется до начала</li></ul></div>
  </div>
  <div class="extra rv d1"><div><b>Эскиз по вашей идее: 3 000 ₽</b>Вычитаем из сеанса, если бьёте у нас</div><div><b>Коррекция бесплатно</b>В первые два месяца после сеанса</div><div><b>Консультация 0 ₽</b>Приходите с примеркой с сайта</div></div>
@@ -611,7 +634,10 @@ const M=[{id:'artem',n:'Артём',img:'m1',sty:'Графика и дотвор
  {id:'timur',n:'Тимур',img:'m3',sty:'Олдскул и чёрно-белый',x:'11 лет',p:'Ласточки, рыбы, кинжалы: классика с плотной заливкой, которая держится десятилетиями.',free:'с 19 декабря'}];
 const F=[{f:'01',n:'Ласточка',m:'timur',sz:'9 см',pr:12000},{f:'02',n:'Пион',m:'vera',sz:'12 см',pr:16000},{f:'03',n:'Месяц',m:'vera',sz:'7 см',pr:9000},{f:'04',n:'Змея и кинжал',m:'artem',sz:'15 см',pr:22000,busy:1},
  {f:'05',n:'Горы',m:'artem',sz:'8 см',pr:10000},{f:'06',n:'Карп',m:'timur',sz:'16 см',pr:22000},{f:'07',n:'Олива',m:'vera',sz:'10 см',pr:11000},{f:'08',n:'Мотылёк',m:'vera',sz:'14 см',pr:15000},
- {f:'09',n:'Волк',m:'artem',sz:'14 см',pr:18000},{f:'10',n:'Мандала',m:'artem',sz:'18 см',pr:22000}];
+ {f:'09',n:'Волк',m:'artem',sz:'14 см',pr:18000},{f:'10',n:'Мандала',m:'artem',sz:'18 см',pr:22000},
+ {f:'a11',n:'Роза',sz:'10 см'},{f:'a12',n:'Спящая лиса',sz:'12 см'},{f:'a13',n:'Кит',sz:'14 см'},{f:'a14',n:'Ключ',sz:'9 см'},{f:'a15',n:'Солнце',sz:'10 см'},{f:'a16',n:'Якорь',sz:'9 см'},{f:'a17',n:'Кошка',sz:'10 см'},
+ {f:'a18',n:'Компас',sz:'10 см'},{f:'a19',n:'Череп в цветах',sz:'14 см'},{f:'a20',n:'Медуза',sz:'12 см'},{f:'a21',n:'Сакура',sz:'14 см'},{f:'a22',n:'Перо',sz:'10 см'},{f:'a23',n:'Лотос',sz:'9 см'},{f:'a24',n:'Сердце и кинжал',sz:'12 см'}];
+const TH=[['Звери и птицы',['01','09','a12','a17','08','a13']],['Небо, вода, горы',['03','a15','05','06','a20','a18']],['Цветы и ветки',['02','a11','a21','a23','07','a22']],['Символы',['04','a24','a19','a14','a16','10']]];
 const PH=[{img:'d1',cm:32,T:{x:.36,y:.73,s:.3,r:-.12,bend:.12}},{img:'d2',cm:50,T:{x:.5,y:.6,s:.34,r:0,bend:.05}},{img:'d3',cm:24,T:{x:.3,y:.72,s:.38,r:-.9,bend:.1}},{img:'d4',cm:50,T:{x:.33,y:.62,s:.2,r:.1,bend:.08}}];
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
 const mName=id=>M.find(m=>m.id===id)?.n||'';
@@ -632,10 +658,13 @@ const setBusy=(on,t)=>{busyN+=on?1:-1;stage.classList.toggle('ld',busyN>0);if(t)
 const imgCache={};
 const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src}));
 $('#phs').innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-label="Фото ${i+1}"><img src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async"></button>`).join('')+`<button class="up" id="bUp"><svg><use href="#i-up"/></svg>Своё</button>`;
-$('#fls').innerHTML=F.map((d,i)=>`<button data-i="${i}" aria-label="${d.n}"><img src="flash/${d.f}.png" alt="" loading="lazy" decoding="async"></button>`).join('')+`<button class="up" id="bUpD">Свой<br>эскиз</button>`;
+const FEAT=[0,10,11,1,2,12];
+function renderFls(){const L=FEAT.slice();if(curD>=0&&!L.includes(curD))L[5]=curD;
+ $('#fls').innerHTML=`<button class="up${curD<0&&ownDesign?' sel':''}" id="bUpD"><svg><use href="#i-up"/></svg>Загрузить свой эскиз</button>`+L.map(i=>`<button data-i="${i}" aria-label="${F[i].n}" class="${i===curD?'sel':''}"><img src="flash/${F[i].f}.png" alt="" decoding="async"></button>`).join('')}
+renderFls();
 async function pickPhoto(i,keep){if(i===curPh)return;curPh=i;$$('#phs button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
  setBusy(true,'Готовим фото…');try{const p=PH[i];const [im,mk]=await Promise.all([loadImg(`img/${p.img}.jpg`),loadImg(`img/${p.img}m.png`)]);await eng.setPhoto(im,null,mk);Object.assign(eng.T,p.T);syncUI();eng.render();placeKnob()}finally{setBusy(false)}}
-async function pickDesign(i){curD=i;ownDesign=null;$$('#fls button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));$('#dName').textContent=F[i].n;const im=await loadImg(`flash/${F[i].f}.png`);eng.setDesign(im);placeKnob()}
+async function pickDesign(i){curD=i;ownDesign=null;renderFls();$('#dName').textContent=F[i].n;const im=await loadImg(`flash/${F[i].f}.png`);eng.setDesign(im);placeKnob()}
 $('#phs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bUp'){$('#fPh').click();return}pickPhoto(+b.dataset.i)});
 $('#fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bUpD'){$('#fDs').click();return}pickDesign(+b.dataset.i)});
 $('#fPh').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
@@ -645,7 +674,7 @@ $('#fPh').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
   setBusy(false);Object.assign(eng.T,{x:.5,y:.55,s:.3,r:0,bend:0});syncUI();eng.render();placeKnob();
   if(eng.P.modelArea<.01)toast('Кожу на фото почти не нашли, рисунок ложится по цвету кожи рядом');else toast('Кожа найдена, двигайте рисунок');
  }catch(err){console.warn(err);setBusy(false);toast('Не получилось открыть фото, попробуйте другое')}});
-$('#fDs').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';try{const im=await loadImg(URL.createObjectURL(f));if(!eng.setDesign(im)){toast('Это похоже на фото, а не на эскиз. Нужен рисунок на белом или прозрачном фоне');if(curD>=0)eng.setDesign(await loadImg(`flash/${F[curD].f}.png`));return}ownDesign=im;curD=-1;$$('#fls button').forEach(b=>b.classList.toggle('sel',b.id==='bUpD'));$('#dName').textContent='Свой эскиз';toast('Фон убран, тёмные линии стали тату')}catch(err){toast('Не получилось открыть эскиз')}});
+$('#fDs').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';try{const im=await loadImg(URL.createObjectURL(f));if(!eng.setDesign(im)){toast('Это похоже на фото, а не на эскиз. Нужен рисунок на белом или прозрачном фоне');if(curD>=0)eng.setDesign(await loadImg(`flash/${F[curD].f}.png`));return}ownDesign=im;curD=-1;renderFls();$('#dName').textContent='Свой эскиз';toast('Фон убран, тёмные линии стали тату')}catch(err){toast('Не получилось открыть эскиз')}});
 
 /* sliders */
 const SL=[['rS','s',v=>v/100,v=>Math.round(v*100),v=>v+'%'],['rR','r',v=>v*Math.PI/180,v=>Math.round(v*180/Math.PI),v=>v+'°'],['rA','age',v=>v/100,v=>Math.round(v*100),v=>v<50?'свежая':'зажила'],['rO','op',v=>v/100,v=>Math.round(v*100),v=>v+'%']];
@@ -702,15 +731,26 @@ function attach(){const c=$('#attC'),x=c.getContext('2d');const s=Math.max(c.wid
  const z=Math.min(2.2,Math.max(1,(cw*.7)/Math.max(g.dw,g.dh)));const w2=cw/z,h2=ch/z;sx=Math.min(Math.max(0,g.cx-w2/2),cv.width-w2);sy=Math.min(Math.max(0,g.cy-h2/2),cv.height-h2);
  x.drawImage(cv,sx,sy,w2,h2,0,0,c.width,c.height);attached=true;$('#att').classList.add('on');
  $('#attT').textContent=(curD>=0?F[curD].n:'Свой эскиз')+(curPh>=0?', демо-фото':', ваше фото')}
-$('#bBook').addEventListener('click',()=>{if(!eng.P){toast('Сначала выберите фото');return}attach();if(curD>=0){$('#fD').value=F[curD].f;$('#fM').value=F[curD].m}document.getElementById('book').scrollIntoView({behavior:'smooth'})});
+$('#bBook').addEventListener('click',()=>{if(!eng.P){toast('Сначала выберите фото');return}attach();if(curD>=0){$('#fD').value=F[curD].f}document.getElementById('book').scrollIntoView({behavior:'smooth'})});
 $('#attX').addEventListener('click',()=>{attached=false;$('#att').classList.remove('on')});
 
-/* flash grid */
-const flt=$('#flt');let fm='all';
-flt.innerHTML=[['all','Все'],...M.map(m=>[m.id,m.n])].map(([k,n])=>`<button class="chip${k==='all'?' on':''}" data-k="${k}">${n}</button>`).join('');
-$('#fg').innerHTML=F.map((d,i)=>`<article class="fc rv d${i%4}" data-m="${d.m}"><div class="pic"><span class="st${d.busy?' bz':''}">${d.busy?'Забронирован':'Свободен'}</span><img src="flash/${d.f}.png" alt="${d.n}" loading="lazy" decoding="async"></div><div class="tx"><h3>${d.n}</h3><span class="mt">${mName(d.m)}</span><div class="pr"><b>от ${d.sz}</b><button data-i="${i}">Примерить<svg><use href="#i-arr"/></svg></button></div></div></article>`).join('');
-flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm=b.dataset.k;$$('#flt .chip').forEach(c=>c.classList.toggle('on',c===b));$$('.fc').forEach(c=>c.classList.toggle('hide',fm!=='all'&&c.dataset.m!==fm))});
-$('#fg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;if(F[i].busy){toast('Этот эскиз уже забронирован, но примерить можно')}pickDesign(i);if(curPh===-1)pickPhoto(0);document.getElementById('try').scrollIntoView({behavior:'smooth'})});
+/* sketch book */
+const PG=[];TH.forEach(([t,ids])=>{for(let k=0;k<ids.length;k+=6)PG.push({t,ids:ids.slice(k,k+6)})});
+const pgH=(n,side,cls='')=>{const g=PG[n];if(!g)return`<div class="bpg ${side} ${cls}"></div>`;return`<div class="bpg ${side} ${cls}"><h5>${g.t}</h5><div class="pgg">${g.ids.map(f=>{const i=F.findIndex(d=>d.f===f);return`<button class="it" data-i="${i}"><span class="im"><img src="flash/${f}.png" alt="" loading="lazy" decoding="async"></span><b>${F[i].n}</b><small>от ${F[i].sz}</small></button>`}).join('')}</div><span class="pn">${n+1}</span></div>`};
+const bkb=$('#bkb'),bk=$('#bk');let bp=0,bBusy=0;const one=()=>matchMedia('(max-width:760px)').matches;
+function bkDraw(){bk.classList.toggle('sbk1',one());const st=one()?1:2;bp-=bp%st;bkb.innerHTML=one()?pgH(bp,'l'):pgH(bp,'l')+pgH(bp+1,'r');
+ const tot=Math.ceil(PG.length/st);$('#bkN').textContent=`${bp/st+1} / ${tot}`;$('#bkP').disabled=bp===0;$('#bkX').disabled=bp+st>=PG.length}
+function bkGo(d){if(bBusy)return;const st=one()?1:2,np=bp+d*st;if(np<0||np>=PG.length)return;bBusy=1;
+ if(one()||matchMedia('(prefers-reduced-motion:reduce)').matches){bkb.classList.add('sl');bkb.style.transform=`translateX(${-d*30}px)`;bkb.style.opacity=0;setTimeout(()=>{bp=np;bkDraw();bkb.style.transition='none';bkb.style.transform=`translateX(${d*30}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{bkb.style.transition='';bkb.style.transform='';bkb.style.opacity=1;setTimeout(()=>{bBusy=0},350)}))},300);return}
+ const lf=document.createElement('div');
+ if(d>0){bkb.innerHTML=pgH(bp,'l')+pgH(np+1,'r');lf.className='leaf fw';lf.innerHTML=pgH(bp+1,'r')+pgH(np,'l','bk2')}
+ else{bkb.innerHTML=pgH(np,'l')+pgH(bp+1,'r');lf.className='leaf bw';lf.innerHTML=pgH(bp,'l')+pgH(np+1,'r','bk2')}
+ bkb.appendChild(lf);requestAnimationFrame(()=>requestAnimationFrame(()=>{lf.style.transform=`rotateY(${d>0?-180:180}deg)`}));
+ setTimeout(()=>{bp=np;bkDraw();bBusy=0},820)}
+$('#bkP').addEventListener('click',()=>bkGo(-1));$('#bkX').addEventListener('click',()=>bkGo(1));
+let bx=null;bkb.addEventListener('touchstart',e=>{bx=e.touches[0].clientX},{passive:true});bkb.addEventListener('touchend',e=>{if(bx==null)return;const dx=e.changedTouches[0].clientX-bx;bx=null;if(Math.abs(dx)>50)bkGo(dx<0?1:-1)});
+let bmq=one();addEventListener('resize',()=>{if(one()!==bmq){bmq=one();bkDraw()}});bkDraw();
+bkb.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;pickDesign(+b.dataset.i);if(curPh===-1)pickPhoto(0);document.getElementById('try').scrollIntoView({behavior:'smooth'})});
 $('#fD').innerHTML+=F.map(d=>`<option value="${d.f}">${d.n}</option>`).join('');
 $('#fM').innerHTML+=M.map(m=>`<option value="${m.id}">${m.n}</option>`).join('');
 
@@ -720,13 +760,13 @@ $('#mg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]')
 
 /* healing: same engine, a second small canvas */
 const HD=[{h:'Первые три дня',p:'Кожа вокруг рисунка красная и горячая, тату блестит под плёнкой. Это нормально: идёт отёк.',y:['Носить плёнку, которую наклеил мастер','Промывать тёплой водой без отдушек'],n:['Сауна, бассейн, спортзал','Алкоголь в первый вечер']},
- {h:'Неделя',p:'Краснота уходит, рисунок кажется мутным. Появляется тонкая корочка.',y:['Тонкий слой заживляющего крема 2–3 раза в день','Свободная одежда из хлопка'],n:['Чесать и сдирать корочки','Солнце на тату']},
- {h:'Две недели',p:'Шелушится, как после загара, и чешется. Местами рисунок кажется бледным: это отходит верхний слой.',y:['Похлопывать, если чешется','Крем без запаха'],n:['Скраб и мочалка','Загар и солярий']},
- {h:'Месяц',p:'Кожа зажила. Чёрный чуть мягче, чем в день сеанса: так и должно быть, свежая тату всегда темнее зажившей.',y:['SPF 50 на солнце','Бесплатная коррекция, если что-то бледнее'],n:['Ничего особенного: живите как раньше']},
+ {h:'Неделя',p:'Краснота уходит, появляется тонкая корочка. Рисунок может казаться чуть мутным: это заживающая кожа сверху.',y:['Тонкий слой заживляющего крема 2–3 раза в день','Свободная одежда из хлопка'],n:['Чесать и сдирать корочки','Солнце на тату']},
+ {h:'Две недели',p:'Шелушится, как после загара, и чешется. Корочки сходят, под ними тонкая новая кожа, через неё рисунок видно чуть хуже.',y:['Похлопывать, если чешется','Крем без запаха'],n:['Скраб и мочалка','Загар и солярий']},
+ {h:'Месяц',p:'Новая кожа окрепла, линии снова чёткие. Чёрный чуть мягче, чем в день сеанса: свежая тату всегда темнее зажившей.',y:['SPF 50 на солнце','Бесплатная коррекция, если что-то бледнее'],n:['Ничего особенного: живите как раньше']},
  {h:'Полгода и год',p:'Рисунок почти такой же, как через месяц. Чёрный держится дольше всех цветов, линии на месте.',y:['SPF 50 летом и на море','Увлажнять кожу, особенно зимой'],n:['Солярий: ультрафиолет выжигает пигмент быстрее всего']},
  {h:'Через годы',p:'Тонкие линии понемногу расплываются и могут стать шире, чёрный сереет. Быстрее всего там, где много солнца: кисти, шея, плечи.',y:['Мастер освежит рисунок за один короткий сеанс','Чем толще линии, тем дольше они живут'],n:['Сильно худеть или набирать вес резко: рисунок растягивается']}];
-const ST=[{l:'1 день',c:0,red:1,film:.5,flake:0,age:.03,op:1},{l:'3 дня',c:0,red:.55,film:.2,flake:0,age:.06,op:1},{l:'1 неделя',c:1,red:.18,film:0,flake:.35,age:.25,op:.93},{l:'2 недели',c:2,red:0,film:0,flake:.22,age:.3,op:.86},
- {l:'1 месяц',c:3,red:0,film:0,flake:0,age:.2,op:.95},{l:'6 месяцев',c:4,red:0,film:0,flake:0,age:.22,op:.95},{l:'1 год',c:4,red:0,film:0,flake:0,age:.25,op:.94},{l:'5 лет',c:5,red:0,film:0,flake:0,age:.5,op:.9},{l:'10 лет',c:5,red:0,film:0,flake:0,age:.8,op:.86}];
+const ST=[{l:'1 день',c:0,red:1,film:.5,flake:0,age:0,op:1},{l:'3 дня',c:0,red:.55,film:.25,flake:0,age:.02,op:1},{l:'1 неделя',c:1,red:.15,film:.1,flake:.3,age:.06,op:.98},{l:'2 недели',c:2,red:0,film:.05,flake:.2,age:.1,op:.97},
+ {l:'1 месяц',c:3,red:0,film:0,flake:0,age:.14,op:.96},{l:'6 месяцев',c:4,red:0,film:0,flake:0,age:.17,op:.955},{l:'1 год',c:4,red:0,film:0,flake:0,age:.21,op:.95},{l:'5 лет',c:5,red:0,film:0,flake:0,age:.45,op:.91},{l:'10 лет',c:5,red:0,film:0,flake:0,age:.7,op:.87}];
 $('#hcard').innerHTML=HD.map(st=>`<div><h3>${st.h}</h3><p>${st.p}</p><ul>${st.y.map(t=>`<li class="y"><svg><use href="#i-ok"/></svg>${t}</li>`).join('')}${st.n.map(t=>`<li class="n"><svg><use href="#i-no"/></svg>${t}</li>`).join('')}</ul></div>`).join('');
 const hcv=$('#hcv'),heng=createTryOn({canvas:hcv,vendor:'',maxSide:900});let hReady=false;
 function hRender(){const st=ST[+$('#rD').value];paintRange($('#rD'));$('#hdd').textContent=st.l;Object.assign(heng.T,{red:st.red,film:st.film,flake:st.flake,age:st.age,op:st.op});if(hReady)heng.render();[...$('#hcard').children].forEach((c,i)=>c.classList.toggle('on',i===st.c))}
