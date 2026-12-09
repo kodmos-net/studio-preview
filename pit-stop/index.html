@@ -352,14 +352,14 @@ body.lock{overflow:hidden}html:has(body.lock){overflow:hidden}
 /* theme toggle */
 .tgl{position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--ln2);background:transparent;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center;transition:border-color .2s,background-color .2s}
 .tgl:hover{border-color:var(--ink);background:var(--hov)}
-.tgl svg{position:absolute;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:filter .3s}
-.tgl .lens{fill:transparent;transition:fill .3s,stroke .3s}
-.tgl .bm{stroke-dasharray:1 2;stroke-dashoffset:.55;opacity:.45;transition:stroke-dashoffset .3s cubic-bezier(.4,0,.6,1),stroke .3s}
-.tgl .b2{--d:.06s}.tgl .b3{--d:.12s}
-html.dark .tgl svg{filter:drop-shadow(0 0 2.5px rgba(255,196,46,.55))}
-html.dark .tgl .lens{fill:var(--yel);stroke:var(--yel)}
-html.dark .tgl .bm{stroke:var(--yel);stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .4s cubic-bezier(.2,.7,.2,1) var(--d,0s),stroke .3s}
-@media(prefers-reduced-motion:no-preference){html.tt .tgl svg{transition:filter .3s!important}html.tt .tgl .lens{transition:fill .3s,stroke .3s!important}html.tt .tgl .bm{transition:stroke-dashoffset .3s cubic-bezier(.4,0,.6,1),stroke .3s!important}html.tt.dark .tgl .bm{transition:stroke-dashoffset .4s cubic-bezier(.2,.7,.2,1) var(--d,0s),stroke .3s!important}}
+.tgl svg{position:absolute;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:filter .35s}
+.tgl .lens{fill:transparent;transition:fill .35s,stroke .35s}
+.tgl .bm{transform-box:view-box;transform-origin:var(--o);transform:rotate(-24deg) scaleX(.8);transition:transform .45s cubic-bezier(.3,1.4,.5,1) var(--d,0s),stroke .35s}
+.tgl .b2{--d:.04s}.tgl .b3{--d:.08s}.tgl .b4{--d:.12s}
+html.dark .tgl svg{filter:drop-shadow(0 0 2.5px rgba(70,140,255,.7))}
+html.dark .tgl .lens{fill:#3D86FF;stroke:#3D86FF}
+html.dark .tgl .bm{stroke:#3D86FF;transform:none}
+@media(prefers-reduced-motion:no-preference){html.tt .tgl svg{transition:filter .35s!important}html.tt .tgl .lens{transition:fill .35s,stroke .35s!important}html.tt .tgl .bm{transition:transform .45s cubic-bezier(.3,1.4,.5,1) var(--d,0s),stroke .35s!important}}
 html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color .3s,border-color .3s,fill .3s,stroke .3s,box-shadow .3s,opacity .3s!important}
 
 @media(max-width:1060px){nav .tel{display:none}}
@@ -441,7 +441,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
  <a class="logo h" href="#top" aria-label="Pit Stop"><svg><use href="#lg"/></svg><span>Pit<b>/</b>Stop</span></a>
  <div class="links"><a href="#services">Услуги и цены</a><a href="#book">Запись</a><a href="#status-demo">Статус ремонта</a><a href="#masters">Мастера</a><a href="#contacts">Контакты</a></div>
  <a class="tel" href="tel:+74951204747">+7 495 120-47-47</a>
- <button class="tgl" id="tgl" type="button" aria-label="Переключить тему"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm b1" pathLength="1" d="M14 8.6L20.5 6.9"/><path class="bm b2" pathLength="1" d="M14 12H20.8"/><path class="bm b3" pathLength="1" d="M14 15.4L20.5 17.1"/><path class="lens" d="M3.5 6.5H6.5a5.5 5.5 0 0 1 0 11H3.5z"/></svg></button>
+ <button class="tgl" id="tgl" type="button" aria-label="Переключить тему"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm b1" style="--o:10.6px 7.6px" d="M10.6 7.6H3"/><path class="bm b2" style="--o:10.6px 10.5px" d="M10.6 10.5H3"/><path class="bm b3" style="--o:10.6px 13.5px" d="M10.6 13.5H3"/><path class="bm b4" style="--o:10.6px 16.4px" d="M10.6 16.4H3"/><path class="lens" d="M13.4 6.4H15a5.6 5.6 0 0 1 0 11.2h-1.6z"/></svg></button>
  <a class="btn" href="#book">Записаться</a>
 </div></nav>
 
