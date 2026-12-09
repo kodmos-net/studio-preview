@@ -849,7 +849,7 @@ html.tt .theme-t svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity 
 </div>
 
 <script>
-if('scrollRestoration' in history)history.scrollRestoration='manual';
+if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);
 addEventListener('load',()=>document.body.classList.add('loaded'));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rub=n=>n.toLocaleString('ru-RU')+' ₽';
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

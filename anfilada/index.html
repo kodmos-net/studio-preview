@@ -6,7 +6,7 @@
 <title>Анфилада: банкетный зал на Пречистенке</title>
 <meta name="description" content="Банкетный зал «Анфилада»: три зала до 120 гостей, рассадка гостей прямо на сайте, меню и итоговая сумма считаются сразу.">
 <meta name="theme-color" content="#F6F1E9">
-<script>try{if(localStorage.getItem('anf-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);try{if(localStorage.getItem('anf-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 :root{--bg:#F6F1E9;--bg2:#ECE3D5;--bg3:#E2D6C4;--card:#FFFDF9;--ink:#231A1D;--mu:#7B6F69;--ln:rgba(35,26,29,.13);--wine:#7D1F36;--wine2:#9E3350;--gold:#B8955A;--gold2:#D8BE8E;--ok:#4E7A3A;--r:22px;
  --serif:"Baskerville","Hoefler Text","Libre Baskerville","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -62,6 +62,15 @@ h1 em{font-style:italic;color:var(--wine)}
 .ar.a3{inset:16.5% 21% 0;overflow:hidden;border:1px solid var(--gold);box-shadow:0 30px 60px -30px rgba(40,10,20,.55)}
 .ar.a3 img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 18s ease-in-out infinite alternate}
 @keyframes arIn{from{opacity:0;transform:scale(.9)}}
+@supports (animation-timeline:scroll()){
+ .ar.zs{animation:var(--zk) linear both;animation-timeline:scroll(root);animation-range:0 85vh}
+ .ar.a0{--zk:z0}.ar.a1{--zk:z1}.ar.a2{--zk:z2}.ar.a3{--zk:z3}
+ @keyframes z0{62%{opacity:0}to{transform:scale(2.5);opacity:0}}
+ @keyframes z1{80%{opacity:0}to{transform:scale(2.08);opacity:0}}
+ @keyframes z2{to{transform:scale(1.66);opacity:.1}}
+ @keyframes z3{to{transform:scale(1.24)}}
+}
+
 @keyframes kb{to{transform:scale(1.18) translateY(-2%)}}
 .cap{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;color:var(--mu);letter-spacing:.06em}
 .hrt{display:grid;gap:14px;padding-bottom:28px;max-width:330px;justify-self:end;width:100%}
@@ -831,11 +840,13 @@ $('#bf').onsubmit=e=>{e.preventDefault();const n=$('#fName'),ph=$('#fPhone');
 
 /* hero: проход сквозь арки при прокрутке */
 const hero=$('.hero'),arcs=$$('.ar');let hRaf=0,heroVis=true;
-function heroScroll(){hRaf=0;if(!heroVis)return;const p=Math.min(1,Math.max(0,scrollY/heroH));
+function heroScroll(){hRaf=0;if(!heroVis||cssZoom||touch)return;const p=Math.min(1,Math.max(0,scrollY/heroH));
  arcs.forEach((a,i)=>{const s=1+p*(1.5-i*.42);a.style.transform=`scale(${s.toFixed(4)})`;a.style.opacity=i<3?Math.max(0,1-p*(1.6-i*.35)).toFixed(3):''})}
 let heroH=hero.offsetHeight*.85;addEventListener('resize',()=>{heroH=hero.offsetHeight*.85},{passive:true});
 addEventListener('scroll',()=>{if(!hRaf)hRaf=requestAnimationFrame(heroScroll)},{passive:true});
-setTimeout(()=>arcs.forEach(a=>a.style.animation='none'),1900);
+/* where the browser can, the walk through the arches runs on the compositor (smooth on phones); otherwise JS on desktop only */
+const cssZoom=CSS.supports('animation-timeline','scroll()');const touch=matchMedia('(hover:none)').matches;
+setTimeout(()=>arcs.forEach(a=>{a.style.animation=cssZoom?'':'none';if(cssZoom)a.classList.add('zs')}),1900);
 
 /* reveal + pause offscreen */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});

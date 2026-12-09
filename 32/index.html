@@ -238,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <button class="fab" id="fab"><span class="av"><svg width="20" height="20" style="color:#0F3D35"><use href="#spark"/></svg></span><span>Спросить ассистента</span></button>
 
 <script>
-if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);
 (()=>{const go=()=>document.body.classList.add('loaded');const im=document.querySelector('.hero img,header img:not([src$=".svg"])');if(!im||im.complete)requestAnimationFrame(go);else{im.addEventListener('load',go);im.addEventListener('error',go)}setTimeout(go,900)})();
 const $=s=>document.querySelector(s),rub=n=>n.toLocaleString('ru-RU')+' ₽';
 /* прайс: ключевые слова, цена, что входит, длительность, врач */
