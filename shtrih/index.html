@@ -72,8 +72,9 @@ nav a:hover{color:var(--tx)}
 #try{background:var(--bg2);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .tryh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
 .tryg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
-.stage{position:relative;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--ln);user-select:none;-webkit-user-select:none}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;background:#0b0a09;border:1px solid var(--ln);user-select:none;-webkit-user-select:none}
 .stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;margin:0 auto}
+@media (orientation:landscape) and (max-height:560px){.stage{display:grid;grid-template-columns:auto 1fr;align-items:center}.stage canvas{max-height:calc(100svh - 70px)!important;margin:0}.stage .rot{border-top:0;border-left:1px solid var(--ln);align-self:stretch;align-content:center}.stage .hint{display:none}}
 .stage .hint{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(15,14,13,.84);font-size:13px;color:var(--mu);white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .rot{display:grid;grid-template-columns:20px 64px 1fr 44px;align-items:center;gap:4px 12px;padding:8px 18px;background:var(--card);border-top:1px solid var(--ln);font-size:14px}.rot svg{width:20px;height:20px;color:var(--ac)}.rot .est{grid-column:1/-1;font-size:13px;color:var(--mu);padding:2px 0 4px}.rot .est b{color:var(--tx);font-weight:700}
 .rot output{color:var(--mu);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
@@ -625,7 +626,7 @@ tps.forEach(t=>{const on=()=>t.classList.add('before'),off=()=>t.classList.remov
 
 /* try-on */
 const cv=$('#cv'),stage=$('#stage'),knob={style:{},addEventListener(){},setPointerCapture(){}},hint=$('#hint');
-const eng=createTryOn({canvas:cv,vendor:new URL('vendor',location.href).href.replace(/\/$/,''),maxSide:matchMedia('(hover:none)').matches?1000:1300});
+const eng=createTryOn({canvas:cv,vendor:new URL('vendor',location.href).href.replace(/\/$/,''),maxSide:matchMedia('(hover:none)').matches?1200:1400});
 let curPh=-1,curD=0,ownDesign=null,busyN=0;
 const setBusy=(on,t)=>{busyN+=on?1:-1;stage.classList.toggle('ld',busyN>0);if(t)$('#busyT').textContent=t};
 const imgCache={};
