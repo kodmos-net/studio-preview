@@ -40,6 +40,7 @@ h2 em,h1 em{font-style:normal;color:var(--ac)}
 .btn.g:hover{border-color:var(--tx)}
 .btn svg{width:18px;height:18px}
 section{padding:120px 0;position:relative}
+#masters,#works,#prices,#heal,#faq{scroll-margin-top:56px}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -70,7 +71,7 @@ nav a:hover{color:var(--tx)}
 .tp.before .ink{-webkit-mask-size:100% 0%;mask-size:100% 0%;transition-duration:.35s}
 .tp figcaption{color:var(--onph);position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(15,14,13,.82);font-size:13px}
 .tp figcaption b{font-weight:700}
-.tp figcaption span{color:var(--mu)}
+.tp figcaption span{color:#A39B8E}
 .tp .tg{position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(15,14,13,.82);color:#A39B8E}
 .hcta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 .priv{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:14px;margin-top:16px}
@@ -104,7 +105,7 @@ nav a:hover{color:var(--tx)}
 .ph .up svg{width:22px;height:22px}
 .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .fl .up{grid-column:1/-1;aspect-ratio:auto;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card2);border:1.5px dashed var(--ln2);color:var(--tx);font-weight:700;font-size:15px}.fl .up svg{width:20px;height:20px}
-.allb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:var(--ac2)}.allb svg{width:14px;height:14px}
+.allb{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:8px 0;font-size:14px;font-weight:700;color:var(--ac2)}.allb svg{width:14px;height:14px}
 .fl button{aspect-ratio:1;border-radius:10px;background:#EFE8DC;border:2px solid transparent;position:relative;overflow:hidden;min-width:0}
 .fl button img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}
 .fl button.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
@@ -194,14 +195,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .ms p{color:var(--mu);font-size:15px}
 .ms .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln);font-size:14px}
 .ms .row span{color:var(--mu)}
-.ms .row button{font-weight:700;color:var(--tx);border-bottom:1.5px solid var(--ac)}
+.ms .row button{font-weight:700;color:var(--tx);border-bottom:1.5px solid var(--ac);padding:10px 0 6px}
 
 /* works */
 .wk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
 .wk figure{border-radius:var(--r);overflow:hidden;position:relative;background:var(--card);aspect-ratio:4/5}
 .wk img{width:100%;height:100%;object-fit:cover}
 .wk figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,rgba(15,14,13,.88));color:var(--onph);font-size:14px;display:flex;justify-content:space-between;gap:8px}
-.wk figcaption span{color:var(--mu)}
+.wk figcaption span{color:#A39B8E}
 
 /* prices */
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
@@ -329,6 +330,10 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
  .fq summary{font-size:17px}
  .hcard h3{font-size:32px}
  .rv{transform:translateY(14px)}
+ .ms .ph2 img{transition:none}
+ .chip{height:44px}
+ .frm .ck{padding:10px 0}
+ .endp .btn{height:48px}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tp .ink{transition:none}.tp.on .scan{animation:none}.uline path{transition:none;stroke-dashoffset:0}}
 </style>
@@ -367,9 +372,9 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
   <p class="lead rv d2">Загрузите своё фото, поставьте эскиз, поверните и поменяйте размер. Покажем, как он ляжет на кожу, как будет выглядеть после заживления и через годы.</p>
  </div>
  <div class="trip" id="trip">
-  <figure class="tp" data-i="0"><span class="tg">Плечо</span><img src="img/h1c.jpg" alt="" decoding="async"><img class="ink" src="img/h1.jpg" alt="Ласточка на плече" decoding="async"><i class="scan"></i><figcaption><b>Ласточка</b><span>Тимур, 9 см</span></figcaption></figure>
-  <figure class="tp" data-i="1"><span class="tg">Спина</span><img src="img/h2c.jpg" alt="" decoding="async" fetchpriority="high"><img class="ink" src="img/h2.jpg" alt="Мотылёк между лопаток" decoding="async"><i class="scan"></i><figcaption><b>Мотылёк</b><span>Вера, 14 см</span></figcaption></figure>
-  <figure class="tp" data-i="2"><span class="tg">Плечо спереди</span><img src="img/h3c.jpg" alt="" decoding="async"><img class="ink" src="img/h3.jpg" alt="Месяц со звёздами" decoding="async"><i class="scan"></i><figcaption><b>Месяц</b><span>Вера, 7 см</span></figcaption></figure>
+  <figure class="tp" data-i="0"><span class="tg">Плечо</span><img src="img/h1c.webp" alt="" decoding="async"><img class="ink" src="img/h1.webp" alt="Ласточка на плече" decoding="async"><i class="scan"></i><figcaption><b>Ласточка</b><span>Тимур, 9 см</span></figcaption></figure>
+  <figure class="tp" data-i="1"><span class="tg">Спина</span><img src="img/h2c.webp" alt="" decoding="async" fetchpriority="high"><img class="ink" src="img/h2.webp" alt="Мотылёк между лопаток" decoding="async"><i class="scan"></i><figcaption><b>Мотылёк</b><span>Вера, 14 см</span></figcaption></figure>
+  <figure class="tp" data-i="2"><span class="tg">Плечо спереди</span><img src="img/h3c.webp" alt="" decoding="async"><img class="ink" src="img/h3.webp" alt="Месяц со звёздами" decoding="async"><i class="scan"></i><figcaption><b>Месяц</b><span>Вера, 7 см</span></figcaption></figure>
  </div>
  <div class="hcta rv d2"><a class="btn p" href="#try">Примерить на своём фото<svg><use href="#i-arr"/></svg></a><a class="btn g" href="#flash">Смотреть эскизы</a></div>
  <p class="priv rv d3"><svg><use href="#i-lock"/></svg>Фото не уходит с телефона: всё считается прямо в браузере</p>
@@ -431,12 +436,12 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
  <p class="kick rv"><i></i>Работы</p>
  <h2 class="rv d1">Наши <em>работы</em></h2>
  <div class="wk">
-  <figure class="rv"><img src="img/w2.jpg" alt="Рукав с надписью" decoding="async" loading="lazy"><figcaption><b>Рукав за 4 сеанса</b><span>Тимур</span></figcaption></figure>
-  <figure class="rv d1"><img src="img/w1.jpg" alt="Маленькое сердце на пальце" decoding="async" loading="lazy"><figcaption><b>Сердце на пальце</b><span>Вера</span></figcaption></figure>
-  <figure class="rv d2"><img src="img/w3.jpg" alt="Надпись на руке" decoding="async" loading="lazy"><figcaption><b>Леттеринг</b><span>Вера</span></figcaption></figure>
-  <figure class="rv"><img src="img/w6.jpg" alt="Тату на руке" decoding="async" loading="lazy"><figcaption><b>Графика</b><span>Артём</span></figcaption></figure>
-  <figure class="rv d1"><img src="img/w4.jpg" alt="Мастер за работой" decoding="async" loading="lazy"><figcaption><b>В процессе</b><span>Артём</span></figcaption></figure>
-  <figure class="rv d2"><img src="img/w5.jpg" alt="Надпись на плече" decoding="async" loading="lazy"><figcaption><b>Надпись на плече</b><span>Вера</span></figcaption></figure>
+  <figure class="rv"><img src="img/w2.webp" alt="Рукав с надписью" decoding="async" loading="lazy"><figcaption><b>Рукав за 4 сеанса</b><span>Тимур</span></figcaption></figure>
+  <figure class="rv d1"><img src="img/w1.webp" alt="Маленькое сердце на пальце" decoding="async" loading="lazy"><figcaption><b>Сердце на пальце</b><span>Вера</span></figcaption></figure>
+  <figure class="rv d2"><img src="img/w3.webp" alt="Надпись на руке" decoding="async" loading="lazy"><figcaption><b>Леттеринг</b><span>Вера</span></figcaption></figure>
+  <figure class="rv"><img src="img/w6.webp" alt="Тату на руке" decoding="async" loading="lazy"><figcaption><b>Графика</b><span>Артём</span></figcaption></figure>
+  <figure class="rv d1"><img src="img/w4.webp" alt="Мастер за работой" decoding="async" loading="lazy"><figcaption><b>В процессе</b><span>Артём</span></figcaption></figure>
+  <figure class="rv d2"><img src="img/w5.webp" alt="Надпись на плече" decoding="async" loading="lazy"><figcaption><b>Надпись на плече</b><span>Вера</span></figcaption></figure>
  </div>
 </div></section>
 
@@ -684,13 +689,13 @@ let curPh=-1,curD=0,ownDesign=null,busyN=0;
 const setBusy=(on,t)=>{busyN+=on?1:-1;stage.classList.toggle('ld',busyN>0);if(t)$('#busyT').textContent=t};
 const imgCache={};
 const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src}));
-$('#phs').innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-label="Фото ${i+1}"><img src="img/${p.img}s.jpg" alt="" decoding="async"></button>`).join('')+`<button class="up" id="bUp"><svg><use href="#i-up"/></svg>Своё</button>`;
+$('#phs').innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-label="Фото ${i+1}"><img src="img/${p.img}s.webp" alt="" decoding="async"></button>`).join('')+`<button class="up" id="bUp"><svg><use href="#i-up"/></svg>Своё</button>`;
 const FEAT=[0,10,11,1,2,12];
 function renderFls(){const L=FEAT.slice();if(curD>=0&&!L.includes(curD))L[5]=curD;
  $('#fls').innerHTML=`<button class="up${curD<0&&ownDesign?' sel':''}" id="bUpD"><svg><use href="#i-up"/></svg>Загрузить свой эскиз</button>`+L.map(i=>`<button data-i="${i}" aria-label="${F[i].n}" class="${i===curD?'sel':''}"><img src="flash/t/${F[i].f}.webp" alt="" decoding="async"></button>`).join('')}
 renderFls();
 async function pickPhoto(i,keep){if(i===curPh)return;curPh=i;$$('#phs button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
- setBusy(true,'Готовим фото…');try{const p=PH[i];const [im,mk]=await Promise.all([loadImg(`img/${p.img}.jpg`),loadImg(`img/${p.img}m.png`)]);await eng.setPhoto(im,null,mk);Object.assign(eng.T,p.T);syncUI();eng.render();placeKnob()}finally{setBusy(false)}}
+ setBusy(true,'Готовим фото…');try{const p=PH[i];const [im,mk]=await Promise.all([loadImg(`img/${p.img}.webp`),loadImg(`img/${p.img}m.png`)]);await eng.setPhoto(im,null,mk);Object.assign(eng.T,p.T);syncUI();eng.render();placeKnob()}finally{setBusy(false)}}
 async function pickDesign(i){curD=i;ownDesign=null;renderFls();$('#dName').textContent=F[i].n;const im=await loadImg(`flash/${F[i].f}.png`);eng.setDesign(im);placeKnob()}
 $('#phs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bUp'){$('#fPh').click();return}pickPhoto(+b.dataset.i)});
 $('#fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bUpD'){$('#fDs').click();return}pickDesign(+b.dataset.i)});
@@ -819,14 +824,14 @@ const dEnd=e=>{if(!dg)return;const d=dg;dg=null;if(!d.on)return;noClick=true;set
 bkb.addEventListener('pointerup',dEnd);bkb.addEventListener('pointercancel',dEnd);
 bkb.addEventListener('scroll',()=>{if(bMode)bkNav()},{passive:true});
 bkb.addEventListener('click',e=>{if(noClick)return;const t=e.target.closest('[data-pg]');if(t){bkTo(+t.dataset.pg);return}const b=e.target.closest('.it');if(!b){if(e.target.closest('a,button'))return;const r=bkb.getBoundingClientRect();bkGo(e.clientX>r.left+r.width/2?1:-1);return}pickDesign(+b.dataset.i);if(curPh===-1)pickPhoto(0);document.getElementById('try').scrollIntoView({behavior:'smooth'})});
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!bBuilt){o.disconnect();bkBuild();bBuilt=true}},{rootMargin:'1600px 0px'}).observe(bk);setTimeout(()=>{if(!bBuilt){bkBuild();bBuilt=true}},300);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!bBuilt){o.disconnect();bkBuild();bBuilt=true}},{rootMargin:'1600px 0px'}).observe(bk);
 addEventListener('resize',()=>{if(bBuilt&&one()!==sm)bkBuild()});
 $('#fD').innerHTML+=F.map(d=>`<option value="${d.f}">${d.n}</option>`).join('');
 $('#fM').innerHTML+=M.map(m=>`<option value="${m.id}">${m.n}</option>`).join('');
 
 /* masters */
-$('#mg').innerHTML=M.map((m,i)=>`<article class="ms rv d${i}"><div class="ph2"><img src="img/${m.img}.jpg" alt="${m.n} за работой" decoding="async"></div><div class="tx"><h3>${m.n}</h3><div class="sty">${m.sty}, ${m.x}</div><p>${m.p}</p><div class="row"><span>Свободно ${m.free}</span><button data-m="${m.id}">Эскизы ${m.id==='vera'?'Веры':m.id==='artem'?'Артёма':'Тимура'}</button></div></div></article>`).join('');
-$('#mg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;flt.querySelector(`[data-k="${b.dataset.m}"]`).click();document.getElementById('flash').scrollIntoView({behavior:'smooth'})});
+$('#mg').innerHTML=M.map((m,i)=>`<article class="ms rv d${i}"><div class="ph2"><img src="img/${m.img}.webp" alt="${m.n} за работой" decoding="async" loading="lazy"></div><div class="tx"><h3>${m.n}</h3><div class="sty">${m.sty}, ${m.x}</div><p>${m.p}</p><div class="row"><span>Свободно ${m.free}</span><button data-m="${m.id}">Эскизы ${m.id==='vera'?'Веры':m.id==='artem'?'Артёма':'Тимура'}</button></div></div></article>`).join('');
+$('#mg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const d=F.find(x=>x.m===b.dataset.m);if(d&&bBuilt){const n=PG.findIndex(g=>g.ids.includes(d.f));if(n>=0)bkTo(n)}document.getElementById('flash').scrollIntoView({behavior:'smooth'})});
 
 /* healing: same engine, a second small canvas */
 const HD=[{h:'Первые три дня',p:'Кожа вокруг рисунка красная и горячая, тату блестит под плёнкой. Это нормально: идёт отёк.',y:['Носить плёнку, которую наклеил мастер','Промывать тёплой водой без отдушек'],n:['Сауна, бассейн, спортзал','Алкоголь в первый вечер']},
@@ -841,7 +846,7 @@ $('#hcard').innerHTML=HD.map(st=>`<div><h3>${st.h}</h3><p>${st.p}</p><ul>${st.y.
 const hcv=$('#hcv'),heng=createTryOn({canvas:hcv,vendor:'',maxSide:900});let hReady=false;const hC=[];
 function hRender(){const st=ST[+$('#rD').value];paintRange($('#rD'));$('#hdd').textContent=st.l;Object.assign(heng.T,{red:st.red,film:st.film,flake:st.flake,age:st.age,op:st.op});if(hReady){const v=+$('#rD').value;if(hC[v])hcv.getContext('2d').drawImage(hC[v],0,0);else{heng.render();const c=document.createElement('canvas');c.width=hcv.width;c.height=hcv.height;c.getContext('2d').drawImage(hcv,0,0);hC[v]=c}}[...$('#hcard').children].forEach((c,i)=>c.classList.toggle('on',i===st.c))}
 $('#rD').addEventListener('input',()=>{if(!hRaf)hRaf=requestAnimationFrame(()=>{hRaf=0;hRender()})});let hRaf=0;
-new IntersectionObserver(async(es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const[im,mk,ds]=await Promise.all([loadImg('img/d1.jpg'),loadImg('img/d1m.png'),loadImg('flash/01.png')]);
+new IntersectionObserver(async(es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const[im,mk,ds]=await Promise.all([loadImg('img/d1.webp'),loadImg('img/d1m.png'),loadImg('flash/01.png')]);
  const c=document.createElement('canvas');const k=900/Math.max(im.naturalWidth,im.naturalHeight);// crop to the upper arm
  const W=im.naturalWidth,H=im.naturalHeight,sx=0,sy=H*.48,sw=W*.78,sh=H*.42;c.width=Math.round(sw*k*1.6);c.height=Math.round(sh*k*1.6);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
  const m=document.createElement('canvas');m.width=c.width;m.height=c.height;m.getContext('2d').drawImage(mk,sx*mk.naturalWidth/W,sy*mk.naturalHeight/H,sw*mk.naturalWidth/W,sh*mk.naturalHeight/H,0,0,m.width,m.height);

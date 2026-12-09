@@ -106,6 +106,7 @@ h1 .str{display:inline-block;background:linear-gradient(90deg,var(--ac),var(--ac
 @keyframes mq{to{transform:translateX(-50%)}}
 
 section{padding:120px 0}
+#natural,#reviews,#opt,#delivery{scroll-margin-top:96px}
 .kick{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--act);margin-bottom:16px}
 .kick:before{content:"";width:22px;height:8px;border-radius:8px;background:currentColor}
 h2{font:800 clamp(36px,4.6vw,60px)/1.02 var(--disp);letter-spacing:-.04em;margin:0 0 18px;max-width:780px}
@@ -360,7 +361,7 @@ h2{font:800 clamp(36px,4.6vw,60px)/1.02 var(--disp);letter-spacing:-.04em;margin
 footer{padding:80px 0 40px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
 .fg h5{margin:0 0 14px;font:700 14px var(--sans);color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
-.fg a,.fg span{display:block;margin-bottom:9px;font-size:15px}.fg a:hover{color:var(--ac)}
+.fg a,.fg span{display:block;margin-bottom:9px;font-size:15px}.fg a.logo{display:flex;margin:0;font-size:25px}.fg a:hover{color:var(--ac)}
 .fg p{color:var(--mu);font-size:15px;max-width:300px;margin:16px 0 0}
 .soc{display:flex;gap:10px;margin-top:20px}.soc a{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 1px 0 var(--ln);transition:all .2s}.soc a:hover{background:var(--ac);color:#fff}.soc svg{width:20px;height:20px}
 .fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--ln);color:var(--mu);font-size:13.5px}
@@ -525,6 +526,7 @@ footer{padding:80px 0 40px}
  .msteps span.on{font-size:13px;padding:5px 12px 5px 5px}
  .row2{grid-template-columns:1fr}
 }
+
 /* dark theme: night confectionery */
 html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,fill .3s ease,stroke .3s ease!important}
 .dark .hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(238,45,105,.22),transparent 70%),radial-gradient(ellipse 40% 35% at 85% 20%,rgba(255,147,48,.16),transparent 70%),radial-gradient(ellipse 40% 40% at 10% 75%,rgba(138,30,160,.28),transparent 70%)}
@@ -545,6 +547,25 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,
 .dark .opt{box-shadow:0 40px 80px -50px rgba(0,0,0,.7),0 0 0 1px var(--ln)}
 .dark .rib{box-shadow:0 0 30px rgba(238,45,105,.25)}
 .dark .total{box-shadow:0 20px 50px -24px rgba(238,45,105,.7)}
+/* телефон: только transform и opacity, без backdrop-filter и больших теней */
+@media (max-width:640px){
+ nav.solid{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .mod{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ov)}
+ .mw{box-shadow:none}
+ .btn:hover,.btn.ghost:hover,.btn.dark:hover,.total .btn:hover{transform:none;box-shadow:none}
+ .fc,.fc:hover,.dark .fc:hover{transition:opacity .35s;transform:none;box-shadow:0 1px 0 var(--ln)}
+ .fc:hover .g1,.fc:hover .g2{transform:none}.fc:hover .g2{transform:rotate(18deg)}
+ .cell{transition:transform .25s}.cell.over{box-shadow:inset 0 0 0 3px var(--ac)}
+ .cell.just{animation:none}
+ .jl .jb{animation:none;transform:rotate(var(--rot))}
+ .jl .gm,.dark .jl .gm{filter:none}
+ h1 .str{animation-name:stretchm}
+ @keyframes stretchm{0%,70%,100%{transform:none}80%{transform:scaleX(1.08) scaleY(.94)}88%{transform:scaleX(.98) scaleY(1.02)}}
+ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,color .3s ease,border-color .3s ease!important}
+ .tbtn,.label-tabs button{height:44px}
+ .types button,.slot{height:44px}
+ .fg a:not(.logo){padding:8px 0;margin-bottom:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .paused *{animation-play-state:paused!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap&text=kodms"></head>
 <body>
@@ -587,7 +608,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,
  <div class="jl x" data-d="0.5" style="left:77%;top:40%;width:58px;height:58px"><div class="jb" data-g="grejp" style="--rot:-22deg;--dl:-1s"></div></div>
  <div class="jl x" data-d="0.6" style="left:34%;top:82%;width:60px;height:60px"><div class="jb" data-g="yabloko" style="--rot:8deg;--dl:-5s"></div></div>
  <div class="jl x" data-d="0.8" style="left:95%;top:80%;width:66px;height:66px"><div class="jb" data-g="oblepiha" style="--rot:-6deg;--dl:-3s"></div></div>
- <div class="pho"><img src="img/hero.jpg" alt="Разноцветный мармелад крупным планом"></div>
+ <div class="pho"><img src="img/hero.webp" alt="Разноцветный мармелад крупным планом" width="150" height="150" decoding="async"></div>
  <div class="hc">
    <div class="tag rv"><i data-g="oblepiha"></i>Новый вкус: облепиха с мёдом</div>
    <h1 class="rv">Сок, который можно <span class="str">жевать</span></h1>
@@ -671,9 +692,9 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,
 <section id="natural" style="padding-top:0">
  <div class="wrap nat">
   <div class="collage rv">
-   <figure class="c1"><img src="img/raspberry.jpg" alt="Спелая малина крупным планом" loading="lazy"></figure>
-   <figure class="c2"><img src="img/berries-bowl.jpg" alt="Ягоды в тарелке" loading="lazy"></figure>
-   <figure class="c3"><img src="img/berries-market.jpg" alt="Свежие ягоды на рынке" loading="lazy"></figure>
+   <figure class="c1"><img src="img/raspberry.webp" alt="Спелая малина крупным планом" loading="lazy"></figure>
+   <figure class="c2"><img src="img/berries-bowl.webp" alt="Ягоды в тарелке" loading="lazy"></figure>
+   <figure class="c3"><img src="img/berries-market.webp" alt="Свежие ягоды на рынке" loading="lazy"></figure>
    <div class="c4"><b>1,2 кг</b><span>ягод и фруктов уходит на килограмм мармелада</span></div>
   </div>
   <div>
@@ -697,7 +718,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,
   <h2 class="rv">Тянется рука ещё за одной</h2>
   <p class="sub rv">Пишут после первой коробки и возвращаются за второй.</p>
   <div class="revs">
-   <div class="rvw photo rv"><img src="img/dark.jpg" alt="Мармеладные мишки на тёмном фоне" loading="lazy"><div class="ov"><div class="stars" data-stars></div><b>4,9</b><span>средняя оценка по 2 140 отзывам на сайте и маркетплейсах</span></div></div>
+   <div class="rvw photo rv"><img src="img/dark.webp" alt="Мармеладные мишки на тёмном фоне" loading="lazy"><div class="ov"><div class="stars" data-stars></div><b>4,9</b><span>средняя оценка по 2 140 отзывам на сайте и маркетплейсах</span></div></div>
    <div class="rvw rv"><div class="stars" data-stars></div><p>Собрала коллеге коробку на двенадцать, половина с облепихой. Открытку подписали от руки, красиво и без ошибок. Коллега прислала фото пустой коробки через два часа.</p><div class="who"><span class="av" style="background:#E3245F">А</span><span><b>Алина Кравец</b><small>«День рождения», 12 ячеек</small></span></div></div>
    <div class="rvw rv"><div class="stars" data-stars></div><p>Дочь не ест обычный мармелад, слишком сладкий. Этот ест, особенно грейпфрут и смородину. Состав читаю каждый раз, придраться не к чему.</p><div class="who"><span class="av" style="background:#4B45B5">М</span><span><b>Михаил Орлов</b><small>«Просто так», 9 ячеек</small></span></div></div>
    <div class="rvw rv"><div class="stars" data-stars></div><p>Заказали тридцать коробок «Новый год» для клиентов. Курьер привёз в назначенный час, всё целое, ленты не помятые. На следующий год уже записались.</p><div class="who"><span class="av" style="background:#174536">О</span><span><b>Ольга Веснина</b><small>корпоративный заказ</small></span></div></div>
@@ -710,7 +731,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,
  <div class="wrap">
   <div class="opt rv">
    <div class="l">
-    <img src="img/cups.jpg" alt="Мармелад разных цветов в стаканчиках" loading="lazy">
+    <img src="img/cups.webp" alt="Мармелад разных цветов в стаканчиках" loading="lazy">
     <div class="kick">Опт</div>
     <h2>Для магазинов, кофеен и офисов</h2>
     <ul class="ol">
@@ -761,7 +782,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,
 </section>
 
 <div class="band rv">
- <img src="img/texture.jpg" alt="" loading="lazy">
+ <img src="img/texture.webp" alt="" loading="lazy">
  <div class="wrap"><h2>Коробка собирается за две минуты</h2><p>А радует гораздо дольше. Восемь вкусов, три дизайна, открытка от руки.</p><a href="#build" class="btn">Собрать набор</a></div>
 </div>
 
@@ -979,7 +1000,7 @@ let tT;function toast(id,t,noLink){$('#toastI').innerHTML=id?ico(id):'';$('#toas
 $('#toastA').onclick=()=>$('#toast').classList.remove('show');
 
 /* поводы */
-const OCC=[{d:'bday',img:'img/gift-pink.jpg',p:'Бант и конфетти',t:'Яркая коробка с конфетти и жёлтым бантом'},{d:'ny',img:'img/gift-green.jpg',p:'Хвоя и золото',t:'Тёмно-зелёная, со снежинками и золотом'},{d:'free',img:'img/gift-kraft.jpg',p:'Без повода',t:'Крафт и малиновая лента, когда хочется порадовать'}];
+const OCC=[{d:'bday',img:'img/gift-pink.webp',p:'Бант и конфетти',t:'Яркая коробка с конфетти и жёлтым бантом'},{d:'ny',img:'img/gift-green.webp',p:'Хвоя и золото',t:'Тёмно-зелёная, со снежинками и золотом'},{d:'free',img:'img/gift-kraft.webp',p:'Без повода',t:'Крафт и малиновая лента, когда хочется порадовать'}];
 $('#occ').innerHTML=OCC.map((o,i)=>`<div class="oc rv" data-d="${o.d}" style="transition-delay:${i*90}ms"><img src="${o.img}" alt="Подарочная коробка" loading="lazy"><span class="pill">${o.p}</span><div class="in"><b>${DES[o.d].n}</b><p>${o.t}</p><span class="go">Собрать в этом дизайне${ARR}</span></div></div>`).join('');
 $$('.oc').forEach(o=>o.onclick=()=>{setDesign(o.dataset.d);$('#build').scrollIntoView({behavior:'smooth'})});
 

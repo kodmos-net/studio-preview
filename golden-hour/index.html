@@ -194,7 +194,7 @@ h2{font:700 clamp(34px,4.3vw,58px)/1.04 var(--sans);letter-spacing:-.04em;margin
 .mock .sb div{display:flex;gap:7px;align-items:center;padding:6px 8px;border-radius:8px}.mock .sb div.on{background:rgba(233,169,63,.14);color:var(--ink)}
 .mock .sb .ic{width:13px;height:13px}
 .mock .mn{padding:16px}
-.mock .pv{aspect-ratio:16/9;border-radius:12px;background:url(img/lesson.jpg) center/cover;position:relative}
+.mock .pv{aspect-ratio:16/9;border-radius:12px;background:url(img/lesson.webp) center/cover;position:relative}
 .mock .pv:after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(18,13,10,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23F7CE85'/%3E%3C/svg%3E") center/22px no-repeat}
 .mock .cm{margin-top:12px;display:flex;gap:10px;padding:12px;border-radius:12px;background:var(--bg3);font-size:12.5px;color:var(--mu)}
 .mock .cm img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}.mock .cm b{color:var(--ink);display:block;font-size:12.5px}
@@ -261,7 +261,7 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
 .cardf{position:relative}.cardf input{padding-right:56px;letter-spacing:.04em}
 .cardf .ic{position:absolute;right:14px;top:31px;width:24px;height:24px;color:var(--p-icon)}
 .testfill{width:100%;margin:2px 0 14px;padding:11px 14px;border-radius:11px;border:1.5px dashed var(--p-note-ln);background:var(--p-note);color:var(--p-note-ink);font-size:13.5px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
-.testfill .ic{width:18px;height:18px}.testfill code{font:600 13px ui-monospace,Menlo,monospace}
+.testfill .ic{width:18px;height:18px;flex:none}.testfill code{font:600 13px ui-monospace,Menlo,monospace;white-space:nowrap}
 .paybtn{width:100%;height:54px;border-radius:13px;border:0;background:var(--p-btn);color:var(--p-btn-ink);font-size:16px;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s}
 .paybtn:hover{background:var(--p-btn-h)}
 .secure{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--p-mu2)}
@@ -421,6 +421,22 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
   .ctabs button{padding:12px 10px;font-size:14px}
   .upl{grid-template-columns:1fr}
 }
+@media(max-width:640px){
+  nav.solid{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .ov{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hshot>img,.loaded .hshot>img{filter:none;transition:none}
+  .rv,.rv.in{filter:none;transition:opacity .5s ease}
+  @supports(animation-timeline:view()){.rv,.rv.in{opacity:1;transition:none;animation:rvScroll linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+  .btn,.btn:hover{transition:transform .2s}.btn:hover{box-shadow:none;transform:none}
+  .toast,.toast.on{filter:none;transition:opacity .3s}
+  .q button .ic{transition:none}.q.open button .ic{box-shadow:none}
+  .plan:hover,.t:hover,.mock:hover{transform:none}.t:hover .ph img,.gal figure:hover img{transform:none}
+  .plan.hot{box-shadow:0 14px 30px -22px rgba(233,169,63,.6)}.mock{box-shadow:0 16px 36px -22px rgba(0,0,0,.6)}
+  .fg a{padding:9px 0;margin-bottom:0}
+  .reset,.lnk{padding:10px 0}
+  .gal .exif{left:8px;top:8px;padding:3px 6px;font-size:10px;letter-spacing:0}
+}
+@keyframes rvScroll{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.hshot>img,.toast{filter:none}}
 @media(max-width:380px){nav .wrap{gap:8px}.logo{font-size:15px;gap:8px}.logo svg{width:28px;height:28px}nav .btn.sm{padding:0 11px;font-size:13px;white-space:nowrap}.tbtn{width:36px;height:36px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap&text=kodms"></head>
@@ -469,7 +485,7 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
 
 <header class="hero" id="top">
   <div class="hshot">
-    <img src="img/hero.jpg" alt="Фотограф снимает на закате против солнца" fetchpriority="high">
+    <img src="img/hero.webp" alt="Фотограф снимает на закате против солнца" fetchpriority="high">
     <div class="wrap">
       <div class="hcopy">
         <div class="tag rv"><b></b>Новый поток стартует 19 января · осталось 23 места</div>
@@ -477,13 +493,13 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
         <p class="lead rv d2">12 недель онлайн-практики: от «а что крутить на камере» до серии кадров, за которую не стыдно. Каждую домашку разбирает живой куратор, подробно и за 48 часов.</p>
         <div class="cta rv d3"><a class="btn" href="#plans">Выбрать тариф <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#works">Смотреть работы учеников</a></div>
       </div>
-      <div class="hcap rv d3"><b>Кадр ученика, 2 месяц курса</b><span>f/2.8 · 1/250 · ISO 200</span></div>
+      <div class="hcap rv d3"><b>Кадр ученика, второй месяц курса</b><span>f/2.8 · 1/250 · ISO 200</span></div>
     </div>
   </div>
   <div class="hstrip"><div class="wrap">
     <div class="proof"><div><b>4 800+</b>выпускников с 2019 года</div><div><b>24</b>урока и 12 заданий</div><div><b>4,9</b>средняя оценка курса</div></div>
     <div class="sticker st1"><i><svg class="ic"><use href="#i-sun"/></svg></i><div><b id="ghToday">Золотой час сегодня</b><span id="ghTodaySub">считаем по Москве…</span></div></div>
-    <div class="sticker st2"><div class="who"><img src="img/t1.jpg" alt=""><div><b>Анна, куратор</b>разбор ДЗ №3</div></div><q>Свет пойман идеально, горизонт ровный. Принято.</q></div>
+    <div class="sticker st2"><div class="who"><img src="img/t1.webp" alt="" width="30" height="30" decoding="async"><div><b>Анна, куратор</b>разбор ДЗ №3</div></div><q>Свет пойман идеально, горизонт ровный. Принято.</q></div>
   </div></div>
 </header>
 
@@ -509,11 +525,11 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
 <section id="team"><div class="wrap">
   <div class="kick rv">Преподаватели</div>
   <h2 class="rv">Учат те, кто снимает <em class="it">каждую неделю</em></h2>
-  <p class="sub rv">Трое ведут уроки, ещё 14 кураторов проверяют домашки. Кураторы: наши выпускники, прошедшие отдельный отбор и стажировку.</p>
+  <p class="sub rv">Трое ведут уроки, ещё 14 кураторов проверяют домашки. Все кураторы наши выпускники, прошедшие отдельный отбор и стажировку.</p>
   <div class="tch">
-    <div class="t rv"><div class="ph"><img src="img/t1.jpg" alt="Анна Белова" loading="lazy"><span>Портрет</span></div><div class="in"><b>Анна Белова</b><span class="role">Ведёт модули «Портрет на закате» и «Своя серия»</span><q>Самое сложное в портрете на закате не свет, а человек напротив. Учу, как снять неловкость за пять минут.</q><div class="facts"><span>11 лет в съёмке</span><span>400+ семейных фотосессий</span></div></div></div>
-    <div class="t rv d1"><div class="ph"><img src="img/t2.jpg" alt="Тимур Хасанов" loading="lazy"><span>Пейзаж и город</span></div><div class="in"><b>Тимур Хасанов</b><span class="role">Основатель школы, модули «Свет» и «Пейзаж и город»</span><q>Я 6 лет ездил на рассветы за одним кадром. Расскажу, как не ездить зря: всё решает прогноз облаков и правильная точка.</q><div class="facts"><span>Съёмки для тревел-журналов</span><span>Выставка «Северный свет»</span></div></div></div>
-    <div class="t rv d2"><div class="ph"><img src="img/t3.jpg" alt="Илья Сорокин" loading="lazy"><span>Цвет и обработка</span></div><div class="in"><b>Илья Сорокин</b><span class="role">Ведёт модули «Камера без автомата» и «Цвет»</span><q>Тёплый не значит жёлтый. Покажу, как сохранить закат таким, каким вы его запомнили, без кислотных пресетов.</q><div class="facts"><span>Ретушёр 9 лет</span><span>Lightroom и мобильная обработка</span></div></div></div>
+    <div class="t rv"><div class="ph"><img src="img/t1.webp" alt="Анна Белова" loading="lazy" decoding="async"><span>Портрет</span></div><div class="in"><b>Анна Белова</b><span class="role">Ведёт модули «Портрет на закате» и «Своя серия»</span><q>Самое сложное в портрете на закате не свет, а человек напротив. Учу, как снять неловкость за пять минут.</q><div class="facts"><span>11 лет в съёмке</span><span>400+ семейных фотосессий</span></div></div></div>
+    <div class="t rv d1"><div class="ph"><img src="img/t2.webp" alt="Тимур Хасанов" loading="lazy" decoding="async"><span>Пейзаж и город</span></div><div class="in"><b>Тимур Хасанов</b><span class="role">Основатель школы, модули «Свет» и «Пейзаж и город»</span><q>Я 6 лет ездил на рассветы за одним кадром. Расскажу, как не ездить зря: всё решает прогноз облаков и правильная точка.</q><div class="facts"><span>Съёмки для тревел-журналов</span><span>Выставка «Северный свет»</span></div></div></div>
+    <div class="t rv d2"><div class="ph"><img src="img/t3.webp" alt="Илья Сорокин" loading="lazy" decoding="async"><span>Цвет и обработка</span></div><div class="in"><b>Илья Сорокин</b><span class="role">Ведёт модули «Камера без автомата» и «Цвет»</span><q>Тёплый не значит жёлтый. Покажу, как сохранить закат таким, каким вы его запомнили, без кислотных пресетов.</q><div class="facts"><span>Ретушёр 9 лет</span><span>Lightroom и мобильная обработка</span></div></div></div>
   </div>
 </div></section>
 
@@ -544,7 +560,7 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
         <div class="sb"><svg class="ring" viewBox="0 0 70 70"><circle class="bgc" cx="35" cy="35" r="29"/><circle class="fgc" cx="35" cy="35" r="29" stroke-dasharray="182" stroke-dashoffset="128"/></svg>
           <div><svg class="ic"><use href="#i-check"/></svg>1.1 Почему авто…</div><div><svg class="ic"><use href="#i-check"/></svg>1.2 Треугольник…</div><div class="on"><svg class="ic"><use href="#i-play"/></svg>1.3 Замер и экспо…</div><div><svg class="ic"><use href="#i-lock"/></svg>1.4 Фокус против…</div><div><svg class="ic"><use href="#i-lock"/></svg>Модуль 2</div></div>
         <div class="mn"><div class="pv"></div><div class="ln"></div><div class="ln s"></div>
-          <div class="cm"><img src="img/t1.jpg" alt=""><div><b>Анна, куратор</b>На −1 небо сохранило цвет, а лицо не провалилось. Принято, открываю урок 1.4.</div></div></div>
+          <div class="cm"><img src="img/t1.webp" alt="" width="30" height="30" loading="lazy" decoding="async"><div><b>Анна, куратор</b>На −1 небо сохранило цвет, а лицо не провалилось. Принято, открываю урок 1.4.</div></div></div>
       </div>
     </div>
   </div>
@@ -567,7 +583,7 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
   <div class="rv d1" id="faqList"></div>
 </div></section>
 
-<section class="band" id="cta"><img src="img/band.jpg" alt="Фотограф со штативом на закате" loading="lazy"><div class="wrap">
+<section class="band" id="cta"><img src="img/band.webp" alt="Фотограф со штативом на закате" loading="lazy" decoding="async"><div class="wrap">
   <div class="kick">Поток 19 января</div>
   <h2 id="bandH">Следующий золотой час уже сегодня</h2>
   <p>Начните с первого урока: он открывается сразу после оплаты, а к выходным вы уже снимете первое задание.</p>
@@ -579,13 +595,13 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
     <div><a class="logo" href="#top"><svg><use href="#logo"/></svg><span><b>Golden</b><i>Hour</i></span></a><p>Онлайн-школа фотографии. Учим видеть свет и снимать так, как вы это запомнили.</p></div>
     <div><h4>Курс</h4><a href="#program">Программа</a><a href="#works">Работы учеников</a><a href="#team">Преподаватели</a><a href="#plans">Тарифы</a></div>
     <div><h4>Ученикам</h4><a href="#" onclick="openCab();return false">Личный кабинет</a><a href="#faq">Вопросы</a><a href="#faq">Возврат денег</a><a href="#faq">Налоговый вычет</a></div>
-    <div><h4>Связаться</h4><a href="#">Telegram: @goldenhour_school</a><a href="#">hello@goldenhour.school</a><a href="#">+7 000 000-00-00</a></div>
+    <div><h4>Связаться</h4><a href="#" onclick="return false">Telegram: @goldenhour_school</a><a href="mailto:hello@goldenhour.school">hello@goldenhour.school</a><a href="tel:+70000000000">+7 000 000-00-00</a></div>
   </div>
   <div class="fb"><span>© 2026 Golden Hour</span><span>Фото: Unsplash</span><a class="kdm" href="https://slovohot.github.io/studio-preview/kodmos/" target="_blank" rel="noopener" aria-label="Сайт сделан в Kodmos" style="display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;white-space:nowrap">Сайт сделан в<span style="display:inline-flex;align-items:center;font:800 16px/1 'Avenir Next','Montserrat',sans-serif;letter-spacing:-.02em"><svg viewBox="0 0 24 64" aria-hidden="true" style="height:1.21em;width:auto;margin:0 .05em;flex:none"><defs><linearGradient id="kdmg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#9C8CFF"/></linearGradient></defs><path d="M19 16 6 32l13 16" fill="none" stroke="url(#kdmg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span style="background:linear-gradient(90deg,#FF4D6D,#9C8CFF);-webkit-background-clip:text;background-clip:text;color:transparent">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true" style="height:1.21em;width:auto;margin:0 .05em;flex:none"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#kdmg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div></footer>
 
 <!-- lightbox -->
-<div class="lb" id="lb" onclick="if(event.target===this)closeLb()"><button class="x" onclick="closeLb()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()"><button class="x" onclick="closeLb()" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button><img id="lbImg" alt="" decoding="async"><p id="lbCap"></p></div>
 
 <!-- payment -->
 <div class="ov" id="payOv">
@@ -697,16 +713,16 @@ $$('.mod .mh').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open')
 
 /* ---------- gallery ---------- */
 const WORKS=[
- ['w1.jpg','Марина Л.','Модуль 3, портрет','85 мм · f/2 · 1/1000'],
- ['w2.jpg','Алексей Г.','Модуль 3, портрет','50 мм · f/1.8 · 1/640'],
- ['w3.jpg','Вика Ж.','Модуль 4, город после заката','35 мм · f/8 · 1/15'],
- ['w4.jpg','Денис П.','Модуль 4, пейзаж','70 мм · f/8 · 1/250'],
- ['w7.jpg','Олег Т.','Модуль 4, город','24 мм · f/8 · 1/125'],
- ['w5.jpg','Дарина В.','Финальная серия «Туман»','105 мм · f/9 · 1/320'],
- ['w8.jpg','Сергей К.','Модуль 2, синий час','24 мм · f/11 · 2 с'],
- ['w6.jpg','Катя М.','Модуль 2, контровой свет','135 мм · f/2.8 · 1/2000']
+ ['w1.webp','Марина Л.','Модуль 3, портрет','85 мм · f/2 · 1/1000'],
+ ['w2.webp','Алексей Г.','Модуль 3, портрет','50 мм · f/1.8 · 1/640'],
+ ['w3.webp','Вика Ж.','Модуль 4, город после заката','35 мм · f/8 · 1/15'],
+ ['w4.webp','Денис П.','Модуль 4, пейзаж','70 мм · f/8 · 1/250'],
+ ['w7.webp','Олег Т.','Модуль 4, город','24 мм · f/8 · 1/125'],
+ ['w5.webp','Дарина В.','Финальная серия «Туман»','105 мм · f/9 · 1/320'],
+ ['w8.webp','Сергей К.','Модуль 2, синий час','24 мм · f/11 · 2 с'],
+ ['w6.webp','Катя М.','Модуль 2, контровой свет','135 мм · f/2.8 · 1/2000']
 ];
-$('#gal').innerHTML=WORKS.map((w,i)=>`<figure data-i="${i}"><img src="img/${w[0]}" alt="Работа ученика: ${w[2]}" loading="lazy"><span class="exif">${w[3]}</span><figcaption><b>${w[1]}</b>${w[2]}</figcaption></figure>`).join('');
+$('#gal').innerHTML=WORKS.map((w,i)=>`<figure data-i="${i}"><img src="img/${w[0]}" alt="Работа ученика: ${w[2]}" loading="lazy" decoding="async"><span class="exif">${w[3]}</span><figcaption><b>${w[1]}</b>${w[2]}</figcaption></figure>`).join('');
 $$('#gal figure').forEach(f=>f.onclick=()=>{const w=WORKS[f.dataset.i];$('#lbImg').src='img/'+w[0];$('#lbCap').innerHTML=`<b>${w[1]}</b> · ${w[2]} · ${w[3]}`;$('#lb').classList.add('on');document.body.classList.add('lock')});
 function closeLb(){$('#lb').classList.remove('on');document.body.classList.remove('lock')}
 
@@ -732,8 +748,9 @@ $$('.q button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'
 
 /* ---------- state ---------- */
 const KEY='gh_demo_v1';
-let S=JSON.parse(localStorage.getItem(KEY)||'null');
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(S&&S.hw)Object.values(S.hw).forEach(h=>{if(h&&/^img\/\w+\.jpg$/.test(h.file||''))h.file=h.file.replace('.jpg','.webp')});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function refreshPaid(){document.body.classList.toggle('paid',!!(S&&S.paid))}
 refreshPaid();
 
@@ -798,7 +815,7 @@ function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('on');cle
 const LESSON_TXT={
  '1-1':['Автоматика усредняет: видит яркое небо и затемняет всё остальное, или наоборот, пересвечивает закат в белое пятно. В уроке на трёх примерах разбираем, что именно камера «думает» и как это исправить одним колёсиком.',['Почему небо выходит серым','Режим «A» и «M»: с чего начать','Упражнение: один кадр в трёх режимах']],
  '1-2':['Выдержка, диафрагма и ISO без формул. Объясняем на примере крана с водой и сразу снимаем.',['Выдержка: движение и смаз','Диафрагма: размытый фон','ISO: когда поднимать и чем платим']],
- '1-3':['Камера меряет свет по-разному: по всему кадру, по центру или в точке. На закате это решает всё: замерили по небу: лицо в тени; по лицу: небо белое. Учимся выбирать, что важнее, и подправлять экспокоррекцией.',['Три режима замера и когда какой','Экспокоррекция: −1, 0, +1 на одном сюжете','Гистограмма за 30 секунд']],
+ '1-3':['Камера меряет свет по-разному: по всему кадру, по центру или в точке. На закате это решает всё: замерили по небу, и лицо в тени; замерили по лицу, и небо белое. Учимся выбирать, что важнее, и подправлять экспокоррекцией.',['Три режима замера и когда какой','Экспокоррекция: −1, 0, +1 на одном сюжете','Гистограмма за 30 секунд']],
  '1-4':['Солнце в кадре сбивает автофокус. Показываем, как наводиться по контрастному краю, когда переходить на ручной фокус и как не потерять резкость в контровом свете.',['Точка фокуса и контраст','Ручной фокус и увеличение на экране','Блокировка фокуса и перекомпоновка']]
 };
 const HW={'1-3':'Найдите сюжет на закате (человека, дерево, фонарь) и снимите его трижды: с экспокоррекцией −1, 0 и +1. Пришлите лучший кадр и в двух словах напишите, почему выбрали его.'};
@@ -829,7 +846,7 @@ function renderMain(){
   const hasHw=!!HW[id],hw=S.hw[id]||{};
   const done=S.done.includes(id);
   let h=`<div class="in"><div class="crumbs">Модуль ${m} · ${MODS[m-1].t}</div><h3>${m}.${l} ${L[0]}</h3>
-  <div class="player" id="player"><img src="img/ls${LSIMG[(MODS.slice(0,m-1).reduce((a,x)=>a+x.l.length,0)+l-1)%12]}.jpg" alt="Обложка урока"><span class="stub">Демо-плеер · видео-заглушка</span><button class="big" type="button" aria-label="Смотреть">${ic('play')}</button>
+  <div class="player" id="player"><img src="img/ls${LSIMG[(MODS.slice(0,m-1).reduce((a,x)=>a+x.l.length,0)+l-1)%12]}.webp" alt="Обложка урока" decoding="async"><span class="stub">Демо-плеер · видео-заглушка</span><button class="big" type="button" aria-label="Смотреть">${ic('play')}</button>
   <div class="ctl"><button type="button" id="pp" aria-label="Пуск">${ic('play')}</button><span id="tc">00:00</span><div class="tl" id="tl"><i id="tlI"></i></div><span>${mmss(lsec(m,l,L[1]))}</span><button type="button" aria-label="Звук">${ic('vol')}</button><button type="button" aria-label="Во весь экран">${ic('full')}</button></div></div>
   <div class="ctabs"><button type="button" data-t="lesson" class="${tab==='lesson'?'on':''}">Урок</button>${hasHw?`<button type="button" data-t="hw" class="${tab==='hw'?'on':''}">Домашнее задание ${hw.status==='ok'?'':'<span class="dot"></span>'}</button>`:''}</div><div id="tabBody"></div>`;
   const next=nextOf(id);
@@ -867,7 +884,7 @@ function renderTab(id,T){
       if(hw.status==='ok')h=h.replace('id="selfOk" disabled','id="selfOk" disabled hidden')+`<div class="hwact"><span class="status ok">${ic('check')} Задание засчитано</span></div>`;
     }else{
       h+=`<div class="hwact"><span class="status ${hw.status==='ok'?'ok':'wait'}">${hw.status==='ok'?ic('check')+' Принято куратором':'На проверке у куратора'}</span></div>`;
-      h+= hw.status==='ok'?curComment():`<div class="cur-c" id="typing"><img src="img/t1.jpg" alt=""><div><div class="h"><b>Анна Белова</b><span>куратор · печатает</span></div><span class="typing"><i></i><i></i><i></i></span></div></div>`;
+      h+= hw.status==='ok'?curComment():`<div class="cur-c" id="typing"><img src="img/t1.webp" alt=""><div><div class="h"><b>Анна Белова</b><span>куратор · печатает</span></div><span class="typing"><i></i><i></i><i></i></span></div></div>`;
     }
   }
   $('#tabBody').innerHTML=h;
@@ -876,7 +893,7 @@ function renderTab(id,T){
     ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
     ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
     drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];f&&readFile(id,f)});
-    $('#sample').onclick=()=>{S.hw[id]={file:'img/w6.jpg',name:'IMG_4821.jpg',size:'4,8 МБ · 6000×4000'};save();renderTab(id,T);startUp(id)}}
+    $('#sample').onclick=()=>{S.hw[id]={file:'img/w6.webp',name:'IMG_4821.jpg',size:'4,8 МБ · 6000×4000'};save();renderTab(id,T);startUp(id)}}
   if($('#rem'))$('#rem').onclick=()=>{delete S.hw[id];save();renderTab(id,T)};
   if($('#send')){$('#send').onclick=()=>{S.hw[id].note=($('#hwNote').value.trim());S.hw[id].status=solo?'self':'wait';save();renderTab(id,T);
       if(!solo){setTimeout(()=>{S.hw[id].status='ok';accept(id);save();if(S.cur===id&&tab==='hw'){renderTab(id,T);renderSb();renderNext()}toast('Куратор проверил домашнее задание')},3200)}};
@@ -884,12 +901,12 @@ function renderTab(id,T){
   if(solo&&$('#selfOk')){const cbs=$$('.sc');cbs.forEach(c=>c.onchange=()=>$('#selfOk').disabled=!cbs.every(x=>x.checked));
     $('#selfOk').onclick=()=>{S.hw[id].status='ok';accept(id);save();renderCab();toast('Задание засчитано, следующий урок открыт')}}
 }
-function curComment(){return `<div class="cur-c"><img src="img/t1.jpg" alt=""><div><div class="h"><b>Анна Белова</b><span>куратор · только что</span></div><p>Хороший выбор: на −1 небо сохранило цвет, а главный объект не провалился в тень. Гистограмма не упирается в правый край, значит, вы уже смотрите на неё, это видно. В следующий раз отойдите на шаг левее, чтобы линия горизонта не резала кадр пополам. Принято, открываю урок 1.4.</p></div></div>`}
+function curComment(){return `<div class="cur-c"><img src="img/t1.webp" alt=""><div><div class="h"><b>Анна Белова</b><span>куратор · только что</span></div><p>Хороший выбор: на −1 небо сохранило цвет, а главный объект не провалился в тень. Гистограмма не упирается в правый край, значит, вы уже смотрите на неё, это видно. В следующий раз отойдите на шаг левее, чтобы линия горизонта не резала кадр пополам. Принято, открываю урок 1.4.</p></div></div>`}
 function accept(id){if(!S.done.includes(id))S.done.push(id)}
 function renderNext(){renderMain()}
 function readFile(id,f){if(!f.type.startsWith('image/')){toast('Нужен файл изображения');return}
   const r=new FileReader();r.onload=()=>{S.hw[id]={file:r.result,name:f.name,size:(f.size/1048576).toFixed(1).replace('.',',')+' МБ'};
-    try{save()}catch(e){S.hw[id].file='img/w6.jpg';save()}
+    try{save()}catch(e){S.hw[id].file='img/w6.webp';save()}
     renderTab(id,LESSON_TXT[id]);startUp(id)};r.readAsDataURL(f)}
 function startUp(id){requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('#upBar');if(b)b.style.width='100%'}));
   setTimeout(()=>{if(!S.hw[id])return;S.hw[id].uploaded=1;save();const t=$('#upTxt');if(t)t.textContent='Загружено';const s=$('#send');if(s)s.disabled=false},1450)}
@@ -904,7 +921,7 @@ function openCab(){
   tab='lesson';renderCab();$('#cab').classList.add('on');document.body.classList.add('lock');
 }
 function closeCab(){$('#cab').classList.remove('on');document.body.classList.remove('lock');clearInterval(playT);playT=null}
-function resetDemo(){localStorage.removeItem(KEY);S=null;refreshPaid();closeCab();toast('Демо сброшено');document.getElementById('plans').scrollIntoView({behavior:'smooth'})}
+function resetDemo(){try{localStorage.removeItem(KEY)}catch(e){}S=null;refreshPaid();closeCab();toast('Демо сброшено');document.getElementById('plans').scrollIntoView({behavior:'smooth'})}
 $('#msel').onclick=()=>{$('#csb').classList.toggle('mopen');$('#msel').classList.toggle('op')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#lb').classList.contains('on'))closeLb();else if($('#payOv').classList.contains('on'))closePay();else if($('#cab').classList.contains('on'))closeCab()}});
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pit Stop: автосервис с онлайн-записью и статусом ремонта</title>
-<meta name="description" content="Автосервис Pit Stop: запись онлайн за минуту, статус ремонта по ссылке, фото-отчёт мастера и согласование работ в один клик.">
+<meta name="description" content="Автосервис Pit Stop: запись онлайн за минуту, статус ремонта по ссылке, фотоотчёт мастера и согласование работ в один клик.">
 <meta name="theme-color" content="#F6F4F0">
 <script>try{var t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light'){localStorage.setItem('pit-stop-theme',t);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}</script><script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);try{if(localStorage.getItem("pit-stop-theme")==="dark"){document.documentElement.classList.add("dark");document.querySelector('meta[name=theme-color]').content="#0C0E11"}}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%23E8261A'/%3E%3Ccircle cx='24' cy='24' r='15.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='13' y='13' width='22' height='22' fill='%23fff'/%3E%3Cpath d='M13 13h5.5v5.5H13zM24 13h5.5v5.5H24zM18.5 18.5H24V24h-5.5zM29.5 18.5H35V24h-5.5zM13 24h5.5v5.5H13zM24 24h5.5v5.5H24zM18.5 29.5H24V35h-5.5zM29.5 29.5H35V35h-5.5z' fill='%230C0E11'/%3E%3C/g%3E%3C/svg%3E">
@@ -27,7 +27,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
-nav.solid{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--ln)}
+nav.solid{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--ln)}
 nav .wrap{display:flex;align-items:center;height:76px;gap:30px}
 .logo{display:flex;align-items:center;gap:11px;font-size:25px;line-height:1}
 .logo svg{width:38px;height:38px;flex:none}
@@ -61,7 +61,7 @@ h1 em{font-style:inherit;color:var(--red)}
 .live .top i{font-style:normal;color:var(--grnt);display:flex;align-items:center;gap:6px}.live .top i:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .live .car{font-weight:700;font-size:15.5px}.live .car small{font-family:var(--mono);color:var(--mu);font-weight:400;margin-left:6px;font-size:12.5px}
 .live .st{display:flex;justify-content:space-between;margin:12px 0 8px;font-size:13.5px}.live .st b{color:var(--yelt);transition:color .3s}
-.bar{height:6px;border-radius:9px;background:var(--s3);overflow:hidden}.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.bar{height:6px;border-radius:9px;background:var(--s3);overflow:hidden}.bar i{display:block;height:100%;width:100%;transform:scaleX(.2);transform-origin:0 50%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:9px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .slotchip{position:absolute;right:20px;top:44px;background:var(--pop2);border:1px solid var(--ln2);border-radius:6px;padding:10px 14px;font-size:13px}
 .slotchip small{display:block;color:var(--mu);font-size:12px}.slotchip b{font-family:var(--mono);font-size:14px}
 
@@ -187,11 +187,11 @@ h2{font-size:clamp(38px,5vw,66px);line-height:.95;margin:0 0 20px;max-width:820p
 .ph-car{background:var(--s2);border-radius:14px;padding:14px;margin-bottom:12px}
 .ph-car small{color:var(--mu);font-size:11.5px}.ph-car b{display:block;font-size:15px;margin:2px 0 8px}
 .ph-st{display:grid;gap:4px}
-.ph-st div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mu);padding:6px 10px;border-radius:9px;transition:all .4s}
-.ph-st div i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ln2);flex:none;transition:all .4s}
+.ph-st div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mu);padding:6px 10px;border-radius:9px;transition:background-color .4s,color .4s}
+.ph-st div i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ln2);flex:none;transition:background-color .4s,border-color .4s}
 .ph-st div.ok{color:var(--ink)}.ph-st div.ok i{background:var(--grn);border-color:var(--grn)}
 .ph-st div.cur{background:var(--s3);color:var(--ink);font-weight:600}.ph-st div.cur i{background:var(--yel);border-color:var(--yel);box-shadow:0 0 0 4px rgba(255,196,46,.2)}
-.ph-ap{margin-top:auto;background:rgba(255,196,46,.1);border:1px solid rgba(255,196,46,.35);border-radius:14px;padding:12px;font-size:12.5px;opacity:0;transform:translateY(10px);transition:all .5s}
+.ph-ap{margin-top:auto;background:rgba(255,196,46,.1);border:1px solid rgba(255,196,46,.35);border-radius:14px;padding:12px;font-size:12.5px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
 .ph-ap.on{opacity:1;transform:none}
 .ph-ap b{display:block;font-size:13.5px;margin-bottom:8px}.ph-ap div{display:flex;gap:6px}.ph-ap span{flex:1;text-align:center;padding:7px 0;border-radius:8px;background:var(--grn);color:#0C0E11;font-weight:700}.ph-ap span+span{background:var(--s3);color:var(--ink)}
 
@@ -279,10 +279,10 @@ footer .logo{font-size:21px;color:var(--ink)}footer .logo svg{width:32px;height:
 .tk{position:relative;text-align:center;font-size:12.5px;color:var(--mu);padding-top:40px}
 .tk:before{content:"";position:absolute;top:13px;left:calc(-50% + 18px);right:calc(50% + 18px);height:3px;border-radius:3px;background:var(--s3)}
 .tk:first-child:before{display:none}
-.tk:after{content:"";position:absolute;top:13px;left:calc(-50% + 18px);height:3px;border-radius:3px;background:var(--grn);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.tk:after{content:"";position:absolute;top:13px;left:calc(-50% + 18px);height:3px;border-radius:3px;background:var(--grn);width:calc(100% - 36px);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .tk:first-child:after{display:none}
-.tk.ok:after,.tk.cur:after{width:calc(100% - 36px)}
-.tk .dot{position:absolute;left:50%;top:0;transform:translateX(-50%);width:30px;height:30px;border-radius:9px;background:var(--s2);border:2px solid var(--ln2);display:grid;place-items:center;transition:all .5s}
+.tk.ok:after,.tk.cur:after{transform:none}
+.tk .dot{position:absolute;left:50%;top:0;transform:translateX(-50%);width:30px;height:30px;border-radius:9px;background:var(--s2);border:2px solid var(--ln2);display:grid;place-items:center;transition:background-color .5s,border-color .5s}
 .tk .dot svg{width:15px;height:15px;stroke:#0C0E11;stroke-width:3;fill:none;opacity:0;transition:opacity .3s}
 .tk.ok .dot{background:var(--grn);border-color:var(--grn)}.tk.ok .dot svg{opacity:1}
 .tk.cur .dot{background:var(--yel);border-color:var(--yel);box-shadow:0 0 0 6px rgba(255,196,46,.18);animation:pulseY 1.8s infinite}
@@ -349,6 +349,11 @@ footer .logo{font-size:21px;color:var(--ink)}footer .logo svg{width:32px;height:
 .pho.big span{font-size:13.5px;padding:30px 14px 12px}
 body.lock{overflow:hidden}html:has(body.lock){overflow:hidden}
 
+.show{scroll-margin-top:96px}#masters,#reviews,#contacts{scroll-margin-top:56px}
+h1,h2{text-wrap:balance}.lead,.sub,.rev p,.m p,.wc p{text-wrap:pretty}
+.pr button{padding:14px 0;margin:-14px 0}.back{padding:12px 8px;margin:-12px -8px}
+@keyframes pulseO{50%{opacity:.35}}
+
 /* theme toggle */
 .tgl{position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--ln2);background:transparent;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center;transition:border-color .2s,background-color .2s}
 .tgl:hover{border-color:var(--ink);background:var(--hov)}
@@ -368,7 +373,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
  .hero{padding-top:96px}.hero .wrap{grid-template-columns:1fr;gap:44px}.hpic{max-width:480px;width:100%;margin:0 auto}
  .live{left:-12px}
  section{padding:84px 0}.price{grid-template-columns:1fr}
- .book{grid-template-columns:1fr}.sum{position:static;order:-1}.side{order:-1}
+ .book{grid-template-columns:1fr}.sum{position:static}
  .show{grid-template-columns:1fr;gap:50px;margin-top:84px}
  .why{grid-template-columns:1fr 1fr}.bayb{aspect-ratio:16/9}
  .ms{grid-template-columns:1fr 1fr 1fr;gap:12px}.revs{grid-template-columns:1fr}.ct{grid-template-columns:1fr}
@@ -400,7 +405,18 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
  .bt b{font-size:34px}
  .dbar{left:10px;right:10px;transform:none;bottom:10px;max-width:none;justify-content:space-between}.dbar>span{display:none}.dbar button{flex:1;justify-content:center;padding:0 8px;font-size:13.5px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hpic .ph img{clip-path:none}}
+@media(max-width:640px){
+ nav.solid{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .stv{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .btn:hover{transform:none;box-shadow:none}
+ .pr:hover,.wc:hover,.m:hover{transform:none}.m:hover .ph img,.pho:hover img{transform:none}
+ .tag b,.ph-top small i{animation:pulseO 2s infinite}
+ .tk.cur .dot{animation:pulseO 1.8s infinite}
+ .hpic .ph img{clip-path:none;opacity:0;transition:opacity .7s ease .1s}.loaded .hpic .ph img{clip-path:none;opacity:1}
+ .dbar button{height:44px}
+ footer .kdm{padding:12px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hpic .ph img{clip-path:none;opacity:1}}
 @media(max-width:360px){nav .wrap{gap:8px}nav .btn{padding:0 14px;font-size:14px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap&text=kodms"></head>
 <body>
@@ -440,78 +456,78 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
 
 <nav id="nav"><div class="wrap">
  <a class="logo h" href="#top" aria-label="Pit Stop"><svg><use href="#lg"/></svg><span>Pit<b>/</b>Stop</span></a>
- <div class="links"><a href="#services">Услуги и цены</a><a href="#book">Запись</a><a href="#status-demo">Статус ремонта</a><a href="#masters">Мастера</a><a href="#contacts">Контакты</a></div>
- <a class="tel" href="tel:+70000000000">+7 000 000-00-00</a>
+ <div class="links"><a href="#services">Услуги и цены</a><a href="#book">Запись</a><a href="#status-demo">Статус ремонта</a><a href="#masters">Мастера</a><a href="#contacts">Контакты</a></div>
+ <a class="tel" href="tel:+70000000000">+7 000 000-00-00</a>
  <button class="tgl" id="tgl" type="button" aria-label="Переключить тему"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm b1" style="--o:10.6px 7.6px" d="M10.6 7.6H3"/><path class="bm b2" style="--o:10.6px 10.5px" d="M10.6 10.5H3"/><path class="bm b3" style="--o:10.6px 13.5px" d="M10.6 13.5H3"/><path class="bm b4" style="--o:10.6px 16.4px" d="M10.6 16.4H3"/><path class="lens" d="M13.4 6.4H15a5.6 5.6 0 0 1 0 11.2h-1.6z"/></svg></button>
  <a class="btn" href="#book">Записаться</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
  <div>
-  <div class="tag rv"><b></b>Сегодня свободно 3 бокса · работаем до 21:00</div>
-  <h1 class="h rv d1">Ремонт без звонков<br><em>«ну что там?»</em></h1>
-  <p class="lead rv d2">Запишитесь онлайн за минуту. Дальше <b>статус ремонта приходит ссылкой в SMS</b>: этапы, фото от мастера и согласование доп. работ одной кнопкой.</p>
+  <div class="tag rv"><b></b>Сегодня свободно 3 бокса · работаем до 21:00</div>
+  <h1 class="h rv d1">Ремонт без звонков<br><em>«ну что там?»</em></h1>
+  <p class="lead rv d2">Запишитесь онлайн за минуту. Дальше <b>статус ремонта приходит ссылкой в SMS</b>: этапы, фото от мастера и согласование доп. работ одной кнопкой.</p>
   <div class="cta rv d3"><a class="btn" href="#book">Записаться онлайн <svg class="i"><use href="#i-arrow"/></svg></a><button class="btn ghost" type="button" data-open-status>Пример статуса ремонта</button></div>
-  <div class="proof rv d3"><div><b>4,9<small>/5</small></b>1 840 отзывов на картах</div><div><b>12<small>мес</small></b>гарантия на работы</div><div><b>0<small>₽</small></b>доп. работ без согласия</div></div>
+  <div class="proof rv d3"><div><b>4,9<small>/5</small></b>1 840 отзывов на картах</div><div><b>12<small>мес</small></b>гарантия на работы</div><div><b>0<small>₽</small></b>доп. работ без согласия</div></div>
  </div>
  <div class="hpic rv d1">
-  <div class="ph"><img src="img/hero.jpg" alt="Автомобиль на подъёмнике в боксе автосервиса" fetchpriority="high"></div>
+  <div class="ph"><img src="img/hero.webp" width="840" height="1120" alt="Автомобиль на подъёмнике в боксе автосервиса" fetchpriority="high" decoding="async"></div>
   <div class="chk-strip"></div>
   <div class="slotchip"><small>Ближайшее окно</small><b id="hslot">сегодня, 16:30</b></div>
-  <div class="live"><div class="top"><span class="mono">ПС-24817</span><i>в реальном времени</i></div>
-   <div class="car">Kia Rio<small>К 482 ОР 799</small></div>
+  <div class="live"><div class="top"><span class="mono">ПС-24817</span><i>в реальном времени</i></div>
+   <div class="car">Kia Rio<small>К 482 ОР 799</small></div>
    <div class="st"><span>Этап</span><b id="hst">Диагностика</b></div><div class="bar"><i id="hbar"></i></div></div>
  </div>
 </div></header>
 
 
 <section id="services"><div class="wrap">
- <div class="kick rv">Услуги и цены</div>
- <h2 class="h rv">Цены открыто, до начала работ</h2>
- <p class="sub rv">Стоимость работ для легковых авто. Точную сумму с запчастями мастер пришлёт после осмотра, и вы подтвердите её сами.</p>
+ <div class="kick rv">Услуги и цены</div>
+ <h2 class="h rv">Цены открыты до начала работ</h2>
+ <p class="sub rv">Стоимость работ для легковых авто. Точную сумму с запчастями мастер пришлёт после осмотра, и вы подтвердите её сами.</p>
  <div class="svc-tabs rv" id="tabs"></div>
  <div class="price" id="price"></div>
- <div class="svc-note rv"><svg class="i"><use href="#i-info"/></svg>Для кроссоверов и внедорожников может быть коэффициент 1,2. Диагностика ходовой бесплатно при ремонте у нас.</div>
+ <div class="svc-note rv"><svg class="i"><use href="#i-info"/></svg>Для кроссоверов и внедорожников возможен коэффициент 1,2. Диагностика ходовой бесплатно при ремонте у нас.</div>
 </div></section>
 
 <section class="feat" id="book"><div class="wrap">
  <div class="kick rv">Онлайн-запись</div>
- <h2 class="h rv">Запись за минуту, без звонка</h2>
- <p class="sub rv">Выберите машину, услуги и свободное время. Ссылку на статус ремонта пришлём в SMS, по ней видно всё, что происходит с машиной.</p>
+ <h2 class="h rv">Запись за минуту, без звонка</h2>
+ <p class="sub rv">Выберите машину, услуги и свободное время. Ссылку на статус ремонта пришлём в SMS, по ней видно всё, что происходит с машиной.</p>
  <div class="book rv">
   <div class="bk">
    <div class="steps" id="steps">
-    <button data-s="0" class="on"><i>1</i>Автомобиль</button><button data-s="1" disabled><i>2</i>Услуги</button><button data-s="2" disabled><i>3</i>Дата и время</button><button data-s="3" disabled><i>4</i>Контакты</button>
+    <button data-s="0" class="on"><i>1</i>Автомобиль</button><button data-s="1" disabled><i>2</i>Услуги</button><button data-s="2" disabled><i>3</i>Дата и время</button><button data-s="3" disabled><i>4</i>Контакты</button>
    </div>
    <div class="pane on" id="p0">
-    <h3>Какая у вас машина?</h3><p class="hint">Подберём запчасти и мастера под марку заранее.</p>
+    <h3>Какая у вас машина?</h3><p class="hint">Подберём запчасти и мастера под марку заранее.</p>
     <div class="brands" id="qbrands"></div>
     <div class="row3">
      <label class="fld"><span>Марка</span><select id="fbrand"><option value="">Выберите марку</option></select></label>
      <label class="fld"><span>Модель</span><select id="fmodel" disabled><option value="">·</option></select></label>
      <label class="fld"><span>Год</span><select id="fyear"></select></label>
     </div>
-    <div class="carline" id="carline"><svg class="i"><use href="#i-car"/></svg><span>Выберите марку и модель</span></div>
+    <div class="carline" id="carline"><svg class="i"><use href="#i-car"/></svg><span>Выберите марку и модель</span></div>
     <div class="nav2"><span></span><button class="btn" id="n0" disabled>Дальше <svg class="i"><use href="#i-arrow"/></svg></button></div>
    </div>
    <div class="pane" id="p1">
-    <h3>Что нужно сделать?</h3><p class="hint">Можно выбрать несколько. Не знаете, что сломалось, берите диагностику.</p>
+    <h3>Что нужно сделать?</h3><p class="hint">Можно выбрать несколько. Не знаете, что сломалось, берите диагностику.</p>
     <div id="bsvc"></div>
     <div class="nav2"><button class="back" data-go="0"><svg class="i"><use href="#i-left"/></svg>Назад</button><button class="btn" id="n1" disabled>Дальше <svg class="i"><use href="#i-arrow"/></svg></button></div>
    </div>
    <div class="pane" id="p2">
-    <h3>Когда удобно приехать?</h3><p class="hint">Показаны только свободные окна. Приезжайте за 10 минут.</p>
+    <h3>Когда удобно приехать?</h3><p class="hint">Показаны только свободные окна. Приезжайте за 10 минут.</p>
     <div class="days" id="days"></div>
     <div class="slots" id="slots"></div>
     <div class="legend"><span><i></i>свободно</span><span><i class="b"></i>занято</span><span><i class="s"></i>ваш выбор</span></div>
     <div class="nav2"><button class="back" data-go="1"><svg class="i"><use href="#i-left"/></svg>Назад</button><button class="btn" id="n2" disabled>Дальше <svg class="i"><use href="#i-arrow"/></svg></button></div>
    </div>
    <div class="pane" id="p3">
-    <h3>Куда прислать ссылку?</h3><p class="hint">На этот номер придёт SMS со ссылкой на статус ремонта.</p>
+    <h3>Куда прислать ссылку?</h3><p class="hint">На этот номер придёт SMS со ссылкой на статус ремонта.</p>
     <label class="fld"><span>Телефон</span><input id="fp" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" autocomplete="tel"></label>
     <label class="fld"><span>Имя</span><input id="fn" type="text" placeholder="Как к вам обращаться" autocomplete="given-name"></label>
-    <label class="fld"><span>Что беспокоит (необязательно)</span><textarea id="fc" placeholder="Например: скрип спереди при торможении"></textarea></label>
-    <label class="chk"><input type="checkbox" id="fsms" checked>Присылать SMS при смене этапа ремонта</label>
+    <label class="fld"><span>Что беспокоит (необязательно)</span><textarea id="fc" placeholder="Например: скрип спереди при торможении"></textarea></label>
+    <label class="chk"><input type="checkbox" id="fsms" checked>Присылать SMS при смене этапа ремонта</label>
     <div class="nav2"><button class="back" data-go="2"><svg class="i"><use href="#i-left"/></svg>Назад</button><button class="btn" id="send" disabled>Записаться</button></div>
    </div>
    <div class="pane" id="p4">
@@ -519,8 +535,8 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
      <div class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0C0E11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
      <h3 class="h">Вы записаны</h3>
      <p id="dtx"></p>
-     <div class="sms"><div class="from"><span>SMS от Pit Stop</span><span id="smst">сейчас</span></div><div class="bub" id="smsb"></div></div>
-     <div class="cta"><button class="btn" id="openlink">Открыть ссылку из SMS <svg class="i"><use href="#i-arrow"/></svg></button><button class="btn ghost" id="again">Новая запись</button></div>
+     <div class="sms"><div class="from"><span>SMS от Pit Stop</span><span id="smst">сейчас</span></div><div class="bub" id="smsb"></div></div>
+     <div class="cta"><button class="btn" id="openlink">Открыть ссылку из SMS <svg class="i"><use href="#i-arrow"/></svg></button><button class="btn ghost" id="again">Новая запись</button></div>
     </div>
    </div>
   </div>
@@ -530,23 +546,23 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
     <div class="sr"><span>Автомобиль</span><b id="s1">·</b></div>
     <div class="sr"><span>Услуги</span><b id="s2">·</b></div>
     <div class="sr"><span>Когда</span><b id="s3">·</b></div>
-    <div class="sr"><span>Время в боксе</span><b id="s4">·</b></div>
-    <div class="tot"><span>Работы, от</span><b id="s5">0 ₽</b></div>
-    <div class="nt">Запчасти считаем отдельно после осмотра. Без вашего «да» в ссылке ничего сверх записи не делаем.</div>
+    <div class="sr"><span>Время в боксе</span><b id="s4">·</b></div>
+    <div class="tot"><span>Работы, от</span><b id="s5">0 ₽</b></div>
+    <div class="nt">Запчасти считаем отдельно после осмотра. Без вашего «да» в ссылке ничего сверх записи не делаем.</div>
    </aside>
-   <div class="next"><h5>Что будет дальше</h5><ol><li><span><b>SMS со ссылкой</b> сразу после записи</span></li><li><span><b>Этапы и фото</b> по ходу ремонта</span></li><li><span><b>Согласование</b> доп. работ кнопкой</span></li><li><span><b>«Готов»</b> и итоговая сумма</span></li></ol></div>
+   <div class="next"><h5>Что будет дальше</h5><ol><li><span><b>SMS со ссылкой</b> сразу после записи</span></li><li><span><b>Этапы и фото</b> по ходу ремонта</span></li><li><span><b>Согласование</b> доп. работ кнопкой</span></li><li><span><b>«Готов»</b> и итоговая сумма</span></li></ol></div>
   </div>
  </div>
 
  <div class="show" id="status-demo">
   <div>
-   <div class="kick rv">Статус ремонта по ссылке</div>
-   <h2 class="h rv">Видно всё, что происходит с машиной</h2>
-   <p class="sub rv" style="margin-bottom:30px">Не нужно звонить мастеру и ждать, пока он освободится. Откройте ссылку из SMS, там всегда актуальный этап.</p>
+   <div class="kick rv">Статус ремонта по ссылке</div>
+   <h2 class="h rv">Видно всё, что происходит с машиной</h2>
+   <p class="sub rv" style="margin-bottom:30px">Не нужно звонить мастеру и ждать, пока он освободится. Откройте ссылку из SMS, там всегда актуальный этап.</p>
    <div class="feats">
-    <div class="ft rv"><div class="ic"><svg class="i"><use href="#i-flag"/></svg></div><div><b>5 этапов вживую</b><span>Принят, диагностика, согласование, в работе, готов. С временем каждого шага.</span></div></div>
-    <div class="ft rv d1"><div class="ic"><svg class="i"><use href="#i-cam"/></svg></div><div><b>Фото-отчёт мастера</b><span>Изношенный диск или подтёк покажем на фото, а не на словах.</span></div></div>
-    <div class="ft rv d2"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><div><b>Согласование одной кнопкой</b><span>Сумма доп. работ сразу видна. Согласовать или отказаться можно с телефона.</span></div></div>
+    <div class="ft rv"><div class="ic"><svg class="i"><use href="#i-flag"/></svg></div><div><b>5 этапов вживую</b><span>Принят, диагностика, согласование, в работе, готов. С временем каждого шага.</span></div></div>
+    <div class="ft rv d1"><div class="ic"><svg class="i"><use href="#i-cam"/></svg></div><div><b>Фотоотчёт мастера</b><span>Изношенный диск или подтёк покажем на фото, а не на словах.</span></div></div>
+    <div class="ft rv d2"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><div><b>Согласование одной кнопкой</b><span>Сумма доп. работ сразу видна. Согласовать или отказаться можно с телефона.</span></div></div>
    </div>
    <div class="cta rv"><button class="btn" data-open-status>Открыть пример статуса <svg class="i"><use href="#i-arrow"/></svg></button></div>
   </div>
@@ -554,10 +570,10 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
    <div class="phone" aria-hidden="true"><div class="notch"></div><div class="scr">
     <div class="ph-sb"><span>10:58</span><span class="r"><span class="sg"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bt"><i></i></span></span></div>
     <div class="ph-top"><div class="ph-h h"><svg><use href="#lg"/></svg>Pit<span style="color:var(--red)">/</span>Stop</div><small><i></i>онлайн</small></div>
-    <div class="ph-car"><small>Заказ-наряд ПС-24817</small><b>Kia Rio, 2019</b><span class="plate"><span class="n">К 482 ОР</span><span class="rg">799<i></i></span></span></div>
+    <div class="ph-car"><small>Заказ-наряд ПС-24817</small><b>Kia Rio, 2019</b><span class="plate"><span class="n">К 482 ОР</span><span class="rg">799<i></i></span></span></div>
     <div class="ph-st" id="phst"></div>
-    <div class="ph-ph" id="phph"><img src="img/r1.jpg" alt=""><div><b>Фото от мастера</b>Диск: износ, борт по краю 1,6 мм</div></div>
-    <div class="ph-ap" id="phap"><b>Замена передних дисков и колодок · 10 600 ₽</b><div><span>Согласовать</span><span>Отказаться</span></div></div>
+    <div class="ph-ph" id="phph"><img src="img/r1.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><div><b>Фото от мастера</b>Диск: износ, борт по краю 1,6 мм</div></div>
+    <div class="ph-ap" id="phap"><b>Замена передних дисков и колодок · 10 600 ₽</b><div><span>Согласовать</span><span>Отказаться</span></div></div>
    </div></div>
   </div>
  </div>
@@ -565,38 +581,38 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
 
 <section id="why"><div class="wrap">
  <div class="kick rv">Почему Pit Stop</div>
- <h2 class="h rv">Работаем так, чтобы вернуться не пришлось</h2>
- <p class="sub rv">Сервис открыт с 2014 года. Шесть постов, свой склад расходников и запчасти под заказ за день.</p>
+ <h2 class="h rv">Работаем так, чтобы вернуться не пришлось</h2>
+ <p class="sub rv">Сервис открыт с 2014 года. Шесть постов, свой склад расходников и запчасти под заказ за день.</p>
  <div class="why">
-  <div class="wc rv"><span class="big">12</span><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><b>Гарантия 12 месяцев</b><p>На работы и на запчасти, которые ставили мы. Или 20 000 км пробега, что наступит раньше.</p></div>
-  <div class="wc rv d1"><span class="big">2</span><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><b>Запчасти на выбор</b><p>Оригинал или проверенный аналог: показываем обе цены. Старые детали отдаём в пакете.</p></div>
-  <div class="wc rv d2"><span class="big">0</span><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><b>Цена не растёт молча</b><p>Всё, что сверх записи, только после вашего «Согласовать» в ссылке. Никаких сюрпризов на кассе.</p></div>
-  <div class="wc rv d3"><span class="big">40</span><div class="ic"><svg class="i"><use href="#i-coffee"/></svg></div><b>Ждать с комфортом</b><p>Зона ожидания с кофе и Wi-Fi. Замена масла и шиномонтаж обычно за 40 минут.</p></div>
+  <div class="wc rv"><span class="big">12</span><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><b>Гарантия 12 месяцев</b><p>На работы и на запчасти, которые ставили мы. Или 20 000 км пробега, что наступит раньше.</p></div>
+  <div class="wc rv d1"><span class="big">2</span><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><b>Запчасти на выбор</b><p>Оригинал или проверенный аналог: показываем обе цены. Старые детали отдаём в пакете.</p></div>
+  <div class="wc rv d2"><span class="big">0</span><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><b>Цена не растёт молча</b><p>Всё, что сверх записи, только после вашего «Согласовать» в ссылке. Никаких сюрпризов на кассе.</p></div>
+  <div class="wc rv d3"><span class="big">40</span><div class="ic"><svg class="i"><use href="#i-coffee"/></svg></div><b>Ждать с комфортом</b><p>Зона ожидания с кофе и Wi-Fi. Замена масла и шиномонтаж обычно за 40 минут.</p></div>
  </div>
- <div class="bayb rv"><img src="img/bay.jpg" alt="Боксы автосервиса с автомобилями на подъёмниках" loading="lazy">
-  <div class="tx"><b class="h">6 постов и свой склад</b><span>Расходники для популярных марок в наличии, редкие детали привозим к следующему утру.</span>
-   <div class="nums"><div><b>6</b>подъёмников</div><div><b>1 200+</b>позиций на складе</div><div><b>24 ч</b>доставка запчастей</div></div></div></div>
+ <div class="bayb rv"><img src="img/bay.webp" width="1400" height="934" alt="Боксы автосервиса с автомобилями на подъёмниках" loading="lazy" decoding="async">
+  <div class="tx"><b class="h">6 постов и свой склад</b><span>Расходники для популярных марок в наличии, редкие детали привозим к следующему утру.</span>
+   <div class="nums"><div><b>6</b>подъёмников</div><div><b>1 200+</b>позиций на складе</div><div><b>24 ч</b>доставка запчастей</div></div></div></div>
 </div></section>
 
 <section id="masters" style="padding-top:20px"><div class="wrap">
  <div class="kick rv">Мастера</div>
  <h2 class="h rv">Кто будет чинить вашу машину</h2>
- <p class="sub rv">Мастер, который ведёт ваш заказ, указан в ссылке на статус. Ему можно написать прямо оттуда.</p>
+ <p class="sub rv">Мастер, который ведёт ваш заказ, указан в ссылке на статус. Ему можно написать прямо оттуда.</p>
  <div class="ms">
-  <div class="m rv"><div class="ph"><img src="img/m1.jpg" alt="Мастер Андрей Ковалёв" loading="lazy"><span class="yrs">стаж 14 лет</span></div><div class="in"><b>Андрей Ковалёв</b><span class="role">Ходовая и тормоза</span><p>Найдёт стук, который «то есть, то нет». Отвечает за приёмку и фото-отчёты.</p><div class="tags"><span>Подвеска</span><span>Тормоза</span><span>Развал</span></div></div></div>
-  <div class="m rv d1"><div class="ph"><img src="img/m2.jpg" alt="Мастер Михаил Бережной" loading="lazy"><span class="yrs">стаж 19 лет</span></div><div class="in"><b>Михаил Бережной</b><span class="role">Диагностика и электрика</span><p>Читает ошибки, которые сканер не показывает. Старший мастер смены.</p><div class="tags"><span>Электрика</span><span>Двигатель</span><span>Кондиционер</span></div></div></div>
-  <div class="m rv d2"><div class="ph"><img src="img/m3.jpg" alt="Мастер Сергей Лаптев" loading="lazy"><span class="yrs">стаж 9 лет</span></div><div class="in"><b>Сергей Лаптев</b><span class="role">ТО и двигатель</span><p>Плановое ТО по регламенту производителя, ремни ГРМ, масло в АКПП и вариаторах.</p><div class="tags"><span>ТО</span><span>ГРМ</span><span>АКПП</span></div></div></div>
+  <div class="m rv"><div class="ph"><img src="img/m1.webp" width="667" height="833" alt="Мастер Андрей Ковалёв" loading="lazy" decoding="async"><span class="yrs">стаж 14 лет</span></div><div class="in"><b>Андрей Ковалёв</b><span class="role">Ходовая и тормоза</span><p>Найдёт стук, который «то есть, то нет». Отвечает за приёмку и фотоотчёты.</p><div class="tags"><span>Подвеска</span><span>Тормоза</span><span>Развал</span></div></div></div>
+  <div class="m rv d1"><div class="ph"><img src="img/m2.webp" width="667" height="833" alt="Мастер Михаил Бережной" loading="lazy" decoding="async"><span class="yrs">стаж 19 лет</span></div><div class="in"><b>Михаил Бережной</b><span class="role">Диагностика и электрика</span><p>Читает ошибки, которые сканер не показывает. Старший мастер смены.</p><div class="tags"><span>Электрика</span><span>Двигатель</span><span>Кондиционер</span></div></div></div>
+  <div class="m rv d2"><div class="ph"><img src="img/m3.webp" width="667" height="833" alt="Мастер Сергей Лаптев" loading="lazy" decoding="async"><span class="yrs">стаж 9 лет</span></div><div class="in"><b>Сергей Лаптев</b><span class="role">ТО и двигатель</span><p>Плановое ТО по регламенту производителя, ремни ГРМ, масло в АКПП и вариаторах.</p><div class="tags"><span>ТО</span><span>ГРМ</span><span>АКПП</span></div></div></div>
  </div>
 </div></section>
 
 <section id="reviews" style="padding-top:20px"><div class="wrap">
  <div class="kick rv">Отзывы</div>
- <h2 class="h rv">Что говорят клиенты</h2>
- <div class="rating rv"><span><b>4,9</b>на Яндекс Картах</span><span><b>4,8</b>в 2ГИС</span><span>1 840 отзывов за 3 года</span></div>
+ <h2 class="h rv">Что говорят клиенты</h2>
+ <div class="rating rv"><span><b>4,9</b>на Яндекс Картах</span><span><b>4,8</b>в 2ГИС</span><span>1 840 отзывов за 3 года</span></div>
  <div class="revs">
-  <div class="rev rv"><div class="stars" data-stars></div><p>Отдал машину утром и ушёл на работу. В обед пришло фото диска и сумма за замену, нажал «Согласовать». Вечером забрал, итог совпал с тем, что было в ссылке.</p><div class="who"><div class="av">ДК</div><div><b>Дмитрий К.</b><span>Skoda Octavia · тормоза</span></div></div></div>
-  <div class="rev rv d1"><div class="stars" data-stars></div><p>Раньше в сервисах мне всегда «нашли ещё что-то» уже на кассе. Тут от амортизаторов отказалась прямо в ссылке, и никто не уговаривал. Это и подкупило.</p><div class="who"><div class="av">АС</div><div><b>Анна С.</b><span>Hyundai Creta · ТО-4</span></div></div></div>
-  <div class="rev rv d2"><div class="stars" data-stars></div><p>Записался на шиномонтаж в 23:40 со смартфона, утром приехал к своему времени без очереди. За 35 минут переобули, хранение тоже у них.</p><div class="who"><div class="av">РМ</div><div><b>Руслан М.</b><span>Toyota RAV4 · шиномонтаж</span></div></div></div>
+  <div class="rev rv"><div class="stars" data-stars></div><p>Отдал машину утром и ушёл на работу. В обед пришло фото диска и сумма за замену, нажал «Согласовать». Вечером забрал, итог совпал с тем, что было в ссылке.</p><div class="who"><div class="av">ДК</div><div><b>Дмитрий К.</b><span>Skoda Octavia · тормоза</span></div></div></div>
+  <div class="rev rv d1"><div class="stars" data-stars></div><p>Раньше в сервисах мне всегда «нашли ещё что-то» уже на кассе. Тут от амортизаторов отказалась прямо в ссылке, и никто не уговаривал. Это и подкупило.</p><div class="who"><div class="av">АС</div><div><b>Анна С.</b><span>Hyundai Creta · ТО-4</span></div></div></div>
+  <div class="rev rv d2"><div class="stars" data-stars></div><p>Записался на шиномонтаж в 23:40 со смартфона, утром приехал к своему времени без очереди. За 35 минут переобули, хранение тоже у них.</p><div class="who"><div class="av">РМ</div><div><b>Руслан М.</b><span>Toyota RAV4 · шиномонтаж</span></div></div></div>
  </div>
 </div></section>
 
@@ -607,8 +623,8 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
   <div class="ci rv">
    <div class="row"><svg class="i"><use href="#i-pin"/></svg><div><small>Адрес</small><b>Москва, Моторный проезд, 7, стр. 2</b></div></div>
    <div class="row"><svg class="i"><use href="#i-clock"/></svg><div><small>Часы работы</small><b>Ежедневно 9:00-21:00</b></div></div>
-   <div class="row"><svg class="i"><use href="#i-phone"/></svg><div><small>Телефон</small><b class="mono">+7 000 000-00-00</b></div></div>
-   <div class="row"><svg class="i"><use href="#i-car"/></svg><div><small>Как добраться</small><b>5 минут от ТТК, своя парковка на 15 машин</b></div></div>
+   <div class="row"><svg class="i"><use href="#i-phone"/></svg><div><small>Телефон</small><b class="mono">+7 000 000-00-00</b></div></div>
+   <div class="row"><svg class="i"><use href="#i-car"/></svg><div><small>Как добраться</small><b>5 минут от ТТК, своя парковка на 15 машин</b></div></div>
    <a class="btn" href="#book">Записаться онлайн</a>
   </div>
   <div class="map rv d1">
@@ -640,13 +656,13 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
   <div class="urlbar"><div class="u"><svg class="i"><use href="#i-lock"/></svg><span id="url">pit-stop.demo/s/K7Q2</span></div><button class="x" id="stx" aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="sth"><div class="logo h"><svg><use href="#lg"/></svg><span>Pit<b>/</b>Stop</span></div><div class="ord">Заказ-наряд<b id="ordn">ПС-24817</b><span id="ordd"></span></div></div>
   <div class="stb">
-   <div class="carcard"><div><small>Автомобиль</small><div class="nm" id="stcar">Kia Rio</div><div class="meta"><span id="styear">2019 · белый</span><span id="stkm">пробег 68 420 км</span></div></div><span class="plate" id="stplate"></span></div>
+   <div class="carcard"><div><small>Автомобиль</small><div class="nm" id="stcar">Kia Rio</div><div class="meta"><span id="styear">2019 · белый</span><span id="stkm">пробег 68 420 км</span></div></div><span class="plate" id="stplate"></span></div>
    <div class="track" id="track"></div>
    <div class="now" id="now"></div>
    <div class="blk" id="apblk" style="display:none"><h4>Нужно ваше решение <em id="apst"></em></h4><div class="ap" id="ap"></div></div>
-   <div class="blk"><h4>Фото-отчёт мастера <em id="phc"></em></h4><div class="photos" id="photos"></div></div>
-   <div class="blk"><h4 id="billh">Стоимость</h4><div class="bill"><div id="bill"></div><div class="bt"><span id="btl">Предварительно</span><b id="btot">0 ₽</b></div></div></div>
-   <div class="ready" id="ready"><b>Машина готова, можно забирать</b><p>Ждём до 21:00. Старые детали в пакете в багажнике. Оплата картой или по СБП на месте.</p><div class="cta"><a class="btn g" href="#contacts" data-close>Как доехать <svg class="i"><use href="#i-route"/></svg></a><a class="btn ghost" href="tel:+70000000000"><svg class="i"><use href="#i-phone"/></svg>Позвонить мастеру</a></div></div>
+   <div class="blk"><h4>Фотоотчёт мастера <em id="phc"></em></h4><div class="photos" id="photos"></div></div>
+   <div class="blk"><h4 id="billh">Стоимость</h4><div class="bill"><div id="bill"></div><div class="bt"><span id="btl">Предварительно</span><b id="btot">0 ₽</b></div></div></div>
+   <div class="ready" id="ready"><b>Машина готова, можно забирать</b><p>Ждём до 21:00. Старые детали в пакете в багажнике. Оплата картой или по СБП на месте.</p><div class="cta"><a class="btn g" href="#contacts" data-close>Как доехать <svg class="i"><use href="#i-route"/></svg></a><a class="btn ghost" href="tel:+70000000000"><svg class="i"><use href="#i-phone"/></svg>Позвонить мастеру</a></div></div>
   </div>
  </div>
 </div>
@@ -692,7 +708,7 @@ let tab='to';
 function drawTabs(){$('#tabs').innerHTML=CATS.map(c=>`<button class="${c.k===tab?'on':''}" data-k="${c.k}">${ico(c.i)}${c.n}</button>`).join('');
  $$('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;drawTabs();drawPrice()})}
 function drawPrice(){$('#price').innerHTML=SV.filter(s=>s.k===tab).map((s,i)=>`<div class="pr anim" style="animation-delay:${i*.06}s"><div class="pn">${s.n}</div><div class="pp">от ${rub(s.p)}</div><div class="pd">${s.d}</div><button data-id="${s.id}">Записаться ${ico('arrow')}</button></div>`).join('');
- $$('#price button').forEach(b=>b.onclick=()=>{B.sv=new Set([b.dataset.id]);drawSvc();sum();valid();location.hash='';$('#book').scrollIntoView({behavior:'smooth'})})}
+ $$('#price button').forEach(b=>b.onclick=()=>{B.sv=new Set([b.dataset.id]);drawSvc();sum();valid();$('#book').scrollIntoView({behavior:'smooth'})})}
 drawTabs();drawPrice();
 
 /* запись */
@@ -765,7 +781,7 @@ const STG=['Принят','Диагностика','Ждём согласова�
 const STC=['var(--mu)','var(--yelt)','var(--yelt)','var(--yelt)','var(--grnt)'];
 let hi=1;
 const PHT=['09:12','09:40','10:25','10:58','16:20'];$('#phst').innerHTML=STG.map((s,i)=>`<div><i></i>${s}<em>${PHT[i]}</em></div>`).join('');
-function heroTick(){$('#hst').textContent=STG[hi];$('#hst').style.color=STC[hi];$('#hbar').style.width=(hi+1)*20+'%';
+function heroTick(){$('#hst').textContent=STG[hi];$('#hst').style.color=STC[hi];$('#hbar').style.transform='scaleX('+(hi+1)*.2+')';
  $$('#phst div').forEach((d,i)=>{d.classList.toggle('ok',i<hi||hi===4&&i===4);d.classList.toggle('cur',i===hi&&hi<4)});
  $('#phap').classList.toggle('on',hi===2);$('#phph').classList.toggle('on',hi>=1);hi=(hi+1)%5}
 heroTick();setInterval(heroTick,2600);
@@ -773,10 +789,10 @@ const t0=new Date();$('#hslot').textContent=(t0.getHours()<15?'сегодня, 1
 
 /* STATUS */
 const PH=[
- {src:'img/r1.jpg',c:'Передний тормозной диск: износ, борт по краю 1,6 мм',st:1},
- {src:'img/r2.jpg',c:'Суппорт и колодки: остаток накладки 2,5 мм',st:1},
- {src:'img/r4.jpg',c:'Передний амортизатор: следы подтёка масла',st:2},
- {src:'img/r3.jpg',c:'Подкапотное: течей нет, масло заменено',st:3}];
+ {src:'img/r1.webp',c:'Передний тормозной диск: износ, борт по краю 1,6 мм',st:1},
+ {src:'img/r2.webp',c:'Суппорт и колодки: остаток накладки 2,5 мм',st:1},
+ {src:'img/r4.webp',c:'Передний амортизатор: следы подтёка масла',st:2},
+ {src:'img/r3.webp',c:'Подкапотное: течей нет, масло заменено',st:3}];
 const EX0=[
  {id:'disc',n:'Передние тормозные диски и колодки',p:'Диски изношены до 21,4 мм при минимуме 22 мм. Запчасти 7 400 ₽ + работа 3 200 ₽.',s:10600,rec:'Срочно',lv:''},
  {id:'shock',n:'Передние амортизаторы, пара',p:'Начался подтёк, держат пока нормально. Можно отложить на 1-2 месяца. Запчасти 11 800 ₽ + работа 5 500 ₽.',s:17300,rec:'Можно позже',lv:'l'}];
@@ -809,29 +825,29 @@ function openStatus(fromBooking){
  $('#stplate').innerHTML=plateHTML(ST.plate);$('#ordn').textContent='ПС-'+(24800+Math.floor(Math.random()*90)+17);
  const d=new Date();$('#ordd').textContent=(fromBooking&&booked?booked.when:'сегодня');
  $('#stv').classList.add('on');document.body.classList.add('lock');$('#stv').scrollTop=0;
- if(location.hash!=='#status')history.pushState(null,'','#status');
+ if(location.hash!=='#status')history.pushState({ps:1},'','#status');$('#stx').focus({preventScroll:true});
  renderStatus(true)}
-function closeStatus(){$('#stv').classList.remove('on');document.body.classList.remove('lock');stopAuto();$('#toast').classList.remove('on');if(location.hash==='#status')history.pushState(null,'',location.pathname+location.search)}
+function closeStatus(keep){$('#stv').classList.remove('on');document.body.classList.remove('lock');stopAuto();$('#toast').classList.remove('on');if(location.hash==='#status'){if(!keep&&history.state&&history.state.ps)history.back();else history.replaceState(null,'',location.pathname+location.search)}}
 $$('[data-open-status]').forEach(b=>b.onclick=()=>openStatus(false));
 $('#stx').onclick=closeStatus;
 $('#stv').addEventListener('click',e=>{if(e.target.id==='stv')closeStatus()});
-$$('[data-close]').forEach(a=>a.addEventListener('click',()=>closeStatus()));
+$$('[data-close]').forEach(a=>a.addEventListener('click',()=>closeStatus(true)));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#stv').classList.contains('on'))closeStatus()}});
 addEventListener('popstate',()=>{if(location.hash==='#status'){if(!$('#stv').classList.contains('on'))openStatus(!!booked)}else if($('#stv').classList.contains('on')){$('#stv').classList.remove('on');document.body.classList.remove('lock');stopAuto()}});
 
 function renderStatus(first){const s=ST.stage;
  $('#track').innerHTML=STG.map((n,i)=>`<div class="tk ${i<s?'ok':''} ${i===s?'cur':''} ${i===s&&s===4?'fin':''}"><span class="dot">${CHECK}</span><b>${n}</b><time>${i<=s?TIMES[i]:''}</time></div>`).join('');
  const agreed=ST.ap.disc===true;
- $('#now').className='now anim';$('#now').innerHTML=`<div class="av"><img src="img/m1.jpg" alt=""></div><div><small>Андрей Ковалёв, мастер · ${TIMES[s]}</small><p>${MSG[s]({km:'68 420 км',agreed})}</p></div>`;
+ $('#now').className='now anim';$('#now').innerHTML=`<div class="av"><img src="img/m1.webp" width="48" height="48" alt="" decoding="async"></div><div><small>Андрей Ковалёв, мастер · ${TIMES[s]}</small><p>${MSG[s]({km:'68 420 км',agreed})}</p></div>`;
  /* согласование */
  $('#apblk').style.display=s>=2?'block':'none';
  const pend=EX.filter(e=>ST.ap[e.id]===undefined).length;
  $('#apst').textContent=s===2&&pend?'ждём ответа':'решение принято';$('#apst').style.color=s===2&&pend?'var(--yelt)':'var(--grnt)';
- $('#ap').innerHTML=EX.map(e=>{const v=ST.ap[e.id];return `<div class="api" data-id="${e.id}"><div><b>${e.n}<span class="rec ${e.lv}">${e.rec}</span></b><p>${e.p}</p></div><div class="sm">${rub(e.s)}<small>с запчастями</small></div>${v===undefined?(s===2?`<div class="acts"><button class="y" data-v="1">${ico('check')}Согласовать</button><button class="n" data-v="0">Отказаться</button></div>`:''):`<div class="res ${v?'y':'n'}">${ico(v?'check':'x')}${v?'Согласовано':'Отказались, напомним через месяц'}</div>`}</div>`}).join('');
+ $('#ap').innerHTML=EX.map(e=>{const v=ST.ap[e.id];return `<div class="api" data-id="${e.id}"><div><b>${e.n}<span class="rec ${e.lv}">${e.rec}</span></b><p>${e.p}</p></div><div class="sm">${rub(e.s)}<small>с запчастями</small></div>${v===undefined?(s===2?`<div class="acts"><button class="y" data-v="1">${ico('check')}Согласовать</button><button class="n" data-v="0">Отказаться</button></div>`:''):`<div class="res ${v?'y':'n'}">${ico(v?'check':'x')}${v?'Согласовано':'Вы отказались, напомним через месяц'}</div>`}</div>`}).join('');
  $$('#ap .acts button').forEach(b=>b.onclick=()=>decide(b.closest('.api').dataset.id,b.dataset.v==='1'));
  /* фото */
  const vis=PH.filter(p=>p.st<=s);$('#phc').textContent=vis.length?vis.length+' фото':'';
- $('#photos').innerHTML=PH.map((p,i)=>p.st<=s?`<button class="pho" data-i="${i}" style="animation-delay:${i*.08}s"><img src="${p.src}" alt="${p.c}" loading="lazy"><span>${p.c}</span></button>`:`<div class="pho empty">${ico('cam')}</div>`).join('');
+ $('#photos').innerHTML=PH.map((p,i)=>p.st<=s?`<button class="pho" data-i="${i}" style="animation-delay:${i*.08}s"><img src="${p.src}" alt="${p.c}" loading="lazy" decoding="async"><span>${p.c}</span></button>`:`<div class="pho empty">${ico('cam')}</div>`).join('');
  $$('#photos button.pho').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('big');$$('#photos .pho.big').forEach(x=>x.classList.remove('big'));b.classList.toggle('big',on)});
  /* счёт */
  const lines=baseLines().map(l=>`<div class="bl"><span>${l.n}</span><b>${l.p?rub(l.p):(l.note||'0 ₽')}</b></div>`).join('')+EX.filter(e=>ST.ap[e.id]===true).map(e=>`<div class="bl ex anim"><span>${e.n}</span><b>${rub(e.s)}</b></div>`).join('');
@@ -867,6 +883,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(e=>io.observe(e));
 
 (function(){const b=document.getElementById('tgl'),h=document.documentElement,m=document.querySelector('meta[name=theme-color]');
-b.onclick=()=>{h.classList.add('tt');const d=h.classList.toggle('dark');try{localStorage.setItem('pit-stop-theme',d?'dark':'light')}catch(e){}m.content=d?'#0C0E11':'#F6F4F0';clearTimeout(window.__tt);window.__tt=setTimeout(()=>h.classList.remove('tt'),450)}})();
+b.setAttribute('aria-pressed',h.classList.contains('dark'));b.onclick=()=>{h.classList.add('tt');const d=h.classList.toggle('dark');b.setAttribute('aria-pressed',d);try{localStorage.setItem('pit-stop-theme',d?'dark':'light')}catch(e){}m.content=d?'#0C0E11':'#F6F4F0';clearTimeout(window.__tt);window.__tt=setTimeout(()=>h.classList.remove('tt'),450)}})();
 </script>
 </body></html>

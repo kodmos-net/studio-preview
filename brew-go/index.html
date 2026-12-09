@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)</script>
 <script>try{var t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light'){localStorage.setItem('brew-go-theme',t);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}</script><script>try{if(localStorage.getItem("brew-go-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <title>Brew & Go: кофе навынос без очереди</title>
 <meta name="description" content="Brew & Go: кофейня навынос. Закажите онлайн, оплатите и заберите через 10 минут без очереди.">
@@ -49,7 +50,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
 /* hero */
 .hero{padding:132px 0 70px;position:relative}
 .hero{overflow:hidden;background:var(--bg)}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--hg1),var(--hg2) 45%,var(--bg) 100%),url(img/hero.jpg) center/cover;filter:saturate(.7)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--hg1),var(--hg2) 45%,var(--bg) 100%),url(img/hero.webp) center/cover;filter:saturate(.7)}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hsign{position:relative;width:min(540px,100%);margin:40px auto 46px}
 .hsign .wire{position:absolute;top:-44px;width:1px;height:44px;background:linear-gradient(#000,rgba(255,255,255,.25))}
@@ -472,6 +473,19 @@ footer .logo{color:var(--ink);font-size:18px}footer .logo svg{width:30px;height:
  .counter-ph{aspect-ratio:auto}.counter-ph img{height:230px;display:block}.counter-ph .cap{position:static;max-width:none;border:0;border-radius:0;backdrop-filter:none;background:var(--bg2)}
  .status .acts{flex-direction:column}.status .acts .btn{flex:none;width:100%}
 }
+@media(max-width:960px){.ob.rv,.ob.rv.in{animation:none;opacity:1;transform:none}}
+@media(max-width:640px){
+ nav.solid{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .ov,.adm{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .btn:hover{box-shadow:inset 0 0 0 1px var(--btnline);transform:none}.btn.ghost:hover{box-shadow:none}
+ .btn{transition:transform .2s,background .2s}
+ .card:hover,.hdr:hover{transform:none}.card:hover .ph img{transform:none}
+ .window .street i{animation:none}
+ .cart h4 button{width:40px;height:40px;place-items:center}
+ .qty button{width:36px;height:36px}.qty span{min-width:22px}
+ .per button{height:40px}.chips button{height:40px}
+ .hstrip{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .paused *{animation-play-state:paused!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap&text=kodms"></head>
 <body>
@@ -643,8 +657,8 @@ footer .logo{color:var(--ink);font-size:18px}footer .logo svg{width:30px;height:
 <section class="light" id="about"><div class="wrap">
  <div class="ab">
   <div class="pics rv">
-   <figure class="p1"><img src="img/about.jpg" alt="Бариста за стойкой у большого окна" loading="lazy"></figure>
-   <figure class="p2"><img src="img/cups.jpg" alt="Стаканы навынос на полках над кофемашиной" loading="lazy"></figure>
+   <figure class="p1"><img src="img/about.webp" alt="Бариста за стойкой у большого окна" loading="lazy" decoding="async" width="800" height="1206"></figure>
+   <figure class="p2"><img src="img/cups.webp" alt="Стаканы навынос на полках над кофемашиной" loading="lazy" decoding="async" width="700" height="700"></figure>
   </div>
   <div class="rv">
    <div class="kick">О кофейне</div>
@@ -663,7 +677,7 @@ footer .logo{color:var(--ink);font-size:18px}footer .logo svg{width:30px;height:
 
 <section id="visit"><div class="wrap">
  <div class="kick rv">Адрес и часы</div>
- <h2 class="rv">Окно выдачи в двух минутах от метро</h2>
+ <h2 class="rv">Окно выдачи в трёх минутах от метро</h2>
  <div class="vis" style="margin-top:44px">
   <div class="vi rv">
    <div class="row"><i><svg class="ico"><use href="#i-pin"/></svg></i><span><small>Адрес</small><b>Москва, Новослободская, 14<br>вход с улицы, синяя дверь</b></span></div>
@@ -689,7 +703,7 @@ footer .logo{color:var(--ink);font-size:18px}footer .logo svg{width:30px;height:
    <div class="lbl"><b>3 минуты</b> от выхода из метро</div>
   </div>
  </div>
- <div class="counter-ph rv" id="counterPh"><img src="img/counter.jpg" alt="Лампы и полки над стойкой" loading="lazy"><div class="cap"><b>Полка выдачи справа от стойки</b><span>Назовите номер заказа или просто возьмите свой стакан, на нём подписано.</span></div></div>
+ <div class="counter-ph rv" id="counterPh"><img src="img/counter.webp" alt="Лампы и полки над стойкой" loading="lazy" decoding="async" width="1054" height="410"><div class="cap"><b>Полка выдачи справа от стойки</b><span>Назовите номер заказа или просто возьмите свой стакан, на нём подписано.</span></div></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -707,8 +721,8 @@ footer .logo{color:var(--ink);font-size:18px}footer .logo svg{width:30px;height:
 
 <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-// якоря листают страницу, но не пишутся в адрес: после обновления страница открывается сверху
-if(location.hash){history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+scrollTo(0,0);
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.defaultPrevented)return;const id=l.getAttribute('href').slice(1),t=id==='top'?document.body:document.getElementById(id);if(!t)return;e.preventDefault();if(id==='top')scrollTo({top:0,behavior:'smooth'});else t.scrollIntoView({behavior:'smooth'})});
 (()=>{const h=document.documentElement,b=document.getElementById('themeBtn');
  const lab=()=>b.setAttribute('aria-label',h.classList.contains('dark')?'Включить светлую тему':'Включить тёмную тему');lab();
@@ -723,19 +737,19 @@ const ic=(id,cls='ico')=>`<svg class="${cls}"><use href="#${id}"/></svg>`;
 /* ---------- меню ---------- */
 const SZ3=(a,b,c)=>[['S','0,25 л',a],['M','0,35 л',b],['L','0,45 л',c]];
 const MENU=[
- {id:'esp',cat:'coffee',n:'Эспрессо',d:'Плотный, с карамельной сладостью. Бленд Бразилия и Колумбия',img:'espresso.jpg',sz:[['1x','30 мл',180],['2x','60 мл',240]],milk:0,shot:0,b:'горячий',bc:'hot'},
- {id:'ame',cat:'coffee',n:'Американо',d:'Эспрессо и горячая вода. Для тех, кто без молока',img:'americano.jpg',sz:SZ3(230,270,310),milk:0,shot:1},
- {id:'cap',cat:'coffee',n:'Капучино',d:'Классика с плотной пенкой. Самый частый заказ утром',img:'cappuccino.jpg',sz:SZ3(280,330,380),milk:1,shot:1,b:'хит',bc:'hot'},
- {id:'lat',cat:'coffee',n:'Латте',d:'Больше молока, мягкий вкус, рисунок на пенке',img:'latte.jpg',sz:SZ3(290,340,390),milk:1,shot:1},
- {id:'raf',cat:'coffee',n:'Раф ванильный',d:'Эспрессо, сливки и ваниль, взбитые вместе',img:'raf.jpg',sz:SZ3(340,390,440),milk:0,shot:1},
- {id:'ice',cat:'coffee',n:'Айс-латте',d:'Двойной эспрессо поверх холодного молока со льдом',img:'icelatte.jpg',sz:[['M','0,35 л',330],['L','0,45 л',380]],milk:1,shot:1,b:'холодный',bc:'ice'},
- {id:'mat',cat:'other',n:'Айс-матча',d:'Японская матча, молоко и лёд. Бодрит без кофеина в лоб',img:'matcha.jpg',sz:[['M','0,35 л',380],['L','0,45 л',430]],milk:1,shot:0,b:'холодный',bc:'ice'},
- {id:'coc',cat:'other',n:'Какао',d:'Настоящий тёртый какао на молоке, не порошок из пакета',img:'cocoa.jpg',sz:SZ3(290,340,390),milk:1,shot:0},
- {id:'cha',cat:'other',n:'Чай-латте',d:'Масала: чёрный чай, кардамон, корица, имбирь, молоко',img:'chai.jpg',sz:SZ3(320,370,420),milk:1,shot:0,b:'новинка',bc:'hot'},
- {id:'cro',cat:'bake',n:'Круассан',d:'Сливочное масло, 27 слоёв. Печём утром прямо у стойки',img:'croissant.jpg',p:210},
- {id:'alm',cat:'bake',n:'Круассан с миндалём',d:'С миндальным кремом и сахарной пудрой',img:'almond.jpg',p:290},
- {id:'cin',cat:'bake',n:'Булочка с корицей',d:'Мягкое тесто, корица и сливочная глазурь',img:'cinnamon.jpg',p:250,b:'хит',bc:'hot'},
- {id:'cok',cat:'bake',n:'Печенье с шоколадом',d:'Хрустящее по краю, тягучее внутри. 80 граммов',img:'cookie.jpg',p:170}
+ {id:'esp',cat:'coffee',n:'Эспрессо',d:'Плотный, с карамельной сладостью. Бленд Бразилия и Колумбия',img:'espresso.webp',sz:[['1x','30 мл',180],['2x','60 мл',240]],milk:0,shot:0,b:'горячий',bc:'hot'},
+ {id:'ame',cat:'coffee',n:'Американо',d:'Эспрессо и горячая вода. Для тех, кто без молока',img:'americano.webp',sz:SZ3(230,270,310),milk:0,shot:1},
+ {id:'cap',cat:'coffee',n:'Капучино',d:'Классика с плотной пенкой. Самый частый заказ утром',img:'cappuccino.webp',sz:SZ3(280,330,380),milk:1,shot:1,b:'хит',bc:'hot'},
+ {id:'lat',cat:'coffee',n:'Латте',d:'Больше молока, мягкий вкус, рисунок на пенке',img:'latte.webp',sz:SZ3(290,340,390),milk:1,shot:1},
+ {id:'raf',cat:'coffee',n:'Раф ванильный',d:'Эспрессо, сливки и ваниль, взбитые вместе',img:'raf.webp',sz:SZ3(340,390,440),milk:0,shot:1},
+ {id:'ice',cat:'coffee',n:'Айс-латте',d:'Двойной эспрессо поверх холодного молока со льдом',img:'icelatte.webp',sz:[['M','0,35 л',330],['L','0,45 л',380]],milk:1,shot:1,b:'холодный',bc:'ice'},
+ {id:'mat',cat:'other',n:'Айс-матча',d:'Японская матча, молоко и лёд. Бодрит мягче кофе',img:'matcha.webp',sz:[['M','0,35 л',380],['L','0,45 л',430]],milk:1,shot:0,b:'холодный',bc:'ice'},
+ {id:'coc',cat:'other',n:'Какао',d:'Настоящее тёртое какао на молоке, не порошок из пакета',img:'cocoa.webp',sz:SZ3(290,340,390),milk:1,shot:0},
+ {id:'cha',cat:'other',n:'Чай-латте',d:'Масала: чёрный чай, кардамон, корица, имбирь, молоко',img:'chai.webp',sz:SZ3(320,370,420),milk:1,shot:0,b:'новинка',bc:'hot'},
+ {id:'cro',cat:'bake',n:'Круассан',d:'Сливочное масло, 27 слоёв. Печём утром прямо у стойки',img:'croissant.webp',p:210},
+ {id:'alm',cat:'bake',n:'Круассан с миндалём',d:'С миндальным кремом и сахарной пудрой',img:'almond.webp',p:290},
+ {id:'cin',cat:'bake',n:'Булочка с корицей',d:'Мягкое тесто, корица и сливочная глазурь',img:'cinnamon.webp',p:250,b:'хит',bc:'hot'},
+ {id:'cok',cat:'bake',n:'Печенье с шоколадом',d:'Хрустящее по краю, тягучее внутри. 80 граммов',img:'cookie.webp',p:170}
 ];
 const CATS=[['coffee','Кофе'],['other','Не кофе'],['bake','Выпечка']];
 const MILK=[['Обычное',0],['Овсяное',60],['Миндальное',70],['Кокосовое',60],['Без лактозы',40]];
@@ -747,7 +761,7 @@ let cat='coffee',cart=[],pick=10;
 function renderCats(){$('#cats').innerHTML=CATS.map(([k,n])=>`<button class="${k===cat?'on':''}" data-c="${k}">${n} <em>${MENU.filter(m=>m.cat===k).length}</em></button>`).join('');
  $$('#cats button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();renderGrid()})}
 const STOP=new Set();
-function renderGrid(){$('#grid').innerHTML=MENU.filter(m=>m.cat===cat).map((m,i)=>`<button class="card anim${STOP.has(m.id)?' off':''}" style="animation-delay:${i*60}ms" data-id="${m.id}"${STOP.has(m.id)?' aria-disabled="true"':''}><div class="ph"><img src="img/${m.img}?v=2" alt="${m.n}" loading="lazy">${m.b?`<span class="bdg ${m.bc||''}">${m.b}</span>`:''}</div><div class="in"><b>${m.n}</b><p>${m.d}</p><div class="row"><span class="pr">${m.sz&&m.sz.length>1?'<small>от </small>':''}${rub(minP(m))}</span>${STOP.has(m.id)?'<span class="soldout">Закончилось</span>':''}<span class="add">${ic('i-plus')}</span></div></div></button>`).join('');
+function renderGrid(){$('#grid').innerHTML=MENU.filter(m=>m.cat===cat).map((m,i)=>`<button class="card anim${STOP.has(m.id)?' off':''}" style="animation-delay:${i*60}ms" data-id="${m.id}"${STOP.has(m.id)?' aria-disabled="true"':''}><div class="ph"><img src="img/${m.img}" alt="${m.n}" loading="lazy" decoding="async">${m.b?`<span class="bdg ${m.bc||''}">${m.b}</span>`:''}</div><div class="in"><b>${m.n}</b><p>${m.d}</p><div class="row"><span class="pr">${m.sz&&m.sz.length>1?'<small>от </small>':''}${rub(minP(m))}</span>${STOP.has(m.id)?'<span class="soldout">Закончилось</span>':''}<span class="add">${ic('i-plus')}</span></div></div></button>`).join('');
  $$('#grid .card').forEach(c=>c.onclick=()=>{if(!STOP.has(c.dataset.id))openCfg(c.dataset.id)})}
 function renderStop(){$('#stopList').innerHTML=MENU.map(m=>`<button type="button" class="${STOP.has(m.id)?'off':''}" data-id="${m.id}">${m.n}</button>`).join('');
  $$('#stopList button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;STOP.has(id)?STOP.delete(id):STOP.add(id);cart=cart.filter(l=>!STOP.has(l.id));renderStop();renderGrid();renderCart();$$('#hstrip .hdr').forEach(h=>h.classList.toggle('off',STOP.has(h.dataset.id)))})}
@@ -756,7 +770,7 @@ function renderStop(){$('#stopList').innerHTML=MENU.map(m=>`<button type="button
 let C=null;
 function openCfg(id){const m=byId[id];C={id,s:m.sz?(m.sz.length>2?1:0):-1,milk:0,syr:0,shot:false,warm:false,q:1};drawCfg();openOv('#ovCfg')}
 function cfgPrice(){const m=byId[C.id];let p=m.p??m.sz[C.s][2];if(m.milk)p+=MILK[C.milk][1];if(m.sz&&m.id!=='esp')p+=SYR[C.syr][1];if(C.shot)p+=70;return p}
-function drawCfg(){const m=byId[C.id];let h=`<button class="x" data-close>${ic('i-x')}</button><div class="cfg"><div class="ph"><img src="img/${m.img}?v=2" alt="${m.n}"></div><div class="bd"><h3>${m.n}</h3><p class="ds">${m.d}</p>`;
+function drawCfg(){const m=byId[C.id];let h=`<button class="x" data-close>${ic('i-x')}</button><div class="cfg"><div class="ph"><img src="img/${m.img}" alt="${m.n}" decoding="async"></div><div class="bd"><h3>${m.n}</h3><p class="ds">${m.d}</p>`;
  if(m.sz)h+=`<div class="og"><span>Размер</span><div class="chips">${m.sz.map((s,i)=>`<button class="chip ${i===C.s?'on':''}" data-k="s" data-v="${i}">${s[0]} · ${s[1]}<small>${rub(s[2])}</small></button>`).join('')}</div></div>`;
  if(m.milk)h+=`<div class="og"><span>Молоко</span><div class="chips">${MILK.map((s,i)=>`<button class="chip ${i===C.milk?'on':''}" data-k="milk" data-v="${i}">${s[0]}<small>${s[1]?'+'+rub(s[1]):'включено'}</small></button>`).join('')}</div></div>`;
  if(m.sz&&m.id!=='esp')h+=`<div class="og"><span>Сироп</span><div class="chips">${SYR.map((s,i)=>`<button class="chip ${i===C.syr?'on':''}" data-k="syr" data-v="${i}">${s[0]}${s[1]?`<small>+${rub(s[1])}</small>`:''}</button>`).join('')}</div></div>`;
@@ -786,8 +800,8 @@ function renderPick(){const av=availPicks(),seg=$('#pickSeg');
  seg.innerHTML=av.map(p=>`<button class="${p===pick?'on':''}" data-p="${p}">${p} мин<small>к ${pickAt(p)}</small></button>`).join('');$$('#pickSeg button').forEach(b=>b.onclick=()=>{pick=+b.dataset.p;renderPick()})}
 const sum=()=>cart.reduce((s,l)=>s+l.price*l.q,0),cnt=()=>cart.reduce((s,l)=>s+l.q,0);
 function renderCart(){const L=$('#lines');
- if(!cart.length)L.innerHTML=`<div class="empty"><svg width="48" height="48"><use href="#i-cup"/></svg>Пока пусто. Выберите напиток слева, а мы подскажем, сколько ждать.</div>`;
- else L.innerHTML=cart.map((l,i)=>{const m=byId[l.id];return `<div class="line ${l.anim?'anim':''}"><img src="img/${m.img}?v=2" alt=""><div><b>${m.n}</b><small>${optText(l)||'&nbsp;'}</small><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Меньше">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="Больше">+</button></div></div><div class="rt"><b>${rub(l.price*l.q)}</b></div></div>`}).join('');
+ if(!cart.length)L.innerHTML=`<div class="empty"><svg width="48" height="48"><use href="#i-cup"/></svg>Пока пусто. Выберите напиток в меню, а мы подскажем, сколько ждать.</div>`;
+ else L.innerHTML=cart.map((l,i)=>{const m=byId[l.id];return `<div class="line ${l.anim?'anim':''}"><img src="img/${m.img}" alt="" width="48" height="48" decoding="async"><div><b>${m.n}</b><small>${optText(l)||'&nbsp;'}</small><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Меньше">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="Больше">+</button></div></div><div class="rt"><b>${rub(l.price*l.q)}</b></div></div>`}).join('');
  cart.forEach(l=>l.anim=0);
  L.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const l=cart[+b.dataset.i];l.q+= +b.dataset.d;if(l.q<1)cart.splice(+b.dataset.i,1);renderCart()});
  const s=sum(),n=cnt();$('#total').textContent=rub(s);$('#payBtn').disabled=!n;$('#payTxt').textContent=n?'Оплатить '+rub(s):'Оплатить';
@@ -927,7 +941,7 @@ $('#beans').innerHTML=BEANS.map((b,i)=>`<div class="bean rv" style="transition-d
  <div class="notes">${b.notes.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 /* ---------- лента популярного в первом экране ---------- */
-$('#hstrip').innerHTML=['cap','lat','raf','ice'].map(id=>{const m=byId[id],p=m.sz?m.sz[m.sz.length>2?1:0][2]:m.p;return `<div class="hdr" data-id="${id}"><img src="img/${m.img}?v=2" alt="${m.n}" loading="lazy"><div><span><b>${m.n}</b><small>${p} ₽</small></span><button type="button" aria-label="Добавить: ${m.n}">+</button></div></div>`}).join('');
+$('#hstrip').innerHTML=['cap','lat','raf','ice'].map(id=>{const m=byId[id],p=m.sz?m.sz[m.sz.length>2?1:0][2]:m.p;return `<div class="hdr" data-id="${id}"><img src="img/${m.img}" alt="${m.n}" width="236" height="177" decoding="async"><div><span><b>${m.n}</b><small>${p} ₽</small></span><button type="button" aria-label="Добавить: ${m.n}">+</button></div></div>`}).join('');
 $$('#hstrip .hdr').forEach(c=>c.onclick=()=>openCfg(c.dataset.id));
 
 /* ---------- часы и вывеска ---------- */
