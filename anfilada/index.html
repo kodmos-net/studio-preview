@@ -846,7 +846,7 @@ let heroH=hero.offsetHeight*.85;addEventListener('resize',()=>{heroH=hero.offset
 addEventListener('scroll',()=>{if(!hRaf)hRaf=requestAnimationFrame(heroScroll)},{passive:true});
 /* where the browser can, the walk through the arches runs on the compositor (smooth on phones); otherwise JS on desktop only */
 const cssZoom=CSS.supports('animation-timeline','scroll()');const touch=matchMedia('(hover:none)').matches;
-setTimeout(()=>arcs.forEach(a=>{a.style.animation=cssZoom?'':'none';if(cssZoom)a.classList.add('zs')}),1900);
+let zOn=0;const zGo=()=>{if(zOn)return;zOn=1;removeEventListener('scroll',zGo);arcs.forEach(a=>{a.style.animation=cssZoom?'':'none';if(cssZoom)a.classList.add('zs')})};setTimeout(zGo,1900);addEventListener('scroll',zGo,{passive:true});
 
 /* reveal + pause offscreen */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
