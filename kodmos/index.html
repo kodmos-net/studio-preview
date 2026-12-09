@@ -509,7 +509,6 @@ html.light .apf .app.d,html:not(.light) .apf .app.l{display:none}
 .aps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px;max-width:600px;counter-reset:s}
 .aps button{counter-increment:s;position:relative;display:block;width:100%;text-align:left;padding:15px 18px 15px 62px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:inherit;font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
 .aps button:before{content:counter(s);position:absolute;left:18px;top:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--sans);color:var(--mute);border:1px solid var(--line)}
-.aps button.nx:before{color:#fff;border-color:transparent;background:var(--a);animation:apb 1.8s infinite}
 .aps button.on{border-color:color-mix(in srgb,var(--v) 60%,transparent);background:color-mix(in srgb,var(--v) 10%,transparent)}
 .aps button.on:before{color:#fff;border-color:transparent;background:var(--v);animation:none}
 .aps button:hover{border-color:rgba(156,140,255,.4)}
@@ -533,7 +532,6 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 .apxs::-webkit-scrollbar{display:none}
 .apxs button{flex:none;font:600 13px/1 var(--sans);color:#C9CCE0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:9px 13px;cursor:pointer}
 .apxs button.on{color:#fff;background:var(--v);border-color:transparent}
-.apxs button.nx{border-color:var(--a);animation:apb 1.8s infinite}
 .apx iframe{flex:1;width:100%;border:0;background:#000}
 @media(max-width:1240px){.apc{gap:44px}.apf{width:310px;height:644px}.apf iframe{height:803px;transform:scale(.77333)}}
 @media(max-width:1100px){.apc{gap:40px}.apf{width:270px;height:562px}.apf iframe{height:813px;transform:scale(.66667)}}
@@ -550,7 +548,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 .apb{flex-direction:column;gap:16px}
 .apb .apr{display:none}
 }
-@media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}.aps button.nx:before,.apxs button.nx{animation:none}}
+@media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}}
 </style></head><body>
 <canvas id="warp"></canvas>
 
@@ -1049,7 +1047,7 @@ const thm=()=>document.documentElement.classList.contains('light')?'light':'dark
 const url=c=>c.dataset.src+'?theme='+thm()+'&r='+Date.now();
 new MutationObserver(()=>document.querySelectorAll('.apf iframe,.apx iframe').forEach(f=>{try{f.contentWindow.postMessage({type:'kodmos-theme',theme:thm()},location.origin)}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const go=(f,hash)=>{try{f.contentWindow.location.hash=hash}catch(e){}};
-function mark(list,i){list.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.remove('nx')});const n=list.find(b=>!b.dataset.d);if(n)n.classList.add('nx')}
+function mark(list,i){list.forEach((b,k)=>{b.classList.toggle('on',k===i);})}
 function load(c){const f=c.querySelector('iframe');if(f.src)return;f.onload=()=>c.querySelector('.apf').classList.add('ld');f.src=url(c)}
 cs.forEach(c=>{const st=[...c.querySelectorAll('.aps button')],f=c.querySelector('iframe');mark(st,-1);
   st.forEach((b,i)=>b.onclick=()=>{load(c);b.dataset.d=1;mark(st,i);go(f,b.dataset.go)});
