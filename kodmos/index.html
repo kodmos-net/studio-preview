@@ -432,6 +432,47 @@ html.light .kc-in{background:rgba(18,19,28,.04)}
 html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
 @media(max-width:900px){.contact .wrap{grid-template-columns:1fr;gap:48px;text-align:center}.contact h2{margin:0 auto 26px}.contact .ct p{margin:0 auto 44px}.contact .cta,.contact .chans{justify-content:center}}
 @media(max-width:600px){#out{height:340px}.kc-h{padding:12px 14px}.kc-q{padding:0 14px 12px}.km{font-size:14px}}
+
+/* работы */
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.wc{display:block;color:inherit;text-decoration:none;outline:none}
+.wf{position:relative;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#0C0B17;overflow:hidden;box-shadow:0 30px 70px -40px rgba(124,108,255,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.wc:hover .wf,.wc:focus-visible .wf{transform:translateY(-6px);border-color:rgba(156,140,255,.45);box-shadow:0 40px 80px -36px rgba(124,108,255,.8)}
+.wb{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+.wb i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16)}
+.wb span{margin-left:8px;flex:1;max-width:150px;height:15px;border-radius:8px;background:rgba(255,255,255,.06);font:10px/15px var(--sans);color:var(--mute);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px}
+.wv{position:relative;aspect-ratio:16/11;overflow:hidden;container-type:size;background:#111}
+.wv img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;transform:translateY(0);transition:transform 1.4s cubic-bezier(.4,0,.2,1),opacity .6s}
+.wc:hover .wv img,.wc.act .wv img{transform:translateY(calc(-100% + 100cqh));transition:transform 9s linear,opacity .6s}
+.wv .wl{opacity:0}
+html.light .wv .wl{opacity:1}
+html.light .wv .wn{opacity:0}
+.wt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:18px}
+.wt b{display:block;font:700 18px/1.2 var(--sans);letter-spacing:-.01em}
+.wt small{display:block;margin-top:3px;font-size:14px;color:var(--mute)}
+.wt svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--mute);transition:transform .3s,color .3s}
+.wc:hover .wt svg{transform:translate(3px,-3px);color:var(--a)}
+.wg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wg span{font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+html.light .wf{background:#fff;border-color:rgba(18,19,28,.1);box-shadow:0 30px 60px -40px rgba(80,66,200,.45)}
+html.light .wb{background:#F0F1F7;border-color:rgba(18,19,28,.07)}
+html.light .wb i{background:rgba(18,19,28,.16)}
+html.light .wb span{background:#fff}
+@media(max-width:1100px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.wk{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 10px;scrollbar-width:none}
+.wk::-webkit-scrollbar{display:none}
+.wc{flex:none;width:212px;scroll-snap-align:center}
+.wb{display:none}
+.wf{border-radius:34px;border:7px solid #1B1828;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(124,108,255,.7)}
+.wf:after{content:"";position:absolute;top:6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#0A0A10;box-shadow:0 0 0 1.5px rgba(255,255,255,.08);z-index:2}
+html.light .wf{border-color:#1B1828}
+.wv{aspect-ratio:9/19.5;border-radius:27px}
+.wc:hover .wf{transform:none}
+.wt{margin-top:16px}
+.wg span{font-size:11px;padding:5px 9px}
+}
+@media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}}
 </style></head><body>
 <canvas id="warp"></canvas>
 
@@ -447,7 +488,7 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#" aria-label="Kodmos"><svg viewBox="0 0 24 64" aria-hidden="true"><path d="M19 16 6 32l13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span class="o">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="links"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#work">Примеры</a><a href="#contact">Контакты</a></div>
+  <div class="links"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#sites">Работы</a><a href="#contact">Контакты</a></div>
   <button class="tg" id="tg" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="tgSunG" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".5" stop-color="#FF9A5E"/><stop offset="1" style="stop-color:var(--a)"/></radialGradient><clipPath id="tgClipE"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#tgClipE)"><circle class="e-glow" cx="12" cy="12" r="9.2"/><circle class="e-sun" cx="12" cy="12" r="6"/><g class="e-crn"><circle class="e-halo" cx="12" cy="12" r="7.7"/><circle class="e-cor" cx="12" cy="12" r="6.95"/></g><circle class="e-moon" cx="12" cy="12" r="6.6"/><g class="e-dia"><circle cx="18.95" cy="12" r="2.1"/><circle cx="18.95" cy="12" r="1"/></g></g></svg></button>
   <a class="btn" href="#contact">Написать</a>
 </div></nav>
@@ -499,13 +540,27 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
   </div>
 </div></section>
 
+<section id="sites"><div class="wrap">
+  <div class="kicker rv">ПРИМЕРЫ РАБОТ</div>
+  <h2 class="rv">Сайты, которые мы разработали</h2>
+  <div class="wk" id="wk">
+    <a class="wc rv" href="../shtrih/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>shtrih.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-l.webp"><img class="wl" src="img/works/shtrih-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-n.webp"><img class="wn" src="img/works/shtrih-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Штрих</b><small>Тату-студия</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Примерка тату на фото</span><span>Книга эскизов</span></div></a>
+    <a class="wc rv" href="../otves/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>fundament-spb.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/otves-m-l.webp"><img class="wl" src="img/works/otves-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/otves-m-n.webp"><img class="wn" src="img/works/otves-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Фундамент</b><small>Ремонт квартир</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Калькулятор сметы</span><span>До и после</span></div></a>
+    <a class="wc rv" href="../anfilada/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>anfilada-hall.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/anfilada-m-l.webp"><img class="wl" src="img/works/anfilada-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/anfilada-m-n.webp"><img class="wn" src="img/works/anfilada-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Анфилада</b><small>Банкетный зал</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Рассадка гостей</span><span>Расчёт банкета</span></div></a>
+    <a class="wc rv" href="../32/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>dental32.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/32-m-l.webp"><img class="wl" src="img/works/32-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/32-m-n.webp"><img class="wn" src="img/works/32-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Стоматология 32</b><small>Клиника</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>ИИ-администратор</span><span>Цены без сюрпризов</span></div></a>
+    <a class="wc rv" href="../pit-stop/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>pitstop-service.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-l.webp"><img class="wl" src="img/works/pit-stop-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-n.webp"><img class="wn" src="img/works/pit-stop-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Pit Stop</b><small>Автосервис</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Онлайн-запись</span><span>Статус ремонта</span></div></a>
+    <a class="wc rv" href="../tyanuchka/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>tyanuchka.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-l.webp"><img class="wl" src="img/works/tyanuchka-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-n.webp"><img class="wn" src="img/works/tyanuchka-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Тянучка</b><small>Мармелад</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Конструктор коробки</span><span>Опт</span></div></a>
+    <a class="wc rv" href="../golden-hour/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>goldenhour.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-l.webp"><img class="wl" src="img/works/golden-hour-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-n.webp"><img class="wn" src="img/works/golden-hour-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Golden Hour</b><small>Онлайн-школа</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Оплата и доступ</span><span>Программа курса</span></div></a>
+    <a class="wc rv" href="../brew-go/" target="_blank" rel="noopener"><div class="wf"><div class="wb"><i></i><i></i><i></i><span>brewgo.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-l.webp"><img class="wl" src="img/works/brew-go-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-n.webp"><img class="wn" src="img/works/brew-go-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Brew & Go</b><small>Кофейня навынос</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Заказ и оплата онлайн</span><span>Свой напиток</span></div></a>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
-  <div class="kicker rv">ПРИМЕРЫ</div>
-  <h2 class="rv">Как это выглядит</h2>
+  <div class="kicker rv">НЕ ТОЛЬКО САЙТЫ</div>
+  <h2 class="rv">Что ещё автоматизируем</h2>
   <div class="show rv" id="show">
     <div class="stabs">
-      <button class="stb on"><b>Сайт</b><span>Салон красоты: страница на компьютере и телефоне, заявка с формы сразу в CRM</span><em></em></button>
-      <button class="stb"><b>Онлайн-запись</b><span>Барбершоп: клиент сам выбирает мастера и время, напоминание приходит само</span><em></em></button>
+            <button class="stb on"><b>Онлайн-запись</b><span>Барбершоп: клиент сам выбирает мастера и время, напоминание приходит само</span><em></em></button>
       <button class="stb"><b>ИИ-ассистент</b><span>Стоматология: отвечает по прайсу клиники и записывает на приём</span><em></em></button>
       <button class="stb"><b>Заявки в одном месте</b><span>Ремонт квартир: сайт, Авито и мессенджеры в одной CRM</span><em></em></button>
       <button class="stb"><b>Оплата и доступ</b><span>Онлайн-школа: после оплаты сразу чек и открытые уроки</span><em></em></button>
@@ -513,18 +568,6 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
     </div>
     <div class="stage">
       <div class="cur"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8.2-6.2 1.6L9.6 19z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
-
-      <div class="sc" data-s="site">
-        <div class="bw site-bw a"><div class="bt"><i></i><i></i><i></i><span>aurora-salon.ru</span></div>
-          <div class="bp"><div class="pg">
-            <div class="s-nav"><b>АВРОРА</b><span>Услуги</span><span>Мастера</span><span>Цены</span><em>Записаться</em></div>
-            <div class="s-hero"><div><h4 class="a">Стрижки и окрашивание в центре города</h4><p class="a">Запись онлайн за минуту, без звонков</p><em class="s-btn a">Записаться онлайн</em></div><div class="s-img a"></div></div>
-            <div class="s-cards"><div class="a"><b>Стрижка</b><span>от 1 800 ₽</span></div><div class="a"><b>Окрашивание</b><span>от 4 500 ₽</span></div><div class="a"><b>Укладка</b><span>от 1 500 ₽</span></div></div>
-            <div class="s-form"><b>Оставьте телефон, перезвоним</b><div class="inp" data-t="+7 912 345-67-89"></div><em>Отправить</em></div>
-          </div></div></div>
-        <div class="mob a"><div class="mb-in"><b>АВРОРА</b><h5>Стрижки и окрашивание</h5><i class="mi"></i><em>Записаться онлайн</em><div class="mc"></div><div class="mc"></div></div></div>
-        <div class="toast h">Заявка ушла в CRM и менеджеру в Telegram</div>
-      </div>
 
       <div class="sc" data-s="book">
         <div class="bk a">
@@ -870,5 +913,10 @@ function f(t){const k=(t-t0)/T,dt=Math.min(.05,(t-last)/1000);last=t;
     g.strokeStyle=`rgba(${s.c},${a})`;g.lineWidth=lw;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1+.01,y1);g.stroke()}
   requestAnimationFrame(f)}
 requestAnimationFrame(f);setTimeout(()=>{B.classList.remove('warping');c.remove()},T+500)})();
+
+// работы: на телефоне листается карусель, видимый сайт сам прокручивается
+(function(){const wk=document.getElementById('wk');if(!wk||!matchMedia('(max-width:700px)').matches||!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{root:wk,threshold:.8});
+wk.querySelectorAll('.wc').forEach(c=>io.observe(c))})();
 </script>
 </body></html>

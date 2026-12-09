@@ -230,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="row"><small>Адрес</small><b>Большой пр. П.С., 32</b></div>
       <div class="row"><small>Метро</small><b>Петроградская, 5 минут пешком</b></div>
       <div class="row"><small>Часы</small><b>Каждый день, 9:00-21:00</b></div>
-      <div class="row"><small>Телефон</small><b>+7 812 000-32-32</b></div>
+      <div class="row"><small>Телефон</small><b>+7 000 000-00-00</b></div>
       <a class="btn" href="#ai" style="margin-top:18px">Записаться через ассистента</a>
     </div>
     <div class="cimg rv"><img src="img/front.jpg" alt="Вход в клинику" loading="lazy"><span class="ph-tag">Вход с Большого проспекта, 2 этаж</span></div>
@@ -296,9 +296,9 @@ function slots(today){const now=new Date(),out=[];const T=['10:00','11:30','13:0
  return out}
 async function book(s,urgent){busy=true;add('Записаться','me');const d=D[s.doc],sl=slots(urgent);
  await bot(`Запишу на «${s.n.toLowerCase()}» к ${d.g}. Ближайшее свободное время:`,900);
- qr(sl.map(x=>[x.lbl,async()=>{busy=true;add(x.lbl,'me');await bot('Отлично. Как вас зовут и по какому номеру прислать подтверждение? Напишите одним сообщением.',800);ctx={s,x,d,wait:true};busy=false;inp.placeholder='Например: Анна, +7 900 123-45-67';inp.focus({preventScroll:true})}]));busy=false}
+ qr(sl.map(x=>[x.lbl,async()=>{busy=true;add(x.lbl,'me');await bot('Отлично. Как вас зовут и по какому номеру прислать подтверждение? Напишите одним сообщением.',800);ctx={s,x,d,wait:true};busy=false;inp.placeholder='Например: Анна, +7 000 000-00-00';inp.focus({preventScroll:true})}]));busy=false}
 async function contact(text){busy=true;inp.value='';add(text.replace(/</g,'&lt;'),'me');const ph=text.replace(/[^\d+]/g,''),nm=(text.match(/[А-Яа-яЁёA-Za-z]{2,}/)||[''])[0];
- if(ph.replace(/\D/g,'').length<10){await bot('Кажется, номера не хватает. Напишите, пожалуйста, имя и телефон, например: Анна, +7 900 123-45-67.',700);busy=false;return}
+ if(ph.replace(/\D/g,'').length<10){await bot('Кажется, номера не хватает. Напишите, пожалуйста, имя и телефон, например: Анна, +7 000 000-00-00.',700);busy=false;return}
  const {s,x,d}=ctx;ctx=null;inp.placeholder='Например: сколько стоит чистка?';
  await bot(`${nm?nm+', в':'В'}ы записаны.`,700);
  const c=document.createElement('div');c.className='card';c.innerHTML=`<b>${s.n}</b><span>${x.lbl}</span><span>Врач: ${d.n}</span><span>Большой пр. П.С., 32 · ${s.p?rub(s.p):'бесплатно'}</span>`;box.appendChild(c);scr();
