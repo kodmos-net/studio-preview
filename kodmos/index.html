@@ -486,7 +486,68 @@ html.light .wf{border-color:#1B1828}
 .wt{margin-top:16px}
 .wg span{font-size:11px;padding:5px 9px}
 }
-@media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}}
+/* приложения */
+.wsw{position:relative;display:inline-flex;gap:4px;padding:4px;margin:-34px 0 40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.wsw button{font:600 15px/1 var(--sans);color:var(--mute);background:none;border:0;padding:11px 20px;border-radius:999px;cursor:pointer;transition:color .3s,background .3s}
+.wsw button.on{color:#fff;background:linear-gradient(135deg,var(--a),var(--v))}
+.wsw button:not(.on):hover{color:var(--ink)}
+html.light .wsw{background:rgba(18,19,28,.03)}
+.ap{display:grid;gap:56px}
+.ap[hidden],.wk[hidden]{display:none}
+.apc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}
+.apc+.apc{padding-top:56px;border-top:1px solid var(--line)}
+.aph{position:relative}
+.apf{position:relative;width:300px;height:624px;border-radius:44px;border:10px solid #1B1828;background:#000;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 100px -40px rgba(124,108,255,.7)}
+.apf iframe{position:absolute;left:0;top:0;width:375px;height:809px;border:0;transform:scale(.74667);transform-origin:0 0;background:#000}
+.apf .app{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .5s}
+.apf.ld .app{opacity:0;pointer-events:none}
+.apk{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.apt h3{font:800 clamp(30px,3.4vw,44px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 16px}
+.apt>p{margin:0 0 28px;max-width:560px;color:var(--mute);font-size:17px;line-height:1.6}
+.aps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px;max-width:560px;counter-reset:s}
+.aps button{counter-increment:s;position:relative;display:block;width:100%;text-align:left;padding:15px 18px 15px 62px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:inherit;font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
+.aps button:before{content:counter(s);position:absolute;left:18px;top:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--sans);color:var(--mute);border:1px solid var(--line)}
+.aps button.nx:before{color:#fff;border-color:transparent;background:var(--a);animation:apb 1.8s infinite}
+.aps button.on{border-color:color-mix(in srgb,var(--v) 60%,transparent);background:color-mix(in srgb,var(--v) 10%,transparent)}
+.aps button.on:before{color:#fff;border-color:transparent;background:var(--v);animation:none}
+.aps button:hover{border-color:rgba(156,140,255,.4)}
+.aps b{display:block;font-size:16px;margin-bottom:3px}
+.aps span{display:block;font-size:14px;line-height:1.45;color:var(--mute)}
+@keyframes apb{0%{box-shadow:0 0 0 0 rgba(255,77,109,.55)}70%{box-shadow:0 0 0 12px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
+.apb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.apb button,.apb a{font:600 14px/1 var(--sans);color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;transition:color .3s}
+.apb button:hover,.apb a:hover{color:var(--ink)}
+.apb .apr{padding:11px 16px;border-radius:999px;border:1px solid var(--line)}
+.apo{display:none}
+html.light .aps button{background:rgba(255,255,255,.7);border-color:rgba(18,19,28,.1)}
+html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(80,66,200,.55)}
+.apx{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#000;color:#fff}
+.apx[hidden]{display:none}
+.apxh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px 16px;background:#0C0B17}
+.apxh b{font:700 16px var(--sans);margin-right:auto}
+.apxh button{font:600 13px/1 var(--sans);color:#fff;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
+.apxh .apxc{width:36px;height:36px;padding:0;font-size:20px;line-height:36px}
+.apxs{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;background:#0C0B17;scrollbar-width:none}
+.apxs::-webkit-scrollbar{display:none}
+.apxs button{flex:none;font:600 13px/1 var(--sans);color:#C9CCE0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:9px 13px;cursor:pointer}
+.apxs button.on{color:#fff;background:var(--v);border-color:transparent}
+.apxs button.nx{border-color:var(--a);animation:apb 1.8s infinite}
+.apx iframe{flex:1;width:100%;border:0;background:#000}
+@media(max-width:1100px){.apc{gap:40px}.apf{width:270px;height:562px}.apf iframe{height:813px;transform:scale(.66667)}}
+@media(max-width:860px){.apc{grid-template-columns:1fr;justify-items:center;text-align:center}.apt>p,.aps{margin-left:auto;margin-right:auto}.aps{text-align:left}.apb{justify-content:center}}
+@media(max-width:700px){
+.apf{cursor:pointer}
+.wsw{margin:-38px 0 28px}
+.ap{gap:40px}.apc{gap:28px}.apc+.apc{padding-top:40px}
+.apf{width:220px;height:452px;border-width:8px;border-radius:36px}
+.apf iframe{display:none}
+.aps{display:none}
+.apt>p{font-size:16px;margin-bottom:22px}
+.apb .apo{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border-radius:999px;font:700 16px/1 var(--sans)!important;color:#fff!important;background:linear-gradient(135deg,var(--a),var(--v))!important;box-shadow:0 14px 30px -12px rgba(255,77,109,.7)}
+.apb{flex-direction:column;gap:16px}
+.apb .apr{display:none}
+}
+@media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}.aps button.nx:before,.apxs button.nx{animation:none}}
 </style></head><body>
 <canvas id="warp"></canvas>
 
@@ -556,7 +617,8 @@ html.light .wf{border-color:#1B1828}
 
 <section id="sites"><div class="wrap">
   <div class="kicker rv">ПРИМЕРЫ РАБОТ</div>
-  <h2 class="rv">Сайты, которые мы разработали</h2>
+  <h2 class="rv" id="wkh">Сайты, которые мы разработали</h2>
+  <div class="wsw rv" id="wsw" role="tablist"><button class="on" role="tab" aria-selected="true" data-p="wk" data-h="Сайты, которые мы разработали">Сайты</button><button role="tab" aria-selected="false" data-p="ap" data-h="Приложения, которые можно потрогать">Приложения</button></div>
   <div class="wk" id="wk">
     <a class="wc rv" style="--sbl:#E2E1DD;--sbn:#0E0E0E;--stl:#111" href="../shtrih/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>shtrih.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-l.webp"><img class="wl" src="img/works/shtrih-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-n.webp"><img class="wn" src="img/works/shtrih-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Штрих</b><small>Тату-студия</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Примерка тату на фото</span><span>Книга эскизов</span></div></a>
     <a class="wc rv" style="--sbl:#F0F0F0;--sbn:#151515;--stl:#111" href="../otves/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>fundament-spb.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/otves-m-l.webp"><img class="wl" src="img/works/otves-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/otves-m-n.webp"><img class="wn" src="img/works/otves-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Фундамент</b><small>Ремонт квартир</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Калькулятор сметы</span><span>До и после</span></div></a>
@@ -566,6 +628,38 @@ html.light .wf{border-color:#1B1828}
     <a class="wc rv" style="--sbl:#FEF8F3;--sbn:#170B18;--stl:#111" href="../tyanuchka/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>tyanuchka.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-l.webp"><img class="wl" src="img/works/tyanuchka-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-n.webp"><img class="wn" src="img/works/tyanuchka-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Тянучка</b><small>Мармелад</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Конструктор коробки</span><span>Опт</span></div></a>
     <a class="wc rv" style="--sbl:#2D3637;--sbn:#110D0C;--stl:#fff" href="../golden-hour/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>goldenhour.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-l.webp"><img class="wl" src="img/works/golden-hour-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-n.webp"><img class="wn" src="img/works/golden-hour-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Golden Hour</b><small>Онлайн-школа</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Оплата онлайн</span><span>Личный кабинет</span></div></a>
     <a class="wc rv" style="--sbl:#ECE8DC;--sbn:#0F0F0F;--stl:#111" href="../brew-go/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>brewgo.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-l.webp"><img class="wl" src="img/works/brew-go-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-n.webp"><img class="wn" src="img/works/brew-go-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Brew & Go</b><small>Кофейня навынос</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Заказ заранее</span><span>Оплата онлайн</span></div></a>
+  </div>
+  <div class="ap" id="ap" hidden>
+    <article class="apc" data-src="apps/balance/" data-name="Баланс">
+      <div class="aph"><div class="apf"><img class="app" src="img/apps/balance.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения Баланс"></iframe></div></div>
+      <div class="apt">
+        <div class="apk">Telegram-бот и приложение</div>
+        <h3>Баланс</h3>
+        <p>Личные финансы по конвертам: деньги разложены по категориям, видно, сколько осталось на неделю, что спишется дальше и когда накопится на цель.</p>
+        <ol class="aps">
+          <li><button data-go="#/budget"><b>Куда ушли деньги</b><span>Нажмите на столбик месяца: откроется, из чего он состоит</span></button></li>
+          <li><button data-go="#/forecast"><b>Что спишется дальше</b><span>Прогноз платежей до конца периода и на следующий</span></button></li>
+          <li><button data-go="#/categories"><b>Переложить из конверта в конверт</b><span>Нажмите «Перевод»: остатки обеих категорий сразу пересчитаются</span></button></li>
+          <li><button data-go="#/goals"><b>Когда хватит на отпуск</b><span>Откройте цель: видно взнос за период и дату по текущему темпу</span></button></li>
+        </ol>
+        <div class="apb"><button class="apo">Попробовать</button><button class="apr">Сбросить демо</button><a href="https://t.me/slovohotsv2Bot" target="_blank" rel="noopener">Открыть в Telegram</a></div>
+      </div>
+    </article>
+    <article class="apc" data-src="apps/pointbook/" data-name="PointBook">
+      <div class="aph"><div class="apf"><img class="app" src="img/apps/pointbook.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения PointBook"></iframe></div></div>
+      <div class="apt">
+        <div class="apk">Telegram-бот и приложение</div>
+        <h3>PointBook</h3>
+        <p>Полка для раскрасок по номерам: все книги и страницы под рукой, видно, что начато и что готово, а к каждой странице сохранены свои маркеры.</p>
+        <ol class="aps">
+          <li><button data-go="#/"><b>Не знаете, что раскрасить</b><span>Нажмите кубик вверху: приложение само выберет страницу</span></button></li>
+          <li><button data-go="#/book/9/page/49"><b>Какими маркерами красила</b><span>Ответ, контур и коды цветов к странице, отметка «готово»</span></button></li>
+          <li><button data-go="#/codes/markers"><b>Найти маркер по цвету</b><span>Напишите «зелёный» и нажмите «По цвету»: вся база оттенков</span></button></li>
+          <li><button data-go="#/codes/analog"><b>Нет нужного маркера</b><span>Выберите бренд и маркер: покажет похожие из других наборов</span></button></li>
+        </ol>
+        <div class="apb"><button class="apo">Попробовать</button><button class="apr">Сбросить демо</button><a href="https://t.me/paintbookBot" target="_blank" rel="noopener">Открыть в Telegram</a></div>
+      </div>
+    </article>
   </div>
 </div></section>
 
@@ -944,5 +1038,32 @@ wk.querySelectorAll('.wc').forEach(c=>io.observe(c))})();
 const cs=[...wk.querySelectorAll('.wc')];cs.forEach(a=>a.dataset.u=a.getAttribute('href'));
 const upd=()=>{const t=H.classList.contains('light')?'light':'dark';cs.forEach(a=>a.href=a.dataset.u+'?theme='+t)};
 upd();new MutationObserver(upd).observe(H,{attributes:true,attributeFilter:['class']})})();
+</script>
+<script>
+(function(){const sw=document.getElementById('wsw'),ap=document.getElementById('ap'),wk=document.getElementById('wk'),h=document.getElementById('wkh');if(!sw||!ap||!wk)return;
+const bs=[...sw.querySelectorAll('button')],mob=matchMedia('(max-width:700px)'),cs=[...ap.querySelectorAll('.apc')];
+const url=c=>c.dataset.src+'?r='+Date.now();
+const go=(f,hash)=>{try{f.contentWindow.location.hash=hash}catch(e){}};
+function mark(list,i){list.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.remove('nx')});const n=list.find(b=>!b.dataset.d);if(n)n.classList.add('nx')}
+function load(c){const f=c.querySelector('iframe');if(f.src)return;f.onload=()=>c.querySelector('.apf').classList.add('ld');f.src=url(c)}
+cs.forEach(c=>{const st=[...c.querySelectorAll('.aps button')],f=c.querySelector('iframe');mark(st,-1);
+  st.forEach((b,i)=>b.onclick=()=>{load(c);b.dataset.d=1;mark(st,i);go(f,b.dataset.go)});
+  c.querySelector('.apr').onclick=()=>{st.forEach(b=>delete b.dataset.d);mark(st,-1);f.src=url(c)};
+  c.querySelector('.apo').onclick=()=>open(c);c.querySelector('.apf').addEventListener('click',()=>{if(mob.matches)open(c)})});
+function show(p){bs.forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  wk.hidden=p!=='wk';ap.hidden=p!=='ap';h.textContent=bs.find(b=>b.dataset.p===p).dataset.h;
+  if(p==='ap'&&!mob.matches)cs.forEach(load)}
+bs.forEach(b=>b.onclick=()=>show(b.dataset.p));
+let x=null;
+function open(c){if(!x){x=document.createElement('div');x.className='apx';x.hidden=true;
+    x.innerHTML='<div class="apxh"><b></b><button class="apxr">Сбросить</button><button class="apxc" aria-label="Закрыть">&times;</button></div><div class="apxs"></div><iframe title="Демо приложения"></iframe>';
+    document.body.appendChild(x);x.querySelector('.apxc').onclick=()=>history.back();addEventListener('popstate',close)}
+  const f=x.querySelector('iframe'),bar=x.querySelector('.apxs');x.querySelector('b').textContent=c.dataset.name;
+  bar.innerHTML='';const st=[...c.querySelectorAll('.aps button')].map(s=>{const b=document.createElement('button');b.textContent=s.querySelector('b').textContent;b.dataset.go=s.dataset.go;bar.appendChild(b);return b});
+  mark(st,-1);st.forEach((b,i)=>b.onclick=()=>{b.dataset.d=1;mark(st,i);go(f,b.dataset.go);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+  x.querySelector('.apxr').onclick=()=>{st.forEach(b=>delete b.dataset.d);mark(st,-1);f.src=url(c)};
+  f.src=url(c);x.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({apx:1},'')}
+function close(){if(!x||x.hidden)return;x.hidden=true;x.querySelector('iframe').src='about:blank';document.documentElement.style.overflow=''}
+})();
 </script>
 </body></html>
