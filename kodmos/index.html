@@ -316,11 +316,39 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 /* переключатель темы */
 .tg{flex:none;width:42px;height:42px;margin-left:-14px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color .3s,border-color .3s,color .3s,transform .2s}
-.tg:hover{background:rgba(255,255,255,.1);transform:rotate(15deg)}
+.tg:hover{background:rgba(255,255,255,.1)}
 .tg:focus-visible{outline:2px solid var(--v);outline-offset:2px}
-.tg svg{width:20px;height:20px;grid-area:1/1}
-.tg .i-moon{display:none}
-html.light .tg .i-sun{display:none}html.light .tg .i-moon{display:block}
+.tg svg{width:24px;height:24px;grid-area:1/1;overflow:hidden}
+/* затмение: светлая тема = солнце, тёмная = луна закрывает солнце, остаётся корона */
+.tg .e-sun{fill:url(#tgSunG);transform-box:fill-box;transform-origin:center}
+.tg .e-glow{fill:var(--a);opacity:0}
+html.light .tg .e-glow{opacity:.18}
+.tg .e-halo{fill:none;stroke:var(--v);stroke-width:3;opacity:.5}
+.tg .e-cor{fill:none;stroke:var(--ink);stroke-width:1.1}
+.tg .e-crn{opacity:1}
+html.light .tg .e-crn{opacity:0}
+.tg .e-moon{fill:#07080F;transform:translateX(0)}
+html.light .tg .e-moon{transform:translateX(20px)}
+.tg .e-dia{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center}
+.tg .e-dia circle:first-child{opacity:.4}
+.tg:hover .e-halo{opacity:.75}
+html:not(.light) .tg.sw .e-moon{animation:eMoonIn .8s cubic-bezier(.3,.6,.35,1)!important}
+html:not(.light) .tg.sw .e-crn{animation:eCorIn .8s linear!important}
+html:not(.light) .tg.sw .e-glow{animation:eGlowOut .8s linear!important}
+html:not(.light) .tg.sw .e-dia{animation:eDia .8s ease-out!important}
+html.light .tg.sw .e-moon{animation:eMoonOut .8s cubic-bezier(.55,0,.7,.6)!important}
+html.light .tg.sw .e-crn{animation:eCorOut .8s linear!important}
+html.light .tg.sw .e-glow{animation:eGlowIn .8s linear!important}
+html.light .tg.sw .e-sun{animation:eSunUp .8s ease-out!important}
+@keyframes eMoonIn{from{transform:translateX(-20px)}to{transform:translateX(0)}}
+@keyframes eMoonOut{from{transform:translateX(0)}to{transform:translateX(20px)}}
+@keyframes eCorIn{0%,58%{opacity:0}100%{opacity:1}}
+@keyframes eCorOut{0%{opacity:1}30%,100%{opacity:0}}
+@keyframes eGlowOut{0%{opacity:.18}45%,100%{opacity:0}}
+@keyframes eGlowIn{0%,55%{opacity:0}100%{opacity:.18}}
+@keyframes eDia{0%,60%{opacity:0;transform:scale(.3)}74%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(.5)}}
+@keyframes eSunUp{0%,50%{transform:scale(1)}78%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.tg.sw *{animation:none!important}}
 @media(max-width:900px){.tg{margin-left:auto}nav .wrap{gap:12px;padding:0 20px}nav .btn{padding:0 16px}}
 html.theming *,html.theming *:before,html.theming *:after{transition:background-color .3s,color .3s,border-color .3s,fill .3s,stroke .3s,box-shadow .3s!important}
 
@@ -420,7 +448,7 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#" aria-label="Kodmos"><svg viewBox="0 0 24 64" aria-hidden="true"><path d="M19 16 6 32l13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span class="o">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div class="links"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#work">Примеры</a><a href="#contact">Контакты</a></div>
-  <button class="tg" id="tg" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg></button>
+  <button class="tg" id="tg" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="tgSunG" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".5" stop-color="#FF9A5E"/><stop offset="1" style="stop-color:var(--a)"/></radialGradient><clipPath id="tgClipE"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#tgClipE)"><circle class="e-glow" cx="12" cy="12" r="9.2"/><circle class="e-sun" cx="12" cy="12" r="6"/><g class="e-crn"><circle class="e-halo" cx="12" cy="12" r="7.7"/><circle class="e-cor" cx="12" cy="12" r="6.95"/></g><circle class="e-moon" cx="12" cy="12" r="6.6"/><g class="e-dia"><circle cx="18.95" cy="12" r="2.1"/><circle cx="18.95" cy="12" r="1"/></g></g></svg></button>
   <a class="btn" href="#contact">Написать</a>
 </div></nav>
 
@@ -627,7 +655,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // тема
 (function(){const H=document.documentElement,b=document.getElementById('tg');
 b.addEventListener('click',()=>{H.classList.add('theming');const l=H.classList.toggle('light');try{localStorage.setItem('kodmos-theme',l?'light':'dark')}catch(e){}
-setTimeout(()=>H.classList.remove('theming'),420)})})();
+setTimeout(()=>H.classList.remove('theming'),420)});
+let st;b.addEventListener('click',()=>{b.classList.remove('sw');void b.offsetWidth;b.classList.add('sw');clearTimeout(st);st=setTimeout(()=>b.classList.remove('sw'),900)})})();
 // звёзды
 const cv=document.getElementById('stars'),cx=cv.getContext('2d');
 let W,H,D=Math.min(devicePixelRatio||1,2),stars=[],shoot=[],mx=0,my=0,tmx=0,tmy=0,sy=0;
