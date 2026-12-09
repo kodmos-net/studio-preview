@@ -470,7 +470,7 @@ html.light .wb span{background:#fff}
 .wf{border-radius:34px;border:7px solid #1B1828;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(124,108,255,.7)}
 .wf{padding-top:24px;background:var(--sbn)}
 html.light .wf{background:var(--sbl)}
-.wf:before{content:"9:41";position:absolute;left:18px;top:5px;font:600 10px/14px var(--sans);color:#fff;z-index:3}
+.wf:before{content:var(--now,"9:41");position:absolute;left:18px;top:5px;font:600 10px/14px var(--sans);color:#fff;z-index:3}
 html.light .wf:before{color:var(--stl)}
 .wf:after{content:"";position:absolute;top:0;left:50%;width:44%;height:19px;transform:translateX(-50%);border-radius:0 0 13px 13px;background:#1B1828;z-index:3}
 .ge{display:block;position:absolute;top:24px;bottom:0;width:10%;z-index:4}
@@ -1071,4 +1071,5 @@ function open(c){if(!x){x=document.createElement('div');x.className='apx';x.hidd
 function close(){if(!x||x.hidden)return;x.hidden=true;x.querySelector('iframe').src='about:blank';document.documentElement.style.overflow=''}
 })();
 </script>
+<script>(function(){const H=document.documentElement,t=()=>{const d=new Date();H.style.setProperty('--now','"'+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+'"')};t();setInterval(t,15000)})();</script>
 </body></html>
