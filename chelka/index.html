@@ -26,11 +26,20 @@ nav .wrap{display:flex;align-items:center;height:76px;gap:34px}
 .logo svg{width:34px;height:34px}.logo i{font-family:Didot,"Bodoni 72",var(--serif);font-weight:400;letter-spacing:0;margin-left:2px}
 nav .links{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--mu)}nav .links a:hover{color:var(--ink)}
 nav .btn{height:44px;padding:0 20px;font-size:14.5px}
-.tt{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;padding:0;margin-right:-14px;transition:border-color .2s,transform .2s}
-.tt:hover{border-color:var(--acT);transform:rotate(12deg)}.tt:focus-visible{outline:2px solid var(--acT);outline-offset:2px}
-.tt svg{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
-.tt .sun{opacity:0;transform:rotate(-90deg) scale(.4)}.tt .moon{opacity:1}
-html.dark .tt .sun{opacity:1;transform:none}html.dark .tt .moon{opacity:0;transform:rotate(90deg) scale(.4)}
+.tt{--kn:23px;--tv:26px;position:relative;flex:none;width:56px;height:30px;border-radius:999px;border:1.5px solid var(--ln);background:#F7DECD;background:color-mix(in srgb,var(--ac2) 40%,var(--bg));cursor:pointer;padding:0;margin-right:-14px;transition:border-color .2s}
+html.dark .tt{background:var(--blob2)}
+.tt:hover{border-color:var(--acT)}.tt:focus-visible{outline:2px solid var(--acT);outline-offset:2px}
+.tt .cut{position:absolute;left:8px;right:8px;top:50%;margin-top:-.75px;border-top:1.5px dashed var(--mu);opacity:.45}
+.tt .kn{position:absolute;left:2px;top:50%;width:var(--kn);height:var(--kn);margin-top:calc(var(--kn) / -2);border-radius:50%;background:var(--card);color:var(--ac);box-shadow:0 2px 5px -1px var(--sh2);display:grid;place-items:center}
+html.dark .tt .kn{background:var(--ink);transform:translateX(var(--tv))}
+.tt .kn svg{width:17px;height:17px;display:block}
+.tt .bu,.tt .bl{transform-box:view-box;transform-origin:12px 12px}
+.tt.go-d .kn{animation:ttSlD .4s cubic-bezier(.55,0,.25,1.2)}.tt.go-l .kn{animation:ttSlL .4s cubic-bezier(.55,0,.25,1.2)}
+.tt.go-d .bu,.tt.go-l .bu{animation:ttSnU .24s .36s ease-in-out}.tt.go-d .bl,.tt.go-l .bl{animation:ttSnL .24s .36s ease-in-out}
+@keyframes ttSlD{from{transform:none}to{transform:translateX(var(--tv))}}@keyframes ttSlL{from{transform:translateX(var(--tv))}to{transform:none}}
+@keyframes ttSnU{50%{transform:rotate(-17deg)}}@keyframes ttSnL{50%{transform:rotate(17deg)}}
+@media(max-width:600px){.tt{--kn:21px;--tv:24px;width:52px;height:28px}}
+@media(prefers-reduced-motion:reduce){.tt .kn,.tt .bu,.tt .bl{animation:none!important}}
 
 /* hero */
 .hero{padding:120px 0 60px;position:relative;overflow-x:clip}
@@ -258,7 +267,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top"><svg><use href="#lg"/></svg>Чёлка <i>и Ко</i></a>
   <div class="links"><a href="#top">Примерка цвета</a><a href="#price">Услуги и цены</a><a href="#team">Мастера</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></div>
-  <button class="tt" id="tt" type="button" aria-label="Переключить тему" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button class="tt" id="tt" type="button" aria-label="Переключить тему" aria-pressed="false"><span class="cut" aria-hidden="true"></span><span class="kn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="bu"><circle cx="6.25" cy="7.18" r="2.6"/><path d="M8.25 8.85 12 12l8.16 3.8"/></g><g class="bl"><circle cx="6.25" cy="16.82" r="2.6"/><path d="M8.25 15.15 12 12l8.16-3.8"/></g><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span></button>
   <a class="btn" href="#book">Записаться</a>
 </div></nav>
 
@@ -394,6 +403,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';if(location
  const sync=()=>t.setAttribute('aria-pressed',h.classList.contains('dark'));sync();
  t.onclick=()=>{h.classList.add('theme-anim');clearTimeout(to);to=setTimeout(()=>h.classList.remove('theme-anim'),450);
   const d=h.classList.toggle('dark');try{localStorage.setItem('chelka-theme',d?'dark':'light')}catch(e){}sync()}})();
+(function(){const t=document.getElementById('tt'),h=document.documentElement;let k;t.addEventListener('click',()=>{t.classList.remove('go-d','go-l');void t.offsetWidth;t.classList.add(h.classList.contains('dark')?'go-d':'go-l');clearTimeout(k);k=setTimeout(()=>t.classList.remove('go-d','go-l'),700)})})();
 const $=s=>document.querySelector(s),rub=n=>n.toLocaleString('ru-RU')+' ₽',dur=m=>m>=60?(Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')):m+' мин';
 const SV=[
  {c:'Стрижки',k:'cut',i:[['Женская стрижка',2200,60,'мытьё и укладка включены'],['Мужская стрижка',1500,45,'с мытьём головы'],['Детская стрижка',1100,30,'до 12 лет'],['Чёлка',500,15,'можно без записи'],['Стрижка горячими ножницами',2800,75,'для секущихся кончиков']]},

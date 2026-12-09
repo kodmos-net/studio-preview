@@ -352,10 +352,14 @@ body.lock{overflow:hidden}html:has(body.lock){overflow:hidden}
 /* theme toggle */
 .tgl{position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--ln2);background:transparent;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center;transition:border-color .2s,background-color .2s}
 .tgl:hover{border-color:var(--ink);background:var(--hov)}
-.tgl svg{position:absolute;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.tgl .moon{opacity:0;transform:rotate(-70deg) scale(.4)}
-html.dark .tgl .sun{opacity:0;transform:rotate(70deg) scale(.4)}
-html.dark .tgl .moon{opacity:1;transform:none}
+.tgl svg{position:absolute;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:filter .3s}
+.tgl .lens{fill:transparent;transition:fill .3s,stroke .3s}
+.tgl .bm{stroke-dasharray:1 2;stroke-dashoffset:.55;opacity:.45;transition:stroke-dashoffset .3s cubic-bezier(.4,0,.6,1),stroke .3s}
+.tgl .b2{--d:.06s}.tgl .b3{--d:.12s}
+html.dark .tgl svg{filter:drop-shadow(0 0 2.5px rgba(255,196,46,.55))}
+html.dark .tgl .lens{fill:var(--yel);stroke:var(--yel)}
+html.dark .tgl .bm{stroke:var(--yel);stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .4s cubic-bezier(.2,.7,.2,1) var(--d,0s),stroke .3s}
+@media(prefers-reduced-motion:no-preference){html.tt .tgl svg{transition:filter .3s!important}html.tt .tgl .lens{transition:fill .3s,stroke .3s!important}html.tt .tgl .bm{transition:stroke-dashoffset .3s cubic-bezier(.4,0,.6,1),stroke .3s!important}html.tt.dark .tgl .bm{transition:stroke-dashoffset .4s cubic-bezier(.2,.7,.2,1) var(--d,0s),stroke .3s!important}}
 html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color .3s,border-color .3s,fill .3s,stroke .3s,box-shadow .3s,opacity .3s!important}
 
 @media(max-width:1060px){nav .tel{display:none}}
@@ -437,7 +441,7 @@ html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s,color
  <a class="logo h" href="#top" aria-label="Pit Stop"><svg><use href="#lg"/></svg><span>Pit<b>/</b>Stop</span></a>
  <div class="links"><a href="#services">Услуги и цены</a><a href="#book">Запись</a><a href="#status-demo">Статус ремонта</a><a href="#masters">Мастера</a><a href="#contacts">Контакты</a></div>
  <a class="tel" href="tel:+74951204747">+7 495 120-47-47</a>
- <button class="tgl" id="tgl" type="button" aria-label="Переключить тему"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg></button>
+ <button class="tgl" id="tgl" type="button" aria-label="Переключить тему"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm b1" pathLength="1" d="M14 8.6L20.5 6.9"/><path class="bm b2" pathLength="1" d="M14 12H20.8"/><path class="bm b3" pathLength="1" d="M14 15.4L20.5 17.1"/><path class="lens" d="M3.5 6.5H6.5a5.5 5.5 0 0 1 0 11H3.5z"/></svg></button>
  <a class="btn" href="#book">Записаться</a>
 </div></nav>
 

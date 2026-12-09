@@ -39,9 +39,12 @@ nav .links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500
 nav .btn{height:46px;padding:0 22px;font-size:15px}
 .theme-t{width:46px;height:46px;border-radius:50%;border:2px solid var(--ln);background:var(--card);cursor:pointer;display:grid;place-items:center;position:relative;flex-shrink:0;padding:0;transition:border-color .2s,transform .2s}
 .theme-t:hover{border-color:var(--ink);transform:rotate(-12deg)}
-.theme-t svg{grid-area:1/1;width:22px;height:22px;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
-.theme-t .sun{color:#F08A12}.theme-t .moon{color:#FFD79A;opacity:0;transform:rotate(-80deg) scale(.4)}
-html.dark .theme-t .sun{opacity:0;transform:rotate(80deg) scale(.4)}html.dark .theme-t .moon{opacity:1;transform:none}
+.theme-t svg{grid-area:1/1;width:24px;height:24px;overflow:visible}
+.theme-t .bear{fill:var(--ac2);transform-box:fill-box;transform-origin:50% 100%;transition:fill .3s ease}
+.theme-t .bear .ey{fill:var(--card)}.theme-t .bear .sh{fill:#fff;opacity:.5}
+html.dark .theme-t .bear{fill:#B4297F}html.dark .theme-t svg{filter:drop-shadow(0 0 5px rgba(255,112,153,.45))}
+.theme-t .bear.wob{animation:tyWob .6s linear}
+@keyframes tyWob{0%{transform:scale(1,1)}14%{transform:scale(1.22,.78)}30%{transform:scale(.86,1.15)}46%{transform:scale(1.1,.91)}62%{transform:scale(.95,1.05)}80%{transform:scale(1.03,.98)}100%{transform:scale(1,1)}}
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--ln);background:transparent;cursor:pointer;margin-left:auto;align-items:center;justify-content:center}
 .burger svg{width:20px;height:20px}
 
@@ -524,7 +527,6 @@ footer{padding:80px 0 40px}
 }
 /* dark theme: night confectionery */
 html.tt *,html.tt *:before,html.tt *:after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,fill .3s ease,stroke .3s ease!important}
-html.tt .theme-t svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s!important}
 .dark .hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(238,45,105,.22),transparent 70%),radial-gradient(ellipse 40% 35% at 85% 20%,rgba(255,147,48,.16),transparent 70%),radial-gradient(ellipse 40% 40% at 10% 75%,rgba(138,30,160,.28),transparent 70%)}
 .dark .gm{filter:drop-shadow(0 0 12px rgba(255,120,175,.5)) drop-shadow(0 5px 4px rgba(0,0,0,.4))}
 .dark .fc .vis{background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--fc) 42%,#1a0b20),#1a0b20 78%)!important}
@@ -564,7 +566,7 @@ html.tt .theme-t svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity 
  <a href="#top" class="logo" aria-label="Тянучка"><svg><use href="#logo"/></svg>Тянучка</a>
  <div class="links"><a href="#flavors">Вкусы</a><a href="#build">Конструктор</a><a href="#natural">Состав</a><a href="#reviews">Отзывы</a><a href="#opt">Опт</a><a href="#delivery">Доставка</a></div>
  <a href="#build" class="btn">Собрать набор</a>
- <button class="theme-t" id="themeT" type="button" aria-label="Переключить тему" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/><circle cx="17.5" cy="5.5" r="1.1"/><circle cx="20.3" cy="9.3" r=".8"/></svg></button>
+ <button class="theme-t" id="themeT" type="button" aria-label="Переключить тему" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="bear"><circle cx="8.3" cy="3.9" r="2"/><circle cx="15.7" cy="3.9" r="2"/><ellipse cx="12" cy="7" rx="4.7" ry="4.1"/><ellipse cx="6.9" cy="12.9" rx="1.9" ry="2.9" transform="rotate(35 6.9 12.9)"/><ellipse cx="17.1" cy="12.9" rx="1.9" ry="2.9" transform="rotate(-35 17.1 12.9)"/><ellipse cx="12" cy="15.3" rx="5.4" ry="5.9"/><ellipse cx="8.4" cy="20.4" rx="2.6" ry="2"/><ellipse cx="15.6" cy="20.4" rx="2.6" ry="2"/><circle class="ey" cx="10.3" cy="6.6" r=".8"/><circle class="ey" cx="13.7" cy="6.6" r=".8"/><ellipse class="sh" cx="9.6" cy="14" rx=".9" ry="2" transform="rotate(20 9.6 14)"/></g></svg></button>
  <button class="burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></nav>
 <div class="mmenu" id="mmenu"><a href="#flavors">Вкусы</a><a href="#build">Конструктор</a><a href="#natural">Состав</a><a href="#reviews">Отзывы</a><a href="#opt">Опт</a><a href="#delivery">Доставка</a><a href="#build" class="btn">Собрать набор</a></div>
@@ -1065,7 +1067,7 @@ if(matchMedia('(hover:hover) and (min-width:901px)').matches){const hh=$('.hero'
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('themeT');
 function sync(){var d=r.classList.contains('dark');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Включить светлую тему':'Включить тёмную тему')}
-b.addEventListener('click',function(){r.classList.add('tt');var d=r.classList.toggle('dark');try{localStorage.setItem('tyanuchka-theme',d?'dark':'light')}catch(e){}sync();clearTimeout(b._t);b._t=setTimeout(function(){r.classList.remove('tt')},450)});sync()})();
+b.addEventListener('click',function(){r.classList.add('tt');var d=r.classList.toggle('dark');try{localStorage.setItem('tyanuchka-theme',d?'dark':'light')}catch(e){}sync();clearTimeout(b._t);b._t=setTimeout(function(){r.classList.remove('tt')},450)});sync();var g=b.querySelector('.bear');b.addEventListener('click',function(){g.classList.remove('wob');void g.getBoundingClientRect();g.classList.add('wob')});g.addEventListener('animationend',function(){g.classList.remove('wob')})})();
 </script>
 <script>
 (function(){

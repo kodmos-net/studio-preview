@@ -42,7 +42,21 @@ nav.solid{background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filt
 nav .wrap{display:flex;align-items:center;height:76px;gap:30px}
 nav .links{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--mu)}nav .links a{transition:color .2s}nav .links a:hover{color:var(--ink)}
 .tbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--ln2);background:var(--tint);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.tbtn:hover{border-color:var(--au2);color:var(--au2)}nav.solid .tbtn{background:transparent}
-.tm-sun{display:none}html.dark .tm-sun{display:block}html.dark .tm-moon{display:none}
+.tbtn{position:relative;overflow:hidden}.tbtn .hz{width:100%;height:100%;display:block;--sky:#FFF4E0;--gnd:#EBD3AC}html.dark .tbtn .hz{--sky:#1B1410;--gnd:#0B0806}
+.hz-sky{fill:var(--sky)}.hz-gnd{fill:var(--gnd)}.hz-ln{fill:none;stroke:var(--au2);stroke-width:1.3;opacity:.7}
+.hz-sun circle{fill:var(--au)}.hz-halo{opacity:.22}.hz-moon path{fill:var(--au2)}.hz-glow{opacity:0}
+.hz-st{fill:var(--au2);opacity:0}html.dark .hz-st{opacity:1}
+.hz-rf{fill:none;stroke:var(--au);stroke-width:1.3;stroke-linecap:round;opacity:.55}html.dark .hz-rf{stroke:var(--au2);opacity:.35}
+.hz-moon{transform:translateY(19px)}html.dark .hz-sun{transform:translateY(19px)}html.dark .hz-moon{transform:none}
+.tbtn.go-d .hz-sun{animation:hzDown .45s cubic-bezier(.45,0,.8,.5) both}.tbtn.go-d .hz-core{animation:hzRed .45s both}
+.tbtn.go-d .hz-moon{animation:hzUp .45s .45s cubic-bezier(.2,.6,.35,1) both}.tbtn.go-d .hz-st{animation:hzIn .3s .6s both}
+.tbtn.go-l .hz-moon{animation:hzDown .4s cubic-bezier(.45,0,.8,.5) both}.tbtn.go-l .hz-st{animation:hzOut .25s both}
+.tbtn.go-l .hz-sun{animation:hzUp .5s .4s cubic-bezier(.2,.6,.35,1) both}.tbtn.go-l .hz-core{animation:hzGold .5s .4s both}
+.tbtn.go-d .hz-glow,.tbtn.go-l .hz-glow{animation:hzGlow .9s ease-in-out}
+@keyframes hzDown{from{transform:none}to{transform:translateY(19px)}}@keyframes hzUp{from{transform:translateY(19px)}to{transform:none}}
+@keyframes hzGlow{0%{opacity:0}40%{opacity:.85}65%{opacity:.6}100%{opacity:0}}@keyframes hzIn{from{opacity:0}to{opacity:1}}@keyframes hzOut{from{opacity:1}to{opacity:0}}
+@keyframes hzRed{to{fill:var(--sun)}}@keyframes hzGold{from{fill:var(--sun)}to{fill:var(--au)}}
+@media(prefers-reduced-motion:reduce){.tbtn .hz *{animation:none!important}}
 nav .links{margin-left:auto}nav .links+.tbtn{margin-left:0}
 #navCab{display:none}.paid #navCab{display:inline-flex}
 .paid #navBuy{display:none}
@@ -447,7 +461,7 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="Golden Hour"><svg><use href="#logo"/></svg><span><b>Golden</b><i>Hour</i></span></a>
   <div class="links"><a href="#program">Программа</a><a href="#works">Работы учеников</a><a href="#team">Преподаватели</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></div>
-  <button class="tbtn" id="themeBtn" type="button" aria-label="Сменить тему" title="Сменить тему"><svg class="ic tm-moon"><use href="#i-moon"/></svg><svg class="ic tm-sun"><use href="#i-sol"/></svg></button>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Сменить тему" title="Сменить тему"><svg class="hz" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hzc"><circle cx="20" cy="20" r="20"/></clipPath><linearGradient id="hzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CE85" stop-opacity=".3"/><stop offset=".6" stop-color="#E9A93F" stop-opacity=".8"/><stop offset="1" stop-color="#E0683A" stop-opacity=".95"/></linearGradient></defs><g clip-path="url(#hzc)"><rect class="hz-sky" width="40" height="40"/><rect class="hz-glow" width="40" height="26" fill="url(#hzg)"/><g class="hz-st"><circle cx="8" cy="11" r=".9"/><circle cx="31.5" cy="8" r=".75"/><circle cx="33" cy="17.5" r=".6"/></g><g class="hz-sun"><circle class="hz-halo" cx="20" cy="17" r="8"/><circle class="hz-core" cx="20" cy="17" r="5.5"/></g><g class="hz-moon"><path d="M19.81 10.5A5.5 5.5 0 1 0 25.14 17.96A4.6 4.6 0 0 1 19.81 10.5Z"/></g><rect class="hz-gnd" y="26" width="40" height="14"/><path class="hz-ln" d="M0 26H40"/><path class="hz-rf" d="M15.5 29.5h9M17.5 32.5h5"/></g></svg></button>
   <a class="btn sm" id="navBuy" href="#plans">Выбрать тариф</a>
   <button class="btn sm" id="navCab" type="button" onclick="openCab()">Мой кабинет</button>
 </div></nav>
@@ -636,6 +650,7 @@ footer{padding:80px 0 40px;color:var(--mu);font-size:14.5px}footer .logo{color:v
 (function(){const b=document.getElementById("themeBtn"),h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
 function sync(){const d=h.classList.contains("dark");if(m)m.content=d?"#120D0A":"#FBF6EE";if(b)b.setAttribute("aria-pressed",d?"true":"false")}
 sync();if(b)b.addEventListener("click",()=>{h.classList.add("tt");const d=h.classList.toggle("dark");try{localStorage.setItem("golden-hour-theme",d?"dark":"light")}catch(e){}sync();clearTimeout(window.__tt);window.__tt=setTimeout(()=>h.classList.remove("tt"),400)})})();
+(function(){const b=document.getElementById("themeBtn"),h=document.documentElement;let k;if(b)b.addEventListener("click",()=>{b.classList.remove("go-d","go-l");void b.offsetWidth;b.classList.add(h.classList.contains("dark")?"go-d":"go-l");clearTimeout(k);k=setTimeout(()=>b.classList.remove("go-d","go-l"),950)})})();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ic=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const rub=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
