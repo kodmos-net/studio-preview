@@ -502,6 +502,7 @@ html.light .wsw{background:rgba(18,19,28,.03)}
 .apf iframe{position:absolute;left:0;top:0;width:375px;height:805px;border:0;transform:scale(.88);transform-origin:0 0;background:#000}
 .apf .app{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .5s}
 .apf.ld .app{opacity:0;pointer-events:none}
+html.light .apf .app.d,html:not(.light) .apf .app.l{display:none}
 .apk{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 .apt h3{font:800 clamp(30px,3.4vw,44px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 16px}
 .apt>p{margin:0 0 28px;max-width:600px;color:var(--mute);font-size:18px;line-height:1.6}
@@ -520,7 +521,6 @@ html.light .wsw{background:rgba(18,19,28,.03)}
 .apb button:hover,.apb a:hover{color:var(--ink)}
 .apb .apr{padding:11px 16px;border-radius:999px;border:1px solid var(--line)}
 .apo{display:none}
-.apn{margin:14px 0 0;max-width:600px;font-size:14px;line-height:1.5;color:var(--mute)}
 html.light .aps button{background:rgba(255,255,255,.7);border-color:rgba(18,19,28,.1)}
 html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(80,66,200,.55)}
 .apx{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#000;color:#fff}
@@ -549,7 +549,6 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 .apb .apo{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border-radius:999px;font:700 16px/1 var(--sans)!important;color:#fff!important;background:linear-gradient(135deg,var(--a),var(--v))!important;box-shadow:0 14px 30px -12px rgba(255,77,109,.7)}
 .apb{flex-direction:column;gap:16px}
 .apb .apr{display:none}
-.apn{margin:20px auto 0;max-width:320px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}.aps button.nx:before,.apxs button.nx{animation:none}}
 </style></head><body>
@@ -635,7 +634,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
   </div>
   <div class="ap" id="ap" hidden>
     <article class="apc" data-src="apps/balance/" data-name="Баланс">
-      <div class="aph"><div class="apf"><img class="app" src="img/apps/balance.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения Баланс"></iframe></div></div>
+      <div class="aph"><div class="apf"><img class="app d" src="img/apps/balance-dark.webp" alt="" loading="lazy" decoding="async"><img class="app l" src="img/apps/balance-light.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения Баланс"></iframe></div></div>
       <div class="apt">
         <div class="apk">Telegram-бот и приложение</div>
         <h3>Баланс</h3>
@@ -647,11 +646,10 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
           <li><button data-go="#/goals"><b>Когда хватит на отпуск</b><span>Откройте цель: видно взнос за период и дату по текущему темпу</span></button></li>
         </ol>
         <div class="apb"><button class="apo">Попробовать</button><button class="apr">Сбросить демо</button><a href="https://t.me/demobalance_bot" target="_blank" rel="noopener">Открыть в Telegram</a></div>
-        <p class="apn">В Telegram нажмите «Запустить», а потом кнопку «Приложение» слева от поля ввода. На сообщения бот не отвечает: всё работает внутри приложения.</p>
       </div>
     </article>
     <article class="apc" data-src="apps/pointbook/" data-name="PointBook">
-      <div class="aph"><div class="apf"><img class="app" src="img/apps/pointbook.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения PointBook"></iframe></div></div>
+      <div class="aph"><div class="apf"><img class="app d" src="img/apps/pointbook-dark.webp" alt="" loading="lazy" decoding="async"><img class="app l" src="img/apps/pointbook-light.webp" alt="" loading="lazy" decoding="async"><iframe title="Демо приложения PointBook"></iframe></div></div>
       <div class="apt">
         <div class="apk">Telegram-бот и приложение</div>
         <h3>PointBook</h3>
