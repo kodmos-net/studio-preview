@@ -509,7 +509,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 </div></section>
 </main>
 
-<footer><div class="w"><span>Штрих, тату-студия. Москва, Покровка, 17.</span><a class="kdm" href="https://slovohot.github.io/studio-preview/kodmos/" target="_blank" rel="noopener" aria-label="Сайт сделан в Kodmos" style="display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;white-space:nowrap">Сайт сделан в<span style="display:inline-flex;align-items:center;font:800 16px/1 'Avenir Next','Montserrat',sans-serif;letter-spacing:-.02em"><svg viewBox="0 0 24 64" aria-hidden="true" style="height:1.21em;width:auto;margin:0 .05em;flex:none"><defs><linearGradient id="kdmg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#9C8CFF"/></linearGradient></defs><path d="M19 16 6 32l13 16" fill="none" stroke="url(#kdmg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span style="background:linear-gradient(90deg,#FF4D6D,#9C8CFF);-webkit-background-clip:text;background-clip:text;color:transparent">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true" style="height:1.21em;width:auto;margin:0 .05em;flex:none"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#kdmg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></footer>
+<footer><div class="w"><span>Штрих, тату-студия. Москва, Покровка, 17.</span><a class="kdm" href="https://kodmos.net/" target="_blank" rel="noopener" aria-label="Сайт сделан в Kodmos" style="display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;white-space:nowrap">Сайт сделан в<span style="display:inline-flex;align-items:center;font:800 16px/1 'Avenir Next','Montserrat',sans-serif;letter-spacing:-.02em"><svg viewBox="0 0 24 64" aria-hidden="true" style="height:1.21em;width:auto;margin:0 .05em;flex:none"><defs><linearGradient id="kdmg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#9C8CFF"/></linearGradient></defs><path d="M19 16 6 32l13 16" fill="none" stroke="url(#kdmg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span style="background:linear-gradient(90deg,#FF4D6D,#9C8CFF);-webkit-background-clip:text;background-clip:text;color:transparent">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true" style="height:1.21em;width:auto;margin:0 .05em;flex:none"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#kdmg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></footer>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -676,7 +676,7 @@ const mName=id=>M.find(m=>m.id===id)?.n||'';
 
 /* hero triptych: ink appears like a stencil transfer, card by card */
 const tps=$$('.tp');
-const runTrip=()=>tps.forEach((t,i)=>{t.style.setProperty('--hgt',t.offsetHeight+'px');setTimeout(()=>t.classList.add('on'),400+i*450)});
+const runTrip=()=>{const t0=Date.now();tps.forEach((t,i)=>{t.style.setProperty('--hgt',t.offsetHeight+'px');Promise.all([...t.querySelectorAll('img')].map(m=>m.decode().catch(()=>{}))).then(()=>setTimeout(()=>t.classList.add('on'),Math.max(0,400+i*450-(Date.now()-t0))))})};
 if(document.readyState==='complete')runTrip();else addEventListener('load',runTrip);
 tps.forEach(t=>{const on=()=>t.classList.add('before'),off=()=>t.classList.remove('before');
  t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});t.addEventListener('pointerleave',off);
